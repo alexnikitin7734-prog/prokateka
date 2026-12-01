@@ -247,17 +247,26 @@ def item_page(p):
     if real:
         btn = []
         for i, s in enumerate(real[:12]):
-            sp = 'по запросу' if s.get('on_request') or not s.get('price') else ('от ' if s.get('is_from') else '') + money(s['price'])
-            su = unit(s['time_unit'], s['min_time'])
-            if s.get('price_postfix'): su = (su + ' · ' if su else '') + 'за ' + s['price_postfix'].rstrip('.')
+            if s.get('price') and not s.get('on_request'):
+                sp = ('от ' if s.get('is_from') else '') + money(s['price'])
+                su = unit(s['time_unit'], s['min_time'])
+                if s.get('price_postfix'): su = (su + ' · ' if su else '') + 'за ' + s['price_postfix'].rstrip('.')
+            elif s.get('price_buy') and not s.get('on_request_buy'):  # кейтеринг: аренды нет, только «купить»
+                sp = ('от ' if s.get('is_from_buy') else '') + money(s['price_buy'])
+                su = s.get('price_buy_postfix') or ''
+            else:
+                sp, su = 'по запросу', ''
             btn.append('<button type="button" class="pc-set" aria-pressed="%s" data-name="%s" data-price="%s" data-sub="%s"><b>%s</b>%s<em>%s</em></button>' % (
                 'true' if i == 0 else 'false', esc(s['name']), esc(sp), esc(su), esc(s['name']),
                 ('<span>%s</span>' % esc(s['subtitle'])) if s.get('subtitle') else '', esc(sp + (' ' + su if su else ''))))
         sets = '<div class="pc-label">Комплектация</div><div class="pc-sets">%s</div>' % ''.join(btn)
         s0 = real[0]
-        if not (s0.get('on_request') or not s0.get('price')):
+        if s0.get('price') and not s0.get('on_request'):
             pr = ('от ' if s0.get('is_from') else '') + money(s0['price'])
             sub = unit(s0['time_unit'], s0['min_time'])
+        elif s0.get('price_buy') and not s0.get('on_request_buy'):
+            pr = ('от ' if s0.get('is_from_buy') else '') + money(s0['price_buy'])
+            sub = s0.get('price_buy_postfix') or ''
     groups = {}
     for x in p['params']:
         if x.get('value') in (None, ''): continue
