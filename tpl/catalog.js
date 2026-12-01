@@ -122,7 +122,7 @@
     function q() { return Math.max(1, parseInt(qty.value, 10) || 1); }
     function upd() {
       var t = 'Здравствуйте! Интересует «' + item.getAttribute('data-n') + '» (' + item.getAttribute('data-d') + ')' + (set() ? ', ' + set() : '') + '.' + (gbox ? '' : '\nКоличество: ' + q()) +
-        '\nДата: ' + (date.value ? date.value.split('-').reverse().join('.') : '') + '\nГостей: \nГород: \n\nС сайта Прокатеки: ' + location.href.split('#')[0];
+        '\nДата: ' + (date.value ? date.value.split('-').reverse().join('.') : '') + (gbox ? '' : '\nГостей: ') + '\nГород: \n\nС сайта Прокатеки: ' + location.href.split('#')[0];
       wa.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t);
       var a = load(), i = a.findIndex(function (x) { return x.id === item.getAttribute('data-pc-item'); });
       if (i > -1) { a[i].q = q(); a[i].s = set(); a[i].t = date.value; save(a); }
