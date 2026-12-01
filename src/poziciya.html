@@ -1,0 +1,827 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Позиция каталога в аренду — Прокатека</title><meta name="description" content="Шаблон: «[Название] в аренду — [размер], [для чего]. Доставка и монтаж в Москве и по России». Заполняется из каталога."><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#141414"><meta property="og:type" content="website"><meta property="og:site_name" content="Прокатека"><meta property="og:locale" content="ru_RU"><meta property="og:title" content="Позиция каталога в аренду — Прокатека"><meta property="og:description" content="Шаблон: «[Название] в аренду — [размер], [для чего]. Доставка и монтаж в Москве и по России». Заполняется из каталога."><meta property="og:image" content="assets/og.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="preload" href="assets/fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:Unbounded;src:url(assets/fonts/unbounded.woff2) format("woff2");font-weight:100 900;font-display:swap}@font-face{font-family:Manrope;src:url(assets/fonts/manrope.woff2) format("woff2");font-weight:100 900;font-display:swap}</style>
+
+<style>
+body{margin:0;background:#F7F7F4;color:#141414;font-family:'Manrope',system-ui,sans-serif}
+a{color:#141414}a:hover{color:#2F5BEA}
+input{font-family:'Manrope',system-ui,sans-serif}
+/*pk-resp*/
+
+
+.pk-g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pk-g12{grid-template-columns:repeat(12,minmax(0,1fr))}
+
+@media (max-width:900px){.pk-g4{grid-template-columns:repeat(2,minmax(0,1fr))}.pk-g12{grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+@media (max-width:520px){.pk-g4{grid-template-columns:minmax(0,1fr)}}
+/*pk-hdr*/
+.pk-burger{display:none}
+@media (max-width:760px){.pk-nav{display:none !important}.pk-burger{display:inline-flex}.pk-favtext{display:none}}
+@keyframes pkpop{0%{transform:scale(1)}40%{transform:scale(.5)}100%{transform:scale(1)}}
+@media (hover:hover){
+.pk-live:hover .pk-ico div,.pk-live:hover .pk-ico span{animation:pkpop .45s ease-in-out}
+.pk-live:hover .pk-ico div:nth-child(4n+1),.pk-live:hover .pk-ico span:nth-child(4n+1){animation-delay:.05s}
+.pk-live:hover .pk-ico div:nth-child(4n+2),.pk-live:hover .pk-ico span:nth-child(4n+2){animation-delay:.1s}
+.pk-live:hover .pk-ico div:nth-child(4n+3),.pk-live:hover .pk-ico span:nth-child(4n+3){animation-delay:.15s}
+
+}
+@keyframes pkbumpA{0%{transform:scale(1)}40%{transform:scale(1.5)}100%{transform:scale(1)}}
+@keyframes pkbumpB{0%{transform:scale(1)}40%{transform:scale(1.5)}100%{transform:scale(1)}}
+.pk-bumpA{animation:pkbumpA .45s ease}.pk-bumpB{animation:pkbumpB .45s ease}
+@keyframes pkflyA{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(38vw,-78vh) scale(.4)}}
+@keyframes pkflyB{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(38vw,-78vh) scale(.4)}}
+.pk-fly{position:fixed;left:50%;bottom:110px;width:18px;height:18px;border-radius:4px;background:#F5B700;box-shadow:0 0 0 3px #141414;z-index:60;pointer-events:none;opacity:0}
+.pk-flyA{animation:pkflyA .8s ease-in forwards}.pk-flyB{animation:pkflyB .8s ease-in forwards}
+@media (prefers-reduced-motion: reduce){.pk-live:hover .pk-ico div,.pk-live:hover .pk-ico span,.pk-bumpA,.pk-bumpB,.pk-flyA,.pk-flyB{animation:none}}
+/*pk-sprite*/
+.pk-fr{opacity:0}.pk-f0{opacity:1}
+@keyframes pkf0{0%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@keyframes pkf1{0%{opacity:0}25%{opacity:1}50%{opacity:0}100%{opacity:0}}
+@keyframes pkf2{0%{opacity:0}50%{opacity:1}75%{opacity:0}100%{opacity:0}}
+@keyframes pkf3{0%{opacity:0}75%{opacity:1}100%{opacity:1}}
+.pk-play .pk-fr{animation-duration:var(--pkT,.8s);animation-timing-function:steps(1,end);animation-iteration-count:infinite}
+.pk-play .pk-f0{animation-name:pkf0}.pk-play .pk-f1{animation-name:pkf1}.pk-play .pk-f2{animation-name:pkf2}.pk-play .pk-f3{animation-name:pkf3}
+
+
+
+
+
+
+
+
+@media (prefers-reduced-motion: reduce){.pk-play .pk-fr{animation:none}.pk-fr{opacity:0}.pk-f0{opacity:1}}
+/*pk-faq*/
+
+
+
+
+
+
+/*pk-ext*/
+.pk-tabbar{display:none}
+
+
+:focus-visible{outline:3px solid #2F5BEA;outline-offset:2px}
+@media (max-width:760px){footer a{display:inline-flex;align-items:center;min-height:32px}a:not(p a):not(li a){min-height:24px}a:not([style*="display"]){padding-top:3px;padding-bottom:3px}.pk-burger + a{display:none !important}.pk-fab{right:12px !important;bottom:84px !important}.pk-fab > button{display:none !important}.pk-tabbar{display:grid}body{padding-bottom:72px}div[style*="position: sticky; bottom: 16px"]{bottom:84px !important}}
+</style>
+<style>/*pk-slim*/
+.u1.u1{width:48px;height:48px;border:0;background:#F2F2EE;font-size:20px;font-weight:700;cursor:pointer;color:#141414}
+.u2.u2{padding:6px 12px;border-radius:999px;background:#FFFFFF;border:1px solid #E2E2DC;font-size:14px;font-weight:500}
+.u3.u3{margin:0;font-family:'Unbounded', sans-serif;font-weight:700;font-size:28px;letter-spacing:-0.02em}
+.u4.u4{display:flex;flex-wrap:wrap;gap:8px}
+.u5.u5{height:3px;background:currentColor}
+</style>
+<style>[hidden]{display:none !important}</style><style>.z1.z1{aspect-ratio:1;background:transparent}
+.z2.z2{aspect-ratio:1;background:#F5B700}
+.z3.z3{border-radius:1px;background:#2A2A27}
+.z4.z4{aspect-ratio:1;background:#F07FB0}
+.z5.z5{border-radius:1px;background:#E8553A}
+.z6.z6{height:3px;background:transparent}
+.z7.z7{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.z8.z8{aspect-ratio:1;background:currentColor}
+.z9.z9{height:3px;background:#12A36B}
+.z10.z10{display:grid;grid-template-rows:repeat(8, 6px);gap:2px}
+.z11.z11{width:44px;height:44px;border-radius:10px;border:2px solid #141414;background:#FFFFFF;color:#141414;font-size:20px;font-weight:700;cursor:pointer}
+.z12.z12{font-size:12px;font-weight:700;text-align:center;color:#B8B8B0}
+.z13.z13{min-height:44px;padding:0 16px;border-radius:10px;border:2px solid #141414;background:#FFFFFF;color:#141414;font-family:'Manrope', sans-serif;font-weight:700;font-size:15px;cursor:pointer}
+.z14.z14{border-radius:1px;background:#23B5D3}
+.z15.z15{display:flex;flex-direction:column;border-radius:16px;background:#FFFFFF;border:1px solid #E2E2DC;overflow:hidden}
+.z16.z16{width:14px;height:14px;margin-top:4px;border-radius:3px;background:#2F5BEA;flex:none}
+.z17.z17{border-radius:1px;background:#F5B700}
+.z18.z18{margin-top:auto;padding-top:12px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.z19.z19{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.45}
+.z20.z20{min-height:44px;padding:0 16px;border-radius:10px;border:2px solid #141414;background:#FFFFFF;color:#141414;font-family:'Manrope', sans-serif;font-weight:700;font-size:14px;cursor:pointer}
+.z21.z21{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #EFEFEA;font-size:16px}
+.z22.z22{padding:16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.z23.z23{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#45453F}
+.z24.z24{font-size:12px;font-weight:700;text-align:center;color:#FFFFFF}
+.z25.z25{font-size:13px;font-weight:700;color:#5C5C55}
+.z26.z26{position:relative;display:block;flex:none;width:32px;aspect-ratio:1}
+.z27.z27{margin:0;font-weight:700;text-align:right}
+.z28.z28{font-weight:700;font-size:16px}
+.z29.z29{display:flex;flex-direction:column}
+.z30.z30{font-size:13px;color:#45453F}
+</style></head><body>
+
+<div style="background: #F7F7F4; color: #141414; font-family: 'Manrope', system-ui, sans-serif; min-height: 100vh">
+
+
+<a href="novogodnij-korporativ.html" style="position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 40px; padding: 6px 16px; border-bottom: 1px solid rgba(128,128,128,0.25); background: #141414; color: #FFFFFF; text-decoration: none; font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 14px; line-height: 1.3; text-align: center">
+<span style="flex: none; display: grid; grid-template-columns: repeat(7, 3px)" aria-hidden="true">
+
+<span class="z6"></span>
+
+<span class="z6"></span>
+
+<span class="z6"></span>
+
+<span style="height: 3px; background: #F5B700"></span>
+
+<span class="z6"></span>
+
+<span class="z6"></span>
+
+<span class="z6"></span>
+
+<span class="z6"></span>
+
+<span class="z6"></span>
+
+<span class="z9"></span>
+
+<span class="z9"></span>
+
+<span class="z9"></span>
+
+<span class="z6"></span>
+
+<span class="z6"></span>
+
+<span class="z6"></span>
+
+<span class="z9"></span>
+
+<span class="z9"></span>
+
+<span class="z9"></span>
+
+<span class="z9"></span>
+
+<span class="z9"></span>
+
+<span class="z6"></span>
+
+<span class="z6"></span>
+
+<span class="z6"></span>
+
+<span class="z9"></span>
+
+<span class="z9"></span>
+
+<span class="z9"></span>
+
+<span class="z6"></span>
+
+<span class="z6"></span>
+
+<span class="z6"></span>
+
+<span class="z9"></span>
+
+<span class="z9"></span>
+
+<span class="z9"></span>
+
+<span class="z9"></span>
+
+<span class="z9"></span>
+
+<span class="z6"></span>
+
+<span class="z9"></span>
+
+<span class="z9"></span>
+
+<span class="z9"></span>
+
+<span class="z9"></span>
+
+<span class="z9"></span>
+
+<span class="z9"></span>
+
+<span class="z9"></span>
+
+<span class="z6"></span>
+
+<span class="z6"></span>
+
+<span class="z6"></span>
+
+<span class="z9"></span>
+
+<span class="z6"></span>
+
+<span class="z6"></span>
+
+<span class="z6"></span>
+
+</span>
+<span>Новогодние корпоративы: соберём праздник под ваших гостей</span><span style="flex: none; color: #F5B700" aria-hidden="true">→</span>
+</a>
+
+<header style="max-width: 1240px; margin: 0 auto; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="index.html" aria-label="Прокатека — на главную" style="display: flex; align-items: center; gap: 3px; text-decoration: none; font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 17px">
+<span style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 5px; background: #E8553A; color: #FFFFFF">П</span>
+<span style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 5px; background: #2F5BEA; color: #FFFFFF">Р</span>
+<span style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 5px; background: #F5B700; color: #141414">О</span>
+<span style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 5px; background: #7A4FE0; color: #FFFFFF">К</span>
+<span style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 5px; background: #12A36B; color: #FFFFFF">А</span>
+<span style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 5px; background: #1F1F1F; color: #FFFFFF">Т</span>
+<span style="font-weight: 500; font-size: 22px; color: #141414; padding-left: 4px">ека</span>
+</a>
+<nav aria-label="Основное меню" class="pk-nav" style="display: flex; flex-wrap: wrap; gap: 24px; font-weight: 500; font-size: 15px">
+<a href="index.html#catalog" style="text-decoration: none">Каталог</a>
+<a href="gotovye-resheniya.html" style="text-decoration: none">Готовые решения</a>
+<a href="ploshhadka-pro-platforma.html" style="text-decoration: none">Площадка</a>
+<a href="zhurnal.html" style="text-decoration: none">Журнал</a>
+<a href="o-nas.html" style="text-decoration: none">О нас</a>
+<a href="kontakty.html" style="text-decoration: none">Контакты</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 8px">
+
+
+<div style="display: inline-flex; align-items: center; font-family: 'Manrope', sans-serif; color: #141414">
+<button type="button" aria-expanded="false" aria-label="Поиск по каталогу" style="width: 44px; height: 44px; border-radius: 10px; border: 1px solid rgba(128,128,128,0.45); background: transparent; color: #141414; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0"><span style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); width: 18px" aria-hidden="true"><span class="z1"></span><span class="z8"></span><span class="z8"></span><span class="z8"></span><span class="z8"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z8"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z8"></span><span class="z1"></span><span class="z1"></span><span class="z8"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z8"></span><span class="z1"></span><span class="z1"></span><span class="z8"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z8"></span><span class="z1"></span><span class="z1"></span><span class="z8"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z8"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z8"></span><span class="z8"></span><span class="z8"></span><span class="z8"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z8"></span><span class="z8"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z8"></span><span class="z8"></span></span></button>
+
+
+<div class="pk-fab" style="position: fixed; right: 20px; bottom: 20px; z-index: 40; display: flex; flex-direction: column; align-items: flex-end; gap: 10px">
+
+<nav id="pk-fabmenu" hidden aria-label="Написать нам" style="width: 270px; max-width: calc(100vw - 24px); box-sizing: border-box; background: #FFFFFF; color: #141414; border: 2px solid #141414; border-radius: 16px; padding: 10px; display: flex; flex-direction: column; gap: 6px; box-shadow: 6px 6px 0 #F5B700">
+<span style="padding: 4px 6px; font-size: 13px; font-weight: 700; color: #45453F">Пришлите фото площадки — подскажем состав</span>
+
+<a data-goal="contact_tg" href="https://t.me/+79264614264" class="pk-play" style="--pkT: 1.6s; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 10px; border-radius: 10px; background: #F7F7F4; color: #141414; text-decoration: none">
+<span style="flex: none; width: 40px; height: 40px; border-radius: 8px; background: #FFFFFF; box-shadow: inset 0 0 0 2px #2F5BEA; display: flex; align-items: center; justify-content: center"><span class="z26" aria-hidden="true"><span class="pk-fr pk-f0" style="position: absolute; inset: 0; background-image: url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 12 12%27 shape-rendering=%27crispEdges%27%3E%3Cpath fill=%27%23141414%27 d=%27M4 1h4v1h-4zM3 2h6v1h-6zM3 3h1v1h-1zM8 3h1v1h-1zM4 4h1v1h-1zM7 4h1v1h-1z%27/%3E%3Cpath fill=%27%23F2C9A0%27 d=%27M4 3h4v1h-4zM3 4h1v1h-1zM5 4h2v1h-2zM8 4h1v1h-1zM3 5h6v1h-6zM4 6h1v1h-1zM7 6h1v1h-1z%27/%3E%3Cpath fill=%27%23C0504D%27 d=%27M5 6h2v1h-2z%27/%3E%3Cpath fill=%27%232F5BEA%27 d=%27M3 7h6v1h-6zM2 8h8v1h-8zM1 9h10v1h-10zM1 10h10v1h-10zM1 11h10v1h-10z%27/%3E%3C/svg%3E'); background-size: 100% 100%; background-repeat: no-repeat"></span><span class="pk-fr pk-f1" style="position: absolute; inset: 0; background-image: url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 12 12%27 shape-rendering=%27crispEdges%27%3E%3Cpath fill=%27%23141414%27 d=%27M4 1h4v1h-4zM3 2h6v1h-6zM3 3h1v1h-1zM8 3h1v1h-1zM4 4h1v1h-1zM7 4h1v1h-1z%27/%3E%3Cpath fill=%27%23F2C9A0%27 d=%27M4 3h4v1h-4zM10 3h2v1h-2zM3 4h1v1h-1zM5 4h2v1h-2zM8 4h1v1h-1zM10 4h2v1h-2zM3 5h6v1h-6zM4 6h1v1h-1zM7 6h1v1h-1z%27/%3E%3Cpath fill=%27%232F5BEA%27 d=%27M10 5h1v1h-1zM10 6h1v1h-1zM3 7h6v1h-6zM10 7h1v1h-1zM2 8h8v1h-8zM1 9h10v1h-10zM1 10h10v1h-10zM1 11h10v1h-10z%27/%3E%3Cpath fill=%27%23C0504D%27 d=%27M5 6h2v1h-2z%27/%3E%3C/svg%3E'); background-size: 100% 100%; background-repeat: no-repeat"></span><span class="pk-fr pk-f2" style="position: absolute; inset: 0; background-image: url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 12 12%27 shape-rendering=%27crispEdges%27%3E%3Cpath fill=%27%23141414%27 d=%27M4 1h4v1h-4zM3 2h6v1h-6zM3 3h1v1h-1zM8 3h1v1h-1zM4 4h1v1h-1zM7 4h1v1h-1z%27/%3E%3Cpath fill=%27%23F2C9A0%27 d=%27M4 3h4v1h-4zM3 4h1v1h-1zM5 4h2v1h-2zM8 4h1v1h-1zM3 5h6v1h-6zM10 5h2v1h-2zM4 6h1v1h-1zM7 6h1v1h-1zM10 6h2v1h-2z%27/%3E%3Cpath fill=%27%23C0504D%27 d=%27M5 6h2v1h-2z%27/%3E%3Cpath fill=%27%232F5BEA%27 d=%27M3 7h6v1h-6zM10 7h1v1h-1zM2 8h8v1h-8zM1 9h10v1h-10zM1 10h10v1h-10zM1 11h10v1h-10z%27/%3E%3C/svg%3E'); background-size: 100% 100%; background-repeat: no-repeat"></span><span class="pk-fr pk-f3" style="position: absolute; inset: 0; background-image: url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 12 12%27 shape-rendering=%27crispEdges%27%3E%3Cpath fill=%27%23141414%27 d=%27M4 1h4v1h-4zM3 2h6v1h-6zM3 3h1v1h-1zM8 3h1v1h-1zM4 4h1v1h-1zM7 4h1v1h-1z%27/%3E%3Cpath fill=%27%23F2C9A0%27 d=%27M4 3h4v1h-4zM10 3h2v1h-2zM3 4h1v1h-1zM5 4h2v1h-2zM8 4h1v1h-1zM10 4h2v1h-2zM3 5h6v1h-6zM4 6h1v1h-1zM7 6h1v1h-1z%27/%3E%3Cpath fill=%27%232F5BEA%27 d=%27M10 5h1v1h-1zM10 6h1v1h-1zM3 7h6v1h-6zM10 7h1v1h-1zM2 8h8v1h-8zM1 9h10v1h-10zM1 10h10v1h-10zM1 11h10v1h-10z%27/%3E%3Cpath fill=%27%23C0504D%27 d=%27M5 6h2v1h-2z%27/%3E%3C/svg%3E'); background-size: 100% 100%; background-repeat: no-repeat"></span></span></span>
+<span class="z29"><b style="font-size: 15px">Влад</b><span class="z30">Telegram · +7 926 461-42-64</span></span>
+</a>
+
+<a data-goal="contact_wa" href="https://wa.me/79264614264" class="pk-play" style="--pkT: 1.6s; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 10px; border-radius: 10px; background: #F7F7F4; color: #141414; text-decoration: none">
+<span style="flex: none; width: 40px; height: 40px; border-radius: 8px; background: #FFFFFF; box-shadow: inset 0 0 0 2px #12A36B; display: flex; align-items: center; justify-content: center"><span class="z26" aria-hidden="true"><span class="pk-fr pk-f0" style="position: absolute; inset: 0; background-image: url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 12 12%27 shape-rendering=%27crispEdges%27%3E%3Cpath fill=%27%23141414%27 d=%27M4 1h4v1h-4zM3 2h6v1h-6zM3 3h1v1h-1zM8 3h1v1h-1zM4 4h1v1h-1zM7 4h1v1h-1z%27/%3E%3Cpath fill=%27%23F2C9A0%27 d=%27M4 3h4v1h-4zM3 4h1v1h-1zM5 4h2v1h-2zM8 4h1v1h-1zM3 5h6v1h-6zM4 6h1v1h-1zM7 6h1v1h-1z%27/%3E%3Cpath fill=%27%23C0504D%27 d=%27M5 6h2v1h-2z%27/%3E%3Cpath fill=%27%2312A36B%27 d=%27M3 7h6v1h-6zM2 8h8v1h-8zM1 9h10v1h-10zM1 10h10v1h-10zM1 11h10v1h-10z%27/%3E%3C/svg%3E'); background-size: 100% 100%; background-repeat: no-repeat"></span><span class="pk-fr pk-f1" style="position: absolute; inset: 0; background-image: url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 12 12%27 shape-rendering=%27crispEdges%27%3E%3Cpath fill=%27%23141414%27 d=%27M4 1h4v1h-4zM3 2h6v1h-6zM3 3h1v1h-1zM8 3h1v1h-1zM4 4h1v1h-1zM7 4h1v1h-1z%27/%3E%3Cpath fill=%27%23F2C9A0%27 d=%27M4 3h4v1h-4zM10 3h2v1h-2zM3 4h1v1h-1zM5 4h2v1h-2zM8 4h1v1h-1zM10 4h2v1h-2zM3 5h6v1h-6zM4 6h1v1h-1zM7 6h1v1h-1z%27/%3E%3Cpath fill=%27%2312A36B%27 d=%27M10 5h1v1h-1zM10 6h1v1h-1zM3 7h6v1h-6zM10 7h1v1h-1zM2 8h8v1h-8zM1 9h10v1h-10zM1 10h10v1h-10zM1 11h10v1h-10z%27/%3E%3Cpath fill=%27%23C0504D%27 d=%27M5 6h2v1h-2z%27/%3E%3C/svg%3E'); background-size: 100% 100%; background-repeat: no-repeat"></span><span class="pk-fr pk-f2" style="position: absolute; inset: 0; background-image: url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 12 12%27 shape-rendering=%27crispEdges%27%3E%3Cpath fill=%27%23141414%27 d=%27M4 1h4v1h-4zM3 2h6v1h-6zM3 3h1v1h-1zM8 3h1v1h-1zM4 4h1v1h-1zM7 4h1v1h-1z%27/%3E%3Cpath fill=%27%23F2C9A0%27 d=%27M4 3h4v1h-4zM3 4h1v1h-1zM5 4h2v1h-2zM8 4h1v1h-1zM3 5h6v1h-6zM10 5h2v1h-2zM4 6h1v1h-1zM7 6h1v1h-1zM10 6h2v1h-2z%27/%3E%3Cpath fill=%27%23C0504D%27 d=%27M5 6h2v1h-2z%27/%3E%3Cpath fill=%27%2312A36B%27 d=%27M3 7h6v1h-6zM10 7h1v1h-1zM2 8h8v1h-8zM1 9h10v1h-10zM1 10h10v1h-10zM1 11h10v1h-10z%27/%3E%3C/svg%3E'); background-size: 100% 100%; background-repeat: no-repeat"></span><span class="pk-fr pk-f3" style="position: absolute; inset: 0; background-image: url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 12 12%27 shape-rendering=%27crispEdges%27%3E%3Cpath fill=%27%23141414%27 d=%27M4 1h4v1h-4zM3 2h6v1h-6zM3 3h1v1h-1zM8 3h1v1h-1zM4 4h1v1h-1zM7 4h1v1h-1z%27/%3E%3Cpath fill=%27%23F2C9A0%27 d=%27M4 3h4v1h-4zM10 3h2v1h-2zM3 4h1v1h-1zM5 4h2v1h-2zM8 4h1v1h-1zM10 4h2v1h-2zM3 5h6v1h-6zM4 6h1v1h-1zM7 6h1v1h-1z%27/%3E%3Cpath fill=%27%2312A36B%27 d=%27M10 5h1v1h-1zM10 6h1v1h-1zM3 7h6v1h-6zM10 7h1v1h-1zM2 8h8v1h-8zM1 9h10v1h-10zM1 10h10v1h-10zM1 11h10v1h-10z%27/%3E%3Cpath fill=%27%23C0504D%27 d=%27M5 6h2v1h-2z%27/%3E%3C/svg%3E'); background-size: 100% 100%; background-repeat: no-repeat"></span></span></span>
+<span class="z29"><b style="font-size: 15px">Влад</b><span class="z30">WhatsApp · +7 926 461-42-64</span></span>
+</a>
+
+<a data-goal="contact_call" href="tel:+79264614264" style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 10px; border-radius: 10px; background: #F7F7F4; color: #141414; text-decoration: none">
+<span style="flex: none; width: 32px; height: 32px; border-radius: 6px; background: #F5B700; color: #141414; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800" aria-hidden="true">ТЕЛ</span>
+<span class="z29"><b style="font-size: 15px">Позвонить</b><span class="z30">+7 926 461-42-64 · 9:00–22:00</span></span>
+</a>
+</nav>
+
+<button type="button" data-fab data-goal="fab_open" aria-expanded="false" aria-label="Написать нам" style="display: inline-flex; align-items: center; gap: 10px; min-height: 56px; min-width: 56px; justify-content: center; padding: 0 18px 0 16px; box-sizing: border-box; border-radius: 16px; border: 2px solid #141414; background: #141414; color: #FFFFFF; font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 15px; cursor: pointer; box-shadow: 4px 4px 0 #F5B700">
+<span style="display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); width: 22px" aria-hidden="true"><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z1"></span><span class="z2"></span><span class="z2"></span><span class="z1"></span><span class="z2"></span><span class="z2"></span><span class="z1"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z2"></span><span class="z2"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span></span>
+<span class="pk-fabtext">Написать</span>
+</button>
+</div>
+<nav class="pk-tabbar" aria-label="Быстрые действия" style="position: fixed; left: 0; right: 0; bottom: 0; z-index: 41; grid-template-columns: repeat(3, minmax(0, 1fr)); background: #141414; border-top: 2px solid #F5B700; padding-bottom: env(safe-area-inset-bottom)">
+<a href="index.html#catalog" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-height: 62px; color: #FFFFFF; text-decoration: none; font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 12px"><span style="display: grid; grid-template-columns: repeat(3, 6px); gap: 1px" aria-hidden="true"><span style="height: 6px; background: #12A36B"></span><span style="height: 6px; background: #E8553A"></span><span style="height: 6px; background: #23B5D3"></span><span style="height: 6px; background: #EDEDE8"></span><span style="height: 6px; background: #2F5BEA"></span><span style="height: 6px; background: #F07FB0"></span><span style="height: 6px; background: #7A4FE0"></span><span style="height: 6px; background: #A3C93A"></span><span style="height: 6px; background: #F5B700"></span></span>Каталог</a>
+<a href="izbrannoe.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-height: 62px; color: #FFFFFF; text-decoration: none; font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 12px"><span style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); width: 20px" aria-hidden="true"><span class="z1"></span><span class="z4"></span><span class="z4"></span><span class="z1"></span><span class="z4"></span><span class="z4"></span><span class="z1"></span><span class="z4"></span><span class="z4"></span><span class="z4"></span><span class="z4"></span><span class="z4"></span><span class="z4"></span><span class="z4"></span><span class="z4"></span><span class="z4"></span><span class="z4"></span><span class="z4"></span><span class="z4"></span><span class="z4"></span><span class="z4"></span><span class="z1"></span><span class="z4"></span><span class="z4"></span><span class="z4"></span><span class="z4"></span><span class="z4"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z4"></span><span class="z4"></span><span class="z4"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z4"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span></span>Избранное</a>
+<button type="button" data-fab data-goal="fab_open" aria-expanded="false" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-height: 62px; border: 0; background: transparent; color: #FFFFFF; font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 12px; cursor: pointer; padding: 0"><span style="display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); width: 20px" aria-hidden="true"><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z1"></span><span class="z2"></span><span class="z2"></span><span class="z1"></span><span class="z2"></span><span class="z2"></span><span class="z1"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z2"></span><span class="z2"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span></span>Написать</button>
+</nav>
+</div>
+
+<a href="izbrannoe.html" aria-label="Избранное: 0" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid rgba(128,128,128,0.45); text-decoration: none; font-weight: 700; font-size: 14px; color: inherit">
+<span style="display: grid; grid-template-columns: repeat(3, 5px); gap: 1px" aria-hidden="true"><span style="height: 5px; border-radius: 1px; background: #12A36B"></span><span style="height: 5px; border-radius: 1px; background: #E8553A"></span><span style="height: 5px; border-radius: 1px; background: #23B5D3"></span><span style="height: 5px; border-radius: 1px; background: #EDEDE8"></span><span style="height: 5px; border-radius: 1px; background: #2F5BEA"></span><span style="height: 5px; border-radius: 1px; background: #F07FB0"></span><span style="height: 5px; border-radius: 1px; background: #7A4FE0"></span><span style="height: 5px; border-radius: 1px; background: #A3C93A"></span><span style="height: 5px; border-radius: 1px; background: #F5B700"></span></span>
+<span class="pk-favtext">Избранное</span>
+<span class="" style="min-width: 22px; height: 22px; padding: 0 6px; box-sizing: border-box; border-radius: 999px; background: #F5B700; color: #141414; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800">0</span>
+</a>
+<button type="button" class="pk-burger" aria-expanded="false" aria-label="Меню" style="width: 44px; height: 44px; border-radius: 10px; border: 1px solid rgba(128,128,128,0.45); background: transparent; color: inherit; align-items: center; justify-content: center; cursor: pointer; padding: 0"><span style="display: grid; gap: 3px; width: 18px" aria-hidden="true"><span class="u5"></span><span class="u5"></span><span class="u5"></span></span></button>
+<a href="izbrannoe.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 10px; background: #141414; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 15px">Получить расчёт</a>
+</div>
+</header>
+
+<nav id="pk-menu" hidden aria-label="Меню" style="width: 100%; max-width: 1240px; box-sizing: border-box; margin: 0 auto; padding: 0 24px 16px; display: flex; flex-direction: column; gap: 6px">
+<a href="index.html#catalog" style="min-height: 48px; display: flex; align-items: center; padding: 0 14px; border-radius: 10px; background: rgba(128,128,128,0.14); text-decoration: none; font-weight: 700; font-size: 16px; color: inherit">Каталог</a>
+<a href="gotovye-resheniya.html" style="min-height: 48px; display: flex; align-items: center; padding: 0 14px; border-radius: 10px; background: rgba(128,128,128,0.14); text-decoration: none; font-weight: 700; font-size: 16px; color: inherit">Готовые решения</a>
+<a href="ploshhadka-pro-platforma.html" style="min-height: 48px; display: flex; align-items: center; padding: 0 14px; border-radius: 10px; background: rgba(128,128,128,0.14); text-decoration: none; font-weight: 700; font-size: 16px; color: inherit">Площадка для мероприятий</a>
+<a href="zhurnal.html" style="min-height: 48px; display: flex; align-items: center; padding: 0 14px; border-radius: 10px; background: rgba(128,128,128,0.14); text-decoration: none; font-weight: 700; font-size: 16px; color: inherit">Журнал</a>
+<a href="o-nas.html" style="min-height: 48px; display: flex; align-items: center; padding: 0 14px; border-radius: 10px; background: rgba(128,128,128,0.14); text-decoration: none; font-weight: 700; font-size: 16px; color: inherit">О нас</a>
+<a href="kontakty.html" style="min-height: 48px; display: flex; align-items: center; padding: 0 14px; border-radius: 10px; background: rgba(128,128,128,0.14); text-decoration: none; font-weight: 700; font-size: 16px; color: inherit">Контакты</a>
+<a href="izbrannoe.html" style="min-height: 48px; display: flex; align-items: center; padding: 0 14px; border-radius: 10px; background: rgba(128,128,128,0.14); text-decoration: none; font-weight: 700; font-size: 16px; color: inherit">Избранное и заявка</a>
+</nav>
+
+<span class="pk-fly " aria-hidden="true"></span>
+
+<div style="max-width: 1240px; margin: 0 auto; padding: 8px 24px 0; font-size: 14px; font-weight: 500; color: #5C5C55"><a href="index.html">Главная</a> / <a href="arenda-shatrov.html">Шатры</a> / Пагода 5×5 м</div>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 24px 24px 56px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+
+<div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="position: relative; aspect-ratio: 4 / 3; border-radius: 20px; background: #E7ECFC; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px">
+<div style="display: block; aspect-ratio: 1; background-image: url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27 shape-rendering=%27crispEdges%27%3E%3Cg fill=%27rgba(47,91,234,0.08)%27%3E%3Crect x=%270.05%27 y=%270.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%270.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%270.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%270.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%270.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%270.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%270.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%270.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%270.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%270.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%270.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2715.05%27 y=%270.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%270.05%27 y=%271.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%271.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%271.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%271.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%271.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%271.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%271.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%271.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%271.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%271.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%271.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%271.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2715.05%27 y=%271.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%270.05%27 y=%272.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%272.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%272.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%272.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%272.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%272.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%272.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%272.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%272.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%272.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%272.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%272.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%272.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%272.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2715.05%27 y=%272.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%270.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2715.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%270.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2715.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%270.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2715.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%270.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2715.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%270.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2715.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%270.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2715.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2715.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%270.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2715.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%270.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2715.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%270.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2715.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%270.05%27 y=%2714.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%2714.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%2714.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%2714.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%2714.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%2714.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%2714.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2715.05%27 y=%2714.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3C/g%3E%3Cg fill=%27%232F5BEA%27%3E%3Crect x=%277.05%27 y=%270.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%270.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%270.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%270.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%271.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%271.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%271.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%272.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%270.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2715.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%270.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%2714.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%2714.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%2714.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%2714.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%2714.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%2714.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%2714.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%2714.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%270.05%27 y=%2715.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%2715.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%2715.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%2715.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%2715.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%2715.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%2715.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%2715.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%2715.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%2715.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%2715.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%2715.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%2715.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%2715.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%2715.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2715.05%27 y=%2715.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3C/g%3E%3C/svg%3E'); background-size: 100% 100%; background-repeat: no-repeat; width: 176px" aria-hidden="true"></div>
+<div style="font-size: 15px; font-weight: 700; color: #3A4A7A">общий вид</div>
+<span style="position: absolute; top: 16px; left: 16px; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: #FFFFFF; font-size: 13px; font-weight: 700"><span style="width: 10px; height: 10px; border-radius: 2px; background: #2F5BEA" aria-hidden="true"></span>Шатры</span>
+</div>
+<div class="pk-g4" style="display: grid; gap: 10px" aria-label="Фото позиции">
+
+<button type="button" aria-pressed="true" style="aspect-ratio: 4 / 3; border-radius: 12px; border: 3px solid #2F5BEA; background: #E7ECFC; font-family: 'Manrope', sans-serif; font-size: 12px; font-weight: 700; color: #3A4A7A; cursor: pointer">общий вид</button>
+
+<button type="button" aria-pressed="false" style="aspect-ratio: 4 / 3; border-radius: 12px; border: 3px solid transparent; background: #DCE4FB; font-family: 'Manrope', sans-serif; font-size: 12px; font-weight: 700; color: #3A4A7A; cursor: pointer">внутри</button>
+
+<button type="button" aria-pressed="false" style="aspect-ratio: 4 / 3; border-radius: 12px; border: 3px solid transparent; background: #D2DBF8; font-family: 'Manrope', sans-serif; font-size: 12px; font-weight: 700; color: #3A4A7A; cursor: pointer">вечером</button>
+
+<button type="button" aria-pressed="false" style="aspect-ratio: 4 / 3; border-radius: 12px; border: 3px solid transparent; background: #EEF1FD; font-family: 'Manrope', sans-serif; font-size: 12px; font-weight: 700; color: #3A4A7A; cursor: pointer">схема</button>
+
+</div>
+</div>
+
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h1 style="margin: 0; font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.08; letter-spacing: -0.02em">Шатёр «Пагода» 5×5 м</h1>
+<p style="margin: 0; font-size: 17px; line-height: 1.5; color: #45453F">Нарядная остроконечная крыша — для свадебной регистрации, welcome-зоны или бара. Можно ставить несколько в ряд.</p>
+</div>
+<div class="u4">
+<span class="u2">25 м²</span>
+<span class="u2">до 12 гостей за столами</span>
+
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #E2E2DC; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; align-items: baseline; gap: 8px">
+<span style="font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 24px">Цена по запросу</span>
+<span style="font-size: 15px; color: #5C5C55"></span>
+</div>
+<fieldset style="border: 0; margin: 0; padding: 0">
+<legend style="font-weight: 700; font-size: 15px; padding: 0; margin-bottom: 10px">Срок</legend>
+<div class="u4">
+
+<button type="button" aria-pressed="true" style="min-height: 44px; padding: 0 16px; border-radius: 10px; border: 2px solid #141414; background: #141414; color: #FFFFFF; font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 14px; cursor: pointer">1 сутки</button>
+
+<button type="button" aria-pressed="false" class="z20">2 суток</button>
+
+<button type="button" aria-pressed="false" class="z20">3 и больше</button>
+
+</div>
+</fieldset>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end">
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 15px">Дата события
+<input type="date" value="" style="min-height: 48px; padding: 0 12px; border-radius: 10px; border: 1px solid #C9C9C2; background: #FFFFFF; font-size: 16px; color: #141414">
+</label>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-weight: 700; font-size: 15px" id="qty-label">Количество</span>
+<div style="display: flex; align-items: center; border: 1px solid #C9C9C2; border-radius: 10px; overflow: hidden" role="group" aria-labelledby="qty-label">
+<button type="button" aria-label="Меньше" class="u1">−</button>
+<span style="min-width: 48px; text-align: center; font-weight: 700; font-size: 17px" aria-live="polite">1</span>
+<button type="button" aria-label="Больше" class="u1">+</button>
+</div>
+</div>
+</div>
+<div style="display: flex; gap: 10px">
+<button type="button" aria-pressed="false" style="flex: 1; min-height: 56px; border-radius: 12px; border: 2px solid #141414; background: #F5B700; color: #141414; font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 17px; cursor: pointer">Добавить в избранное</button><a data-goal="contact_wa" href="https://wa.me/79264614264?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%C2%AB%D0%A8%D0%B0%D1%82%D1%91%D1%80%20%C2%AB%D0%9F%D0%B0%D0%B3%D0%BE%D0%B4%D0%B0%C2%BB%205%C3%975%20%D0%BC%C2%BB.%0A%D0%94%D0%B0%D1%82%D0%B0%3A%20%0A%D0%93%D0%BE%D1%81%D1%82%D0%B5%D0%B9%3A%20%0A%D0%93%D0%BE%D1%80%D0%BE%D0%B4%3A%20%0A%0A%D0%A1%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%D0%9F%D1%80%D0%BE%D0%BA%D0%B0%D1%82%D0%B5%D0%BA%D0%B8%20%C2%B7%20%D0%9F-1311-471%20%C2%B7%20%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0%20%C2%AB%D0%A8%D0%B0%D1%82%D1%91%D1%80%20%C2%AB%D0%9F%D0%B0%D0%B3%D0%BE%D0%B4%D0%B0%C2%BB%205%C3%975%20%D0%BC%C2%BB" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 18px; border-radius: 12px; border: 2px solid #141414; color: #141414; text-decoration: none; font-weight: 700; font-size: 16px">Спросить в WhatsApp</a>
+</div>
+<div style="font-size: 14px; line-height: 1.5; color: #45453F">Доставку, монтаж и демонтаж считаем индивидуально — они зависят от площадки и даты.</div>
+</div>
+</div>
+</section>
+
+<section style="background: #FFFFFF; border-top: 1px solid #E2E2DC; border-bottom: 1px solid #E2E2DC">
+<div style="max-width: 1240px; margin: 0 auto; padding: 56px 24px; display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<h2 class="u3">Характеристики</h2>
+<dl style="margin: 0; display: flex; flex-direction: column">
+
+<div class="z21">
+<dt style="color: #5C5C55">Размер</dt>
+<dd class="z27">5 × 5 м</dd>
+</div>
+
+<div class="z21">
+<dt style="color: #5C5C55">Площадь</dt>
+<dd class="z27">25 м²</dd>
+</div>
+
+<div class="z21">
+<dt style="color: #5C5C55">Вместимость</dt>
+<dd class="z27">банкет до 12 · фуршет до 17 · церемония до 20</dd>
+</div>
+
+</dl>
+</div>
+<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<h2 class="u3">Что входит</h2>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px">
+
+<li class="z19"><span class="z16" aria-hidden="true"></span>Каркас и тент</li>
+
+<li class="z19"><span class="z16" aria-hidden="true"></span>Крепления и утяжелители</li>
+
+<li class="z19"><span class="z16" aria-hidden="true"></span>Доставка по Москве и по всей России — считаем индивидуально</li>
+
+<li class="z19"><span class="z16" aria-hidden="true"></span>Монтаж и демонтаж бригадой</li>
+
+<li class="z19"><span class="z16" aria-hidden="true"></span>Стенки — по запросу</li>
+
+</ul>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 64px 24px 8px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
+<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<div style="font-size: 14px; font-weight: 700; color: #45453F">Схема-пример · вид сверху</div>
+<h2 style="margin: 0; font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: clamp(26px, 3vw, 38px); letter-spacing: -0.02em; line-height: 1.1">Что поместится внутри</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #45453F">Шатёр 5×5 м — это 25 м², на банкете в среднем 2 м² на гостя. Выберите формат — покажем, как обычно расставляем. Точную схему нарисуем под вашу площадку.</p>
+<div class="u4" role="group" aria-label="Формат">
+
+<button type="button" aria-pressed="true" style="min-height: 44px; padding: 0 16px; border-radius: 10px; border: 2px solid #141414; background: #141414; color: #FFFFFF; font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 15px; cursor: pointer">Банкет</button>
+
+<button type="button" aria-pressed="false" class="z13">Фуршет</button>
+
+<button type="button" aria-pressed="false" class="z13">Церемония</button>
+
+<button type="button" aria-pressed="false" class="z13">Лаунж и бар</button>
+
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 20px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E2E2DC">
+<div style="display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap"><span style="font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 30px">до 12</span><span style="font-size: 15px; color: #45453F">гостей за столами</span></div>
+<div style="font-size: 15px; line-height: 1.5">2 круглых стола Ø 120 по 6 гостей и свободные проходы для официантов.</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px">
+
+<span class="z23"><span style="width: 12px; height: 12px; border-radius: 2px; background: #E8553A" aria-hidden="true"></span>столы</span>
+
+<span class="z23"><span style="width: 12px; height: 12px; border-radius: 2px; background: #141414" aria-hidden="true"></span>стулья</span>
+
+<span class="z23"><span style="width: 12px; height: 12px; border-radius: 2px; background: #2F5BEA" aria-hidden="true"></span>стенки шатра</span>
+
+</div>
+</div>
+</div>
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 8px">
+<div style="width: 100%; max-width: 460px; display: block; aspect-ratio: 1; background-image: url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27 shape-rendering=%27crispEdges%27%3E%3Cg fill=%27%232F5BEA%27%3E%3Crect x=%270.05%27 y=%270.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%270.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%270.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%270.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%270.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%270.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%270.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%270.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%270.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%270.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%270.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%270.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%270.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%270.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%270.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2715.05%27 y=%270.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2716.05%27 y=%270.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2717.05%27 y=%270.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2718.05%27 y=%270.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2719.05%27 y=%270.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%270.05%27 y=%271.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2719.05%27 y=%271.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%270.05%27 y=%272.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2719.05%27 y=%272.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%270.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2719.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%270.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2719.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%270.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2719.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%270.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2719.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%270.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2719.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%270.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2719.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%270.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2719.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%270.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2719.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%270.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2719.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%270.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2719.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%270.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2719.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%270.05%27 y=%2714.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2719.05%27 y=%2714.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%270.05%27 y=%2715.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2719.05%27 y=%2715.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%270.05%27 y=%2716.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2719.05%27 y=%2716.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%270.05%27 y=%2717.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2719.05%27 y=%2717.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%270.05%27 y=%2718.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2719.05%27 y=%2718.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%270.05%27 y=%2719.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%2719.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%2719.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%2719.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%2719.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%2719.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%2719.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%2719.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%2719.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%2719.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%2719.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2715.05%27 y=%2719.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2716.05%27 y=%2719.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2717.05%27 y=%2719.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2718.05%27 y=%2719.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2719.05%27 y=%2719.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3C/g%3E%3Cg fill=%27%23EEF2FD%27%3E%3Crect x=%271.05%27 y=%271.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%271.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%271.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%271.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%271.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%271.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%271.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%271.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%271.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%271.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%271.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%271.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%271.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%271.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2715.05%27 y=%271.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2716.05%27 y=%271.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2717.05%27 y=%271.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2718.05%27 y=%271.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%272.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%272.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%272.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%272.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%272.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%272.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%272.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%272.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%272.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%272.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%272.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%272.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%272.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%272.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2715.05%27 y=%272.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2716.05%27 y=%272.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2717.05%27 y=%272.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2718.05%27 y=%272.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2715.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2716.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2717.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2718.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2715.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2716.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2717.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2718.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2715.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2716.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2717.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2718.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2715.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2716.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2717.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2718.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2715.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2716.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2717.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2718.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2716.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2717.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2718.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2715.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2716.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2717.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2718.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2716.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2717.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2718.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2715.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2716.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2717.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2718.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2715.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2716.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2717.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2718.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2715.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2716.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2717.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2718.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%2714.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%2714.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%2714.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%2714.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%2714.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%2714.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%2714.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%2714.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%2714.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%2714.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%2714.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%2714.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%2714.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%2714.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2715.05%27 y=%2714.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2716.05%27 y=%2714.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2717.05%27 y=%2714.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2718.05%27 y=%2714.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%2715.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%2715.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%2715.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%2715.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%2715.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%2715.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%2715.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%2715.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%2715.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%2715.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%2715.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%2715.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%2715.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%2715.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2715.05%27 y=%2715.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2716.05%27 y=%2715.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2717.05%27 y=%2715.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2718.05%27 y=%2715.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%2716.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%2716.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%2716.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%2716.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%2716.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%2716.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%2716.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%2716.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%2716.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%2716.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%2716.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%2716.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%2716.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%2716.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2715.05%27 y=%2716.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2716.05%27 y=%2716.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2717.05%27 y=%2716.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2718.05%27 y=%2716.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%2717.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%2717.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%2717.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%2717.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%2717.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%2717.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%2717.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%2717.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%2717.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%2717.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%2717.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%2717.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%2717.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%2717.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2715.05%27 y=%2717.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2716.05%27 y=%2717.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2717.05%27 y=%2717.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2718.05%27 y=%2717.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%2718.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%2718.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%2718.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%2718.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%2718.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%2718.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%2718.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%2718.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%2718.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%2718.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%2718.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%2718.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%2718.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%2718.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2715.05%27 y=%2718.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2716.05%27 y=%2718.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2717.05%27 y=%2718.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2718.05%27 y=%2718.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%2719.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%2719.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%2719.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%2719.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3C/g%3E%3Cg fill=%27%23141414%27%3E%3Crect x=%276.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2715.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2715.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3C/g%3E%3Cg fill=%27%23E8553A%27%3E%3Crect x=%275.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3C/g%3E%3C/svg%3E'); background-size: 100% 100%; background-repeat: no-repeat" role="img" aria-label="Схема шатра 5×5 м: банкет, до 12 гостей за столами"></div>
+<div style="font-size: 13px; font-weight: 700; color: #45453F">↑ вход · одна клетка = 25 см</div>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 40px 24px 8px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px 40px; padding: 24px 28px; border-radius: 20px; background: #141414; color: #FFFFFF">
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<div style="font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 20px">Когда берут чаще всего</div>
+<div style="font-size: 15px; line-height: 1.5; color: #D6D6D0">Пик — июнь–август: свадьбы и выпускные. На летние выходные бронируйте заранее.</div>
+<a href="zhurnal.html" style="align-self: flex-start; color: #F5B700; font-weight: 700; font-size: 15px">Идеи и советы в журнале →</a>
+</div>
+<div class="pk-g12" style="flex: 2 1 520px; min-width: 0; display: grid; gap: 6px" role="img" aria-label="Сезонность: пик спроса июнь–август, спокойно с ноября по февраль">
+
+<span class="z7">
+<span class="z10">
+
+<span class="z3"></span>
+
+<span class="z3"></span>
+
+<span class="z3"></span>
+
+<span class="z3"></span>
+
+<span class="z3"></span>
+
+<span class="z3"></span>
+
+<span class="z3"></span>
+
+<span class="z14"></span>
+
+</span>
+<span class="z12">Янв</span>
+</span>
+
+<span class="z7">
+<span class="z10">
+
+<span class="z3"></span>
+
+<span class="z3"></span>
+
+<span class="z3"></span>
+
+<span class="z3"></span>
+
+<span class="z3"></span>
+
+<span class="z3"></span>
+
+<span class="z3"></span>
+
+<span class="z14"></span>
+
+</span>
+<span class="z12">Фев</span>
+</span>
+
+<span class="z7">
+<span class="z10">
+
+<span class="z3"></span>
+
+<span class="z3"></span>
+
+<span class="z3"></span>
+
+<span class="z3"></span>
+
+<span class="z3"></span>
+
+<span class="z3"></span>
+
+<span class="z14"></span>
+
+<span class="z14"></span>
+
+</span>
+<span class="z12">Мар</span>
+</span>
+
+<span class="z7">
+<span class="z10">
+
+<span class="z3"></span>
+
+<span class="z3"></span>
+
+<span class="z3"></span>
+
+<span class="z3"></span>
+
+<span class="z14"></span>
+
+<span class="z14"></span>
+
+<span class="z14"></span>
+
+<span class="z14"></span>
+
+</span>
+<span class="z12">Апр</span>
+</span>
+
+<span class="z7">
+<span class="z10">
+
+<span class="z3"></span>
+
+<span class="z3"></span>
+
+<span class="z17"></span>
+
+<span class="z17"></span>
+
+<span class="z17"></span>
+
+<span class="z17"></span>
+
+<span class="z17"></span>
+
+<span class="z17"></span>
+
+</span>
+<span class="z12">Май</span>
+</span>
+
+<span class="z7">
+<span class="z10">
+
+<span class="z5"></span>
+
+<span class="z5"></span>
+
+<span class="z5"></span>
+
+<span class="z5"></span>
+
+<span class="z5"></span>
+
+<span class="z5"></span>
+
+<span class="z5"></span>
+
+<span class="z5"></span>
+
+</span>
+<span class="z24">Июн</span>
+</span>
+
+<span class="z7">
+<span class="z10">
+
+<span class="z5"></span>
+
+<span class="z5"></span>
+
+<span class="z5"></span>
+
+<span class="z5"></span>
+
+<span class="z5"></span>
+
+<span class="z5"></span>
+
+<span class="z5"></span>
+
+<span class="z5"></span>
+
+</span>
+<span class="z24">Июл</span>
+</span>
+
+<span class="z7">
+<span class="z10">
+
+<span class="z5"></span>
+
+<span class="z5"></span>
+
+<span class="z5"></span>
+
+<span class="z5"></span>
+
+<span class="z5"></span>
+
+<span class="z5"></span>
+
+<span class="z5"></span>
+
+<span class="z5"></span>
+
+</span>
+<span class="z24">Авг</span>
+</span>
+
+<span class="z7">
+<span class="z10">
+
+<span class="z3"></span>
+
+<span class="z3"></span>
+
+<span class="z17"></span>
+
+<span class="z17"></span>
+
+<span class="z17"></span>
+
+<span class="z17"></span>
+
+<span class="z17"></span>
+
+<span class="z17"></span>
+
+</span>
+<span class="z12">Сен</span>
+</span>
+
+<span class="z7">
+<span class="z10">
+
+<span class="z3"></span>
+
+<span class="z3"></span>
+
+<span class="z3"></span>
+
+<span class="z3"></span>
+
+<span class="z3"></span>
+
+<span class="z14"></span>
+
+<span class="z14"></span>
+
+<span class="z14"></span>
+
+</span>
+<span class="z12">Окт</span>
+</span>
+
+<span class="z7">
+<span class="z10">
+
+<span class="z3"></span>
+
+<span class="z3"></span>
+
+<span class="z3"></span>
+
+<span class="z3"></span>
+
+<span class="z3"></span>
+
+<span class="z3"></span>
+
+<span class="z3"></span>
+
+<span class="z14"></span>
+
+</span>
+<span class="z12">Ноя</span>
+</span>
+
+<span class="z7">
+<span class="z10">
+
+<span class="z3"></span>
+
+<span class="z3"></span>
+
+<span class="z3"></span>
+
+<span class="z3"></span>
+
+<span class="z3"></span>
+
+<span class="z3"></span>
+
+<span class="z14"></span>
+
+<span class="z14"></span>
+
+</span>
+<span class="z12">Дек</span>
+</span>
+
+</div>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 56px 24px 120px; display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0; font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: clamp(24px, 3vw, 34px); letter-spacing: -0.02em">С этим берут</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px">
+
+<div class="z15">
+<div style="aspect-ratio: 16 / 9; background: #E7ECFC; display: flex; align-items: center; justify-content: center">
+<div style="display: block; aspect-ratio: 1; background-image: url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27 shape-rendering=%27crispEdges%27%3E%3Cg fill=%27%232F5BEA%27%3E%3Crect x=%277.05%27 y=%270.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%270.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%270.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%270.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%271.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%271.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%271.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%272.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%270.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2715.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%270.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%2714.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%2714.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%2714.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%2714.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%2714.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%2714.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%2714.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%2714.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%270.05%27 y=%2715.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%2715.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%2715.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%2715.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%2715.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%2715.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%2715.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%2715.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%2715.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%2715.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%2715.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%2715.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%2715.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%2715.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%2715.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2715.05%27 y=%2715.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3C/g%3E%3C/svg%3E'); background-size: 100% 100%; background-repeat: no-repeat; width: 64px" aria-hidden="true"></div>
+</div>
+<div class="z22">
+<div class="z25">Шатры</div>
+<div class="z28">Стенки и пол для шатра</div>
+<div class="z18">
+<span style="font-weight: 700">Цена по запросу</span>
+<button type="button" aria-label="Добавить в избранное: Стенки и пол для шатра" aria-pressed="false" class="z11">+</button>
+</div>
+</div>
+</div>
+
+<div class="z15">
+<div style="aspect-ratio: 16 / 9; background: #FCE6E0; display: flex; align-items: center; justify-content: center">
+<div style="display: block; aspect-ratio: 1; background-image: url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27 shape-rendering=%27crispEdges%27%3E%3Cg fill=%27%23E8553A%27%3E%3Crect x=%274.05%27 y=%272.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%272.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%272.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%272.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%272.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%272.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%272.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%272.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%270.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2715.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%270.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2715.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%270.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2715.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%270.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2715.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%270.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2715.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%270.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2715.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%270.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2715.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%2714.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%2714.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%2714.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%2714.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3C/g%3E%3C/svg%3E'); background-size: 100% 100%; background-repeat: no-repeat; width: 64px" aria-hidden="true"></div>
+</div>
+<div class="z22">
+<div class="z25">Мебель</div>
+<div class="z28">Стул «Кьявари»</div>
+<div class="z18">
+<span style="font-weight: 700">Цена по запросу</span>
+<button type="button" aria-label="Добавить в избранное: Стул «Кьявари»" aria-pressed="false" class="z11">+</button>
+</div>
+</div>
+</div>
+
+<div class="z15">
+<div style="aspect-ratio: 16 / 9; background: #FDE7F0; display: flex; align-items: center; justify-content: center">
+<div style="display: block; aspect-ratio: 1; background-image: url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27 shape-rendering=%27crispEdges%27%3E%3Cg fill=%27%23F07FB0%27%3E%3Crect x=%276.05%27 y=%270.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%270.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%270.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%270.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%271.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%271.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%271.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%271.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%271.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%272.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%272.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%272.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%272.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%272.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%270.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2715.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%270.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2715.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%270.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2715.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2714.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%276.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%279.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%2714.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%278.05%27 y=%2714.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%277.05%27 y=%2715.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3C/g%3E%3C/svg%3E'); background-size: 100% 100%; background-repeat: no-repeat; width: 64px" aria-hidden="true"></div>
+</div>
+<div class="z22">
+<div class="z25">Декор</div>
+<div class="z28">Гирлянды и световые нити</div>
+<div class="z18">
+<span style="font-weight: 700">Цена по запросу</span>
+<button type="button" aria-label="Добавить в избранное: Гирлянды и световые нити" aria-pressed="false" class="z11">+</button>
+</div>
+</div>
+</div>
+
+<div class="z15">
+<div style="aspect-ratio: 16 / 9; background: #E9E9E5; display: flex; align-items: center; justify-content: center">
+<div style="display: block; aspect-ratio: 1; background-image: url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27 shape-rendering=%27crispEdges%27%3E%3Cg fill=%27%231F1F1F%27%3E%3Crect x=%271.05%27 y=%270.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%270.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%270.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%270.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%271.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%271.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%271.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%271.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%271.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%271.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%271.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%272.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%272.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%272.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%272.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%272.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%272.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%272.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%273.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%274.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%271.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%275.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%275.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%276.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%277.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2713.05%27 y=%278.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%279.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%2710.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%2711.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%2712.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%2713.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%272.05%27 y=%2714.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%2714.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%274.05%27 y=%2714.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2710.05%27 y=%2714.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%2714.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2712.05%27 y=%2714.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%273.05%27 y=%2715.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3Crect x=%2711.05%27 y=%2715.05%27 width=%270.9%27 height=%270.9%27 rx=%270.15%27/%3E%3C/g%3E%3C/svg%3E'); background-size: 100% 100%; background-repeat: no-repeat; width: 64px" aria-hidden="true"></div>
+</div>
+<div class="z22">
+<div class="z25">Кейтеринг</div>
+<div class="z28">Фуршетная зона под шатром</div>
+<div class="z18">
+<span style="font-weight: 700">Цена по запросу</span>
+<button type="button" aria-label="Добавить в избранное: Фуршетная зона под шатром" aria-pressed="false" class="z11">+</button>
+</div>
+</div>
+</div>
+
+</div>
+</section>
+
+
+
+<footer style="background: #141414; color: #A8A8A0; border-top: 1px solid #33332F">
+<div style="max-width: 1240px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; font-size: 14px">
+<span>© 2026 Прокатека — библиотека оборудования для мероприятий · склад в Москве, работаем по всей России<br>ИП Миронов Николай Алексеевич · ИНН 504230215403 · <a href="politika-konfidencialnosti.html" style="color: #D6D6D0">Политика конфиденциальности</a></span>
+<span style="display: flex; flex-wrap: wrap; gap: 10px 18px"><a href="kontakty.html" style="color: #D6D6D0">Контакты</a><a href="podbor.html" style="color: #D6D6D0">Подбор за минуту</a><a href="zhurnal.html" style="color: #D6D6D0">Журнал</a><a href="usloviya-arendy.html" style="color: #D6D6D0">Условия</a><a href="ploshhadka-pro-platforma.html" style="color: #D6D6D0">Площадка</a><a href="dostavka-i-montazh.html" style="color: #D6D6D0">Доставка</a><a href="planirovshhik-ploshhadki.html" style="color: #D6D6D0">План площадки</a><a href="kalkulyatory.html" style="color: #D6D6D0">Калькуляторы</a><a href="raschet-sobytiya.html" style="color: #D6D6D0">Расчёт события</a><a href="agentstvam.html" style="color: #D6D6D0">Агентствам</a><a href="o-nas.html" style="color: #D6D6D0">О нас</a><a href="izbrannoe.html" style="color: #D6D6D0">Избранное</a></span>
+</div>
+</footer>
+</div>
+<script>
+document.addEventListener('click',function(e){
+  var b=e.target.closest('.pk-burger');
+  if(b){var m=document.getElementById('pk-menu');if(m){m.hidden=!m.hidden;b.setAttribute('aria-expanded',String(!m.hidden));}}
+  var f=e.target.closest('[data-fab]');
+  if(f){var n=document.getElementById('pk-fabmenu');if(n){n.hidden=!n.hidden;f.setAttribute('aria-expanded',String(!n.hidden));var t=f.querySelector('.pk-fabtext');if(t)t.textContent=n.hidden?'Написать':'Закрыть';}}
+});
+</script><style>#pk-cookie{position:fixed;left:12px;right:12px;bottom:12px;z-index:90;max-width:720px;margin:0 auto;display:flex;gap:10px 14px;align-items:center;padding:12px 14px;border-radius:14px;background:#141414;color:#fff;border:2px solid #F5B700;font:500 14px/1.4 Manrope,sans-serif}#pk-cookie span{flex:1;min-width:0}#pk-cookie button{flex:none;min-height:44px;padding:0 16px;border-radius:10px;border:0;background:#F5B700;color:#141414;font:700 15px Manrope,sans-serif;cursor:pointer}@media (max-width:860px){#pk-cookie{bottom:80px;left:8px;right:8px;padding:8px 8px 8px 12px;font-size:12px;line-height:1.35}}</style><div id="pk-cookie" hidden><span>Мы используем cookie. <a href="politika-konfidencialnosti.html" style="color:#F5B700">Подробнее</a></span><button type="button" id="pk-cookie-ok">Понятно</button></div>
+<script>
+(function(){var b=document.getElementById('pk-cookie');try{if(!localStorage.getItem('pk-cookie'))b.hidden=false;}catch(e){b.hidden=false;}
+document.getElementById('pk-cookie-ok').addEventListener('click',function(){b.hidden=true;try{localStorage.setItem('pk-cookie','1');}catch(e){}});
+/* Яндекс Метрика: вставьте код счётчика перед этим скриптом и укажите его номер в PK_YM */
+window.PK_YM=window.PK_YM||0;window.PK_STATIC=1;
+document.addEventListener('click',function(e){var g=e.target.closest('[data-goal]');if(g&&window.ym&&window.PK_YM)ym(window.PK_YM,'reachGoal',g.getAttribute('data-goal'));});
+/* метки рекламы: запоминаем источник, чтобы он попал в заявку */
+try{var q=location.search,m={},h=false;q.replace(/[?&]([^=&]+)=([^&]*)/g,function(a,k,v){if(/^(utm_source|utm_medium|utm_campaign|utm_content|utm_term|yclid)$/.test(k)){m[k]=decodeURIComponent(v.replace(/\+/g,' ')).slice(0,80);h=true;}});if(h)localStorage.setItem('pk-src',JSON.stringify(m));}catch(e){}
+})();
+</script><script>/* Цели Яндекс Метрики: укажите номер счётчика вместо 0 */
+var PK_METRIKA_ID = 0;
+document.addEventListener('click', function (e) {
+  var g = e.target.closest('[data-goal]');
+  if (g && window.ym && PK_METRIKA_ID) window.ym(PK_METRIKA_ID, 'reachGoal', g.getAttribute('data-goal'));
+});
+</script></body></html>

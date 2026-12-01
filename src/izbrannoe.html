@@ -1,0 +1,733 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Избранное и заявка на мероприятие — Прокатека</title><meta name="description" content="Список выбранного оборудования и заявка на мероприятие. Подготовку, доставку и монтаж считаем индивидуально."><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#141414"><meta property="og:type" content="website"><meta property="og:site_name" content="Прокатека"><meta property="og:locale" content="ru_RU"><meta property="og:title" content="Избранное и заявка на мероприятие — Прокатека"><meta property="og:description" content="Список выбранного оборудования и заявка на мероприятие. Подготовку, доставку и монтаж считаем индивидуально."><meta property="og:image" content="assets/og.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="preload" href="assets/fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:Unbounded;src:url(assets/fonts/unbounded.woff2) format("woff2");font-weight:100 900;font-display:swap}@font-face{font-family:Manrope;src:url(assets/fonts/manrope.woff2) format("woff2");font-weight:100 900;font-display:swap}</style>
+
+<style>
+body{margin:0;background:#F7F7F4;color:#141414;font-family:'Manrope',system-ui,sans-serif}
+a{color:#141414}a:hover{color:#2F5BEA}
+input,textarea{font-family:'Manrope',system-ui,sans-serif}
+/*pk-resp*/
+.pk-g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pk-g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+
+
+
+@media (max-width:600px){.pk-g2,.pk-g3{grid-template-columns:minmax(0,1fr)}}
+
+/*pk-hdr*/
+.pk-burger{display:none}
+@media (max-width:760px){.pk-nav{display:none !important}.pk-burger{display:inline-flex}.pk-favtext{display:none}}
+@keyframes pkpop{0%{transform:scale(1)}40%{transform:scale(.5)}100%{transform:scale(1)}}
+@media (hover:hover){
+.pk-live:hover .pk-ico div,.pk-live:hover .pk-ico span{animation:pkpop .45s ease-in-out}
+.pk-live:hover .pk-ico div:nth-child(4n+1),.pk-live:hover .pk-ico span:nth-child(4n+1){animation-delay:.05s}
+.pk-live:hover .pk-ico div:nth-child(4n+2),.pk-live:hover .pk-ico span:nth-child(4n+2){animation-delay:.1s}
+.pk-live:hover .pk-ico div:nth-child(4n+3),.pk-live:hover .pk-ico span:nth-child(4n+3){animation-delay:.15s}
+
+}
+@keyframes pkbumpA{0%{transform:scale(1)}40%{transform:scale(1.5)}100%{transform:scale(1)}}
+@keyframes pkbumpB{0%{transform:scale(1)}40%{transform:scale(1.5)}100%{transform:scale(1)}}
+.pk-bumpA{animation:pkbumpA .45s ease}.pk-bumpB{animation:pkbumpB .45s ease}
+@keyframes pkflyA{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(38vw,-78vh) scale(.4)}}
+@keyframes pkflyB{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(38vw,-78vh) scale(.4)}}
+.pk-fly{position:fixed;left:50%;bottom:110px;width:18px;height:18px;border-radius:4px;background:#F5B700;box-shadow:0 0 0 3px #141414;z-index:60;pointer-events:none;opacity:0}
+.pk-flyA{animation:pkflyA .8s ease-in forwards}.pk-flyB{animation:pkflyB .8s ease-in forwards}
+@media (prefers-reduced-motion: reduce){.pk-live:hover .pk-ico div,.pk-live:hover .pk-ico span,.pk-bumpA,.pk-bumpB,.pk-flyA,.pk-flyB{animation:none}}
+/*pk-sprite*/
+.pk-fr{opacity:0}.pk-f0{opacity:1}
+@keyframes pkf0{0%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@keyframes pkf1{0%{opacity:0}25%{opacity:1}50%{opacity:0}100%{opacity:0}}
+@keyframes pkf2{0%{opacity:0}50%{opacity:1}75%{opacity:0}100%{opacity:0}}
+@keyframes pkf3{0%{opacity:0}75%{opacity:1}100%{opacity:1}}
+.pk-play .pk-fr{animation-duration:var(--pkT,.8s);animation-timing-function:steps(1,end);animation-iteration-count:infinite}
+.pk-play .pk-f0{animation-name:pkf0}.pk-play .pk-f1{animation-name:pkf1}.pk-play .pk-f2{animation-name:pkf2}.pk-play .pk-f3{animation-name:pkf3}
+
+
+
+
+
+
+
+
+@media (prefers-reduced-motion: reduce){.pk-play .pk-fr{animation:none}.pk-fr{opacity:0}.pk-f0{opacity:1}}
+/*pk-faq*/
+
+
+
+
+
+
+/*pk-ext*/
+.pk-tabbar{display:none}
+
+
+:focus-visible{outline:3px solid #2F5BEA;outline-offset:2px}
+@media (max-width:760px){footer a{display:inline-flex;align-items:center;min-height:32px}a:not(p a):not(li a){min-height:24px}a:not([style*="display"]){padding-top:3px;padding-bottom:3px}.pk-burger + a{display:none !important}.pk-fab{right:12px !important;bottom:84px !important}.pk-fab > button{display:none !important}.pk-tabbar{display:grid}body{padding-bottom:72px}div[style*="position: sticky; bottom: 16px"]{bottom:84px !important}}
+</style>
+<style>/*pk-slim*/
+.u1.u1{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:15px;min-width:0}
+.u2.u2{min-height:48px;padding:0 12px;border-radius:10px;border:1px solid #C9C9C2;background:#FFFFFF;font-size:16px;color:#141414;min-width:0}
+.u3.u3{background:#FFFFFF;border:1px solid #E2E2DC;border-radius:20px;padding:26px 28px;display:flex;flex-direction:column;gap:18px}
+.u4.u4{display:flex;flex-direction:column;gap:8px}
+.u5.u5{position:absolute;inset:0;width:100%;height:100%}
+.u6.u6{font-weight:700;font-size:15px}
+.u7.u7{margin:0;font-family:'Unbounded', sans-serif;font-weight:700;font-size:21px}
+.u8.u8{display:flex;flex-wrap:wrap;gap:8px}
+.u9.u9{display:flex;align-items:center;gap:12px}
+.u10.u10{height:3px;background:currentColor}
+</style>
+<style>[hidden]{display:none !important}</style><style>.z1.z1{min-height:44px;padding:0 14px;border-radius:10px;border:2px solid #141414;background:#FFFFFF;color:#141414;font-family:'Manrope', sans-serif;font-weight:700;font-size:14px;cursor:pointer}
+.z2.z2{aspect-ratio:1;background:transparent}
+.z3.z3{aspect-ratio:1;background:#F5B700}
+.z4.z4{flex:none;width:32px;height:32px;border-radius:8px;border:0;background:transparent;color:#B8B8B0;font-size:14px;cursor:pointer}
+.z5.z5{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 12px;font-size:14px}
+.z6.z6{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 10px;border-radius:8px;border:1px solid #3A3A36;background:transparent;color:#FFFFFF;font-family:'Manrope', sans-serif;font-weight:700;font-size:13px;cursor:pointer}
+.z7.z7{aspect-ratio:1;background:#F07FB0}
+.z8.z8{height:3px;background:transparent}
+.z9.z9{aspect-ratio:1;background:currentColor}
+.z10.z10{height:3px;background:#12A36B}
+.z11.z11{min-height:44px;padding:0 14px;border-radius:10px;border:2px solid #141414;background:#141414;color:#FFFFFF;font-family:'Manrope', sans-serif;font-weight:700;font-size:14px;cursor:pointer}
+.z12.z12{color:#D6D6D0;white-space:nowrap}
+.z13.z13{display:flex;flex-direction:column;border-radius:14px;background:#1F1F1C;overflow:hidden}
+.z14.z14{min-height:48px;padding:0 12px;border-radius:10px;border:1px solid #C9C9C2;background:#FFFFFF;font-size:16px;color:#141414;min-width:0}
+.z15.z15{height:22px;border-radius:4px;background:#E2E2DC}
+.z16.z16{height:14px;border-radius:3px;background:#2E2E2B}
+.z17.z17{font-size:13px;color:#B8B8B0}
+.z18.z18{position:relative;display:block;flex:none;width:32px;aspect-ratio:1}
+.z19.z19{flex:1;font-size:15px}
+.z20.z20{display:flex;flex-direction:column}
+.z21.z21{font-size:13px;color:#45453F}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://[ДОМЕН]/"}, {"@type": "ListItem", "position": 2, "name": "Избранное и заявка", "item": "https://[ДОМЕН]/izbrannoe/"}]}</script></head><body>
+
+<div style="background: #F7F7F4; color: #141414; font-family: 'Manrope', system-ui, sans-serif; min-height: 100vh">
+
+
+<a href="novogodnij-korporativ.html" style="position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 40px; padding: 6px 16px; border-bottom: 1px solid rgba(128,128,128,0.25); background: #141414; color: #FFFFFF; text-decoration: none; font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 14px; line-height: 1.3; text-align: center">
+<span style="flex: none; display: grid; grid-template-columns: repeat(7, 3px)" aria-hidden="true">
+
+<span class="z8"></span>
+
+<span class="z8"></span>
+
+<span class="z8"></span>
+
+<span style="height: 3px; background: #F5B700"></span>
+
+<span class="z8"></span>
+
+<span class="z8"></span>
+
+<span class="z8"></span>
+
+<span class="z8"></span>
+
+<span class="z8"></span>
+
+<span class="z10"></span>
+
+<span class="z10"></span>
+
+<span class="z10"></span>
+
+<span class="z8"></span>
+
+<span class="z8"></span>
+
+<span class="z8"></span>
+
+<span class="z10"></span>
+
+<span class="z10"></span>
+
+<span class="z10"></span>
+
+<span class="z10"></span>
+
+<span class="z10"></span>
+
+<span class="z8"></span>
+
+<span class="z8"></span>
+
+<span class="z8"></span>
+
+<span class="z10"></span>
+
+<span class="z10"></span>
+
+<span class="z10"></span>
+
+<span class="z8"></span>
+
+<span class="z8"></span>
+
+<span class="z8"></span>
+
+<span class="z10"></span>
+
+<span class="z10"></span>
+
+<span class="z10"></span>
+
+<span class="z10"></span>
+
+<span class="z10"></span>
+
+<span class="z8"></span>
+
+<span class="z10"></span>
+
+<span class="z10"></span>
+
+<span class="z10"></span>
+
+<span class="z10"></span>
+
+<span class="z10"></span>
+
+<span class="z10"></span>
+
+<span class="z10"></span>
+
+<span class="z8"></span>
+
+<span class="z8"></span>
+
+<span class="z8"></span>
+
+<span class="z10"></span>
+
+<span class="z8"></span>
+
+<span class="z8"></span>
+
+<span class="z8"></span>
+
+</span>
+<span>Новогодние корпоративы: соберём праздник под ваших гостей</span><span style="flex: none; color: #F5B700" aria-hidden="true">→</span>
+</a>
+
+<header style="max-width: 1240px; margin: 0 auto; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="index.html" aria-label="Прокатека — на главную" style="display: flex; align-items: center; gap: 3px; text-decoration: none; font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 17px">
+<span style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 5px; background: #E8553A; color: #FFFFFF">П</span>
+<span style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 5px; background: #2F5BEA; color: #FFFFFF">Р</span>
+<span style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 5px; background: #F5B700; color: #141414">О</span>
+<span style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 5px; background: #7A4FE0; color: #FFFFFF">К</span>
+<span style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 5px; background: #12A36B; color: #FFFFFF">А</span>
+<span style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 5px; background: #1F1F1F; color: #FFFFFF">Т</span>
+<span style="font-weight: 500; font-size: 22px; color: #141414; padding-left: 4px">ека</span>
+</a>
+<nav aria-label="Основное меню" class="pk-nav" style="display: flex; flex-wrap: wrap; gap: 24px; font-weight: 500; font-size: 15px">
+<a href="index.html#catalog" style="text-decoration: none">Каталог</a>
+<a href="gotovye-resheniya.html" style="text-decoration: none">Готовые решения</a>
+<a href="ploshhadka-pro-platforma.html" style="text-decoration: none">Площадка</a>
+<a href="zhurnal.html" style="text-decoration: none">Журнал</a>
+<a href="o-nas.html" style="text-decoration: none">О нас</a>
+<a href="kontakty.html" style="text-decoration: none">Контакты</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 8px">
+
+
+<div style="display: inline-flex; align-items: center; font-family: 'Manrope', sans-serif; color: #141414">
+<button type="button" aria-expanded="false" aria-label="Поиск по каталогу" style="width: 44px; height: 44px; border-radius: 10px; border: 1px solid rgba(128,128,128,0.45); background: transparent; color: #141414; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0"><span style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); width: 18px" aria-hidden="true"><span class="z2"></span><span class="z9"></span><span class="z9"></span><span class="z9"></span><span class="z9"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z9"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z9"></span><span class="z2"></span><span class="z2"></span><span class="z9"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z9"></span><span class="z2"></span><span class="z2"></span><span class="z9"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z9"></span><span class="z2"></span><span class="z2"></span><span class="z9"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z9"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z9"></span><span class="z9"></span><span class="z9"></span><span class="z9"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z9"></span><span class="z9"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z9"></span><span class="z9"></span></span></button>
+
+
+<div class="pk-fab" style="position: fixed; right: 20px; bottom: 20px; z-index: 40; display: flex; flex-direction: column; align-items: flex-end; gap: 10px">
+
+<nav id="pk-fabmenu" hidden aria-label="Написать нам" style="width: 270px; max-width: calc(100vw - 24px); box-sizing: border-box; background: #FFFFFF; color: #141414; border: 2px solid #141414; border-radius: 16px; padding: 10px; display: flex; flex-direction: column; gap: 6px; box-shadow: 6px 6px 0 #F5B700">
+<span style="padding: 4px 6px; font-size: 13px; font-weight: 700; color: #45453F">Пришлите фото площадки — подскажем состав</span>
+
+<a data-goal="contact_tg" href="https://t.me/+79264614264" class="pk-play" style="--pkT: 1.6s; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 10px; border-radius: 10px; background: #F7F7F4; color: #141414; text-decoration: none">
+<span style="flex: none; width: 40px; height: 40px; border-radius: 8px; background: #FFFFFF; box-shadow: inset 0 0 0 2px #2F5BEA; display: flex; align-items: center; justify-content: center"><span class="z18" aria-hidden="true"><span class="pk-fr pk-f0" style="position: absolute; inset: 0; background-image: url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 12 12%27 shape-rendering=%27crispEdges%27%3E%3Cpath fill=%27%23141414%27 d=%27M4 1h4v1h-4zM3 2h6v1h-6zM3 3h1v1h-1zM8 3h1v1h-1zM4 4h1v1h-1zM7 4h1v1h-1z%27/%3E%3Cpath fill=%27%23F2C9A0%27 d=%27M4 3h4v1h-4zM3 4h1v1h-1zM5 4h2v1h-2zM8 4h1v1h-1zM3 5h6v1h-6zM4 6h1v1h-1zM7 6h1v1h-1z%27/%3E%3Cpath fill=%27%23C0504D%27 d=%27M5 6h2v1h-2z%27/%3E%3Cpath fill=%27%232F5BEA%27 d=%27M3 7h6v1h-6zM2 8h8v1h-8zM1 9h10v1h-10zM1 10h10v1h-10zM1 11h10v1h-10z%27/%3E%3C/svg%3E'); background-size: 100% 100%; background-repeat: no-repeat"></span><span class="pk-fr pk-f1" style="position: absolute; inset: 0; background-image: url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 12 12%27 shape-rendering=%27crispEdges%27%3E%3Cpath fill=%27%23141414%27 d=%27M4 1h4v1h-4zM3 2h6v1h-6zM3 3h1v1h-1zM8 3h1v1h-1zM4 4h1v1h-1zM7 4h1v1h-1z%27/%3E%3Cpath fill=%27%23F2C9A0%27 d=%27M4 3h4v1h-4zM10 3h2v1h-2zM3 4h1v1h-1zM5 4h2v1h-2zM8 4h1v1h-1zM10 4h2v1h-2zM3 5h6v1h-6zM4 6h1v1h-1zM7 6h1v1h-1z%27/%3E%3Cpath fill=%27%232F5BEA%27 d=%27M10 5h1v1h-1zM10 6h1v1h-1zM3 7h6v1h-6zM10 7h1v1h-1zM2 8h8v1h-8zM1 9h10v1h-10zM1 10h10v1h-10zM1 11h10v1h-10z%27/%3E%3Cpath fill=%27%23C0504D%27 d=%27M5 6h2v1h-2z%27/%3E%3C/svg%3E'); background-size: 100% 100%; background-repeat: no-repeat"></span><span class="pk-fr pk-f2" style="position: absolute; inset: 0; background-image: url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 12 12%27 shape-rendering=%27crispEdges%27%3E%3Cpath fill=%27%23141414%27 d=%27M4 1h4v1h-4zM3 2h6v1h-6zM3 3h1v1h-1zM8 3h1v1h-1zM4 4h1v1h-1zM7 4h1v1h-1z%27/%3E%3Cpath fill=%27%23F2C9A0%27 d=%27M4 3h4v1h-4zM3 4h1v1h-1zM5 4h2v1h-2zM8 4h1v1h-1zM3 5h6v1h-6zM10 5h2v1h-2zM4 6h1v1h-1zM7 6h1v1h-1zM10 6h2v1h-2z%27/%3E%3Cpath fill=%27%23C0504D%27 d=%27M5 6h2v1h-2z%27/%3E%3Cpath fill=%27%232F5BEA%27 d=%27M3 7h6v1h-6zM10 7h1v1h-1zM2 8h8v1h-8zM1 9h10v1h-10zM1 10h10v1h-10zM1 11h10v1h-10z%27/%3E%3C/svg%3E'); background-size: 100% 100%; background-repeat: no-repeat"></span><span class="pk-fr pk-f3" style="position: absolute; inset: 0; background-image: url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 12 12%27 shape-rendering=%27crispEdges%27%3E%3Cpath fill=%27%23141414%27 d=%27M4 1h4v1h-4zM3 2h6v1h-6zM3 3h1v1h-1zM8 3h1v1h-1zM4 4h1v1h-1zM7 4h1v1h-1z%27/%3E%3Cpath fill=%27%23F2C9A0%27 d=%27M4 3h4v1h-4zM10 3h2v1h-2zM3 4h1v1h-1zM5 4h2v1h-2zM8 4h1v1h-1zM10 4h2v1h-2zM3 5h6v1h-6zM4 6h1v1h-1zM7 6h1v1h-1z%27/%3E%3Cpath fill=%27%232F5BEA%27 d=%27M10 5h1v1h-1zM10 6h1v1h-1zM3 7h6v1h-6zM10 7h1v1h-1zM2 8h8v1h-8zM1 9h10v1h-10zM1 10h10v1h-10zM1 11h10v1h-10z%27/%3E%3Cpath fill=%27%23C0504D%27 d=%27M5 6h2v1h-2z%27/%3E%3C/svg%3E'); background-size: 100% 100%; background-repeat: no-repeat"></span></span></span>
+<span class="z20"><b style="font-size: 15px">Влад</b><span class="z21">Telegram · +7 926 461-42-64</span></span>
+</a>
+
+<a data-goal="contact_wa" href="https://wa.me/79264614264" class="pk-play" style="--pkT: 1.6s; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 10px; border-radius: 10px; background: #F7F7F4; color: #141414; text-decoration: none">
+<span style="flex: none; width: 40px; height: 40px; border-radius: 8px; background: #FFFFFF; box-shadow: inset 0 0 0 2px #12A36B; display: flex; align-items: center; justify-content: center"><span class="z18" aria-hidden="true"><span class="pk-fr pk-f0" style="position: absolute; inset: 0; background-image: url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 12 12%27 shape-rendering=%27crispEdges%27%3E%3Cpath fill=%27%23141414%27 d=%27M4 1h4v1h-4zM3 2h6v1h-6zM3 3h1v1h-1zM8 3h1v1h-1zM4 4h1v1h-1zM7 4h1v1h-1z%27/%3E%3Cpath fill=%27%23F2C9A0%27 d=%27M4 3h4v1h-4zM3 4h1v1h-1zM5 4h2v1h-2zM8 4h1v1h-1zM3 5h6v1h-6zM4 6h1v1h-1zM7 6h1v1h-1z%27/%3E%3Cpath fill=%27%23C0504D%27 d=%27M5 6h2v1h-2z%27/%3E%3Cpath fill=%27%2312A36B%27 d=%27M3 7h6v1h-6zM2 8h8v1h-8zM1 9h10v1h-10zM1 10h10v1h-10zM1 11h10v1h-10z%27/%3E%3C/svg%3E'); background-size: 100% 100%; background-repeat: no-repeat"></span><span class="pk-fr pk-f1" style="position: absolute; inset: 0; background-image: url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 12 12%27 shape-rendering=%27crispEdges%27%3E%3Cpath fill=%27%23141414%27 d=%27M4 1h4v1h-4zM3 2h6v1h-6zM3 3h1v1h-1zM8 3h1v1h-1zM4 4h1v1h-1zM7 4h1v1h-1z%27/%3E%3Cpath fill=%27%23F2C9A0%27 d=%27M4 3h4v1h-4zM10 3h2v1h-2zM3 4h1v1h-1zM5 4h2v1h-2zM8 4h1v1h-1zM10 4h2v1h-2zM3 5h6v1h-6zM4 6h1v1h-1zM7 6h1v1h-1z%27/%3E%3Cpath fill=%27%2312A36B%27 d=%27M10 5h1v1h-1zM10 6h1v1h-1zM3 7h6v1h-6zM10 7h1v1h-1zM2 8h8v1h-8zM1 9h10v1h-10zM1 10h10v1h-10zM1 11h10v1h-10z%27/%3E%3Cpath fill=%27%23C0504D%27 d=%27M5 6h2v1h-2z%27/%3E%3C/svg%3E'); background-size: 100% 100%; background-repeat: no-repeat"></span><span class="pk-fr pk-f2" style="position: absolute; inset: 0; background-image: url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 12 12%27 shape-rendering=%27crispEdges%27%3E%3Cpath fill=%27%23141414%27 d=%27M4 1h4v1h-4zM3 2h6v1h-6zM3 3h1v1h-1zM8 3h1v1h-1zM4 4h1v1h-1zM7 4h1v1h-1z%27/%3E%3Cpath fill=%27%23F2C9A0%27 d=%27M4 3h4v1h-4zM3 4h1v1h-1zM5 4h2v1h-2zM8 4h1v1h-1zM3 5h6v1h-6zM10 5h2v1h-2zM4 6h1v1h-1zM7 6h1v1h-1zM10 6h2v1h-2z%27/%3E%3Cpath fill=%27%23C0504D%27 d=%27M5 6h2v1h-2z%27/%3E%3Cpath fill=%27%2312A36B%27 d=%27M3 7h6v1h-6zM10 7h1v1h-1zM2 8h8v1h-8zM1 9h10v1h-10zM1 10h10v1h-10zM1 11h10v1h-10z%27/%3E%3C/svg%3E'); background-size: 100% 100%; background-repeat: no-repeat"></span><span class="pk-fr pk-f3" style="position: absolute; inset: 0; background-image: url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 12 12%27 shape-rendering=%27crispEdges%27%3E%3Cpath fill=%27%23141414%27 d=%27M4 1h4v1h-4zM3 2h6v1h-6zM3 3h1v1h-1zM8 3h1v1h-1zM4 4h1v1h-1zM7 4h1v1h-1z%27/%3E%3Cpath fill=%27%23F2C9A0%27 d=%27M4 3h4v1h-4zM10 3h2v1h-2zM3 4h1v1h-1zM5 4h2v1h-2zM8 4h1v1h-1zM10 4h2v1h-2zM3 5h6v1h-6zM4 6h1v1h-1zM7 6h1v1h-1z%27/%3E%3Cpath fill=%27%2312A36B%27 d=%27M10 5h1v1h-1zM10 6h1v1h-1zM3 7h6v1h-6zM10 7h1v1h-1zM2 8h8v1h-8zM1 9h10v1h-10zM1 10h10v1h-10zM1 11h10v1h-10z%27/%3E%3Cpath fill=%27%23C0504D%27 d=%27M5 6h2v1h-2z%27/%3E%3C/svg%3E'); background-size: 100% 100%; background-repeat: no-repeat"></span></span></span>
+<span class="z20"><b style="font-size: 15px">Влад</b><span class="z21">WhatsApp · +7 926 461-42-64</span></span>
+</a>
+
+<a data-goal="contact_call" href="tel:+79264614264" style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 10px; border-radius: 10px; background: #F7F7F4; color: #141414; text-decoration: none">
+<span style="flex: none; width: 32px; height: 32px; border-radius: 6px; background: #F5B700; color: #141414; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800" aria-hidden="true">ТЕЛ</span>
+<span class="z20"><b style="font-size: 15px">Позвонить</b><span class="z21">+7 926 461-42-64 · 9:00–22:00</span></span>
+</a>
+</nav>
+
+<button type="button" data-fab data-goal="fab_open" aria-expanded="false" aria-label="Написать нам" style="display: inline-flex; align-items: center; gap: 10px; min-height: 56px; min-width: 56px; justify-content: center; padding: 0 18px 0 16px; box-sizing: border-box; border-radius: 16px; border: 2px solid #141414; background: #141414; color: #FFFFFF; font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 15px; cursor: pointer; box-shadow: 4px 4px 0 #F5B700">
+<span style="display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); width: 22px" aria-hidden="true"><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z2"></span><span class="z3"></span><span class="z3"></span><span class="z2"></span><span class="z3"></span><span class="z3"></span><span class="z2"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z3"></span><span class="z3"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span></span>
+<span class="pk-fabtext">Написать</span>
+</button>
+</div>
+<nav class="pk-tabbar" aria-label="Быстрые действия" style="position: fixed; left: 0; right: 0; bottom: 0; z-index: 41; grid-template-columns: repeat(3, minmax(0, 1fr)); background: #141414; border-top: 2px solid #F5B700; padding-bottom: env(safe-area-inset-bottom)">
+<a href="index.html#catalog" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-height: 62px; color: #FFFFFF; text-decoration: none; font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 12px"><span style="display: grid; grid-template-columns: repeat(3, 6px); gap: 1px" aria-hidden="true"><span style="height: 6px; background: #12A36B"></span><span style="height: 6px; background: #E8553A"></span><span style="height: 6px; background: #23B5D3"></span><span style="height: 6px; background: #EDEDE8"></span><span style="height: 6px; background: #2F5BEA"></span><span style="height: 6px; background: #F07FB0"></span><span style="height: 6px; background: #7A4FE0"></span><span style="height: 6px; background: #A3C93A"></span><span style="height: 6px; background: #F5B700"></span></span>Каталог</a>
+<a href="izbrannoe.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-height: 62px; color: #FFFFFF; text-decoration: none; font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 12px"><span style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); width: 20px" aria-hidden="true"><span class="z2"></span><span class="z7"></span><span class="z7"></span><span class="z2"></span><span class="z7"></span><span class="z7"></span><span class="z2"></span><span class="z7"></span><span class="z7"></span><span class="z7"></span><span class="z7"></span><span class="z7"></span><span class="z7"></span><span class="z7"></span><span class="z7"></span><span class="z7"></span><span class="z7"></span><span class="z7"></span><span class="z7"></span><span class="z7"></span><span class="z7"></span><span class="z2"></span><span class="z7"></span><span class="z7"></span><span class="z7"></span><span class="z7"></span><span class="z7"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z7"></span><span class="z7"></span><span class="z7"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z7"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span></span>Избранное</a>
+<button type="button" data-fab data-goal="fab_open" aria-expanded="false" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-height: 62px; border: 0; background: transparent; color: #FFFFFF; font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 12px; cursor: pointer; padding: 0"><span style="display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); width: 20px" aria-hidden="true"><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z2"></span><span class="z3"></span><span class="z3"></span><span class="z2"></span><span class="z3"></span><span class="z3"></span><span class="z2"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z3"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z3"></span><span class="z3"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span></span>Написать</button>
+</nav>
+</div>
+
+<a href="izbrannoe.html" aria-label="Избранное: 14" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid rgba(128,128,128,0.45); text-decoration: none; font-weight: 700; font-size: 14px; color: inherit">
+<span style="display: grid; grid-template-columns: repeat(3, 5px); gap: 1px" aria-hidden="true"><span style="height: 5px; border-radius: 1px; background: #12A36B"></span><span style="height: 5px; border-radius: 1px; background: #E8553A"></span><span style="height: 5px; border-radius: 1px; background: #23B5D3"></span><span style="height: 5px; border-radius: 1px; background: #EDEDE8"></span><span style="height: 5px; border-radius: 1px; background: #2F5BEA"></span><span style="height: 5px; border-radius: 1px; background: #F07FB0"></span><span style="height: 5px; border-radius: 1px; background: #7A4FE0"></span><span style="height: 5px; border-radius: 1px; background: #A3C93A"></span><span style="height: 5px; border-radius: 1px; background: #F5B700"></span></span>
+<span class="pk-favtext">Избранное</span>
+<span class="" style="min-width: 22px; height: 22px; padding: 0 6px; box-sizing: border-box; border-radius: 999px; background: #F5B700; color: #141414; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800">14</span>
+</a>
+<button type="button" class="pk-burger" aria-expanded="false" aria-label="Меню" style="width: 44px; height: 44px; border-radius: 10px; border: 1px solid rgba(128,128,128,0.45); background: transparent; color: inherit; align-items: center; justify-content: center; cursor: pointer; padding: 0"><span style="display: grid; gap: 3px; width: 18px" aria-hidden="true"><span class="u10"></span><span class="u10"></span><span class="u10"></span></span></button>
+</div>
+</header>
+
+<nav id="pk-menu" hidden aria-label="Меню" style="width: 100%; max-width: 1240px; box-sizing: border-box; margin: 0 auto; padding: 0 24px 16px; display: flex; flex-direction: column; gap: 6px">
+<a href="index.html#catalog" style="min-height: 48px; display: flex; align-items: center; padding: 0 14px; border-radius: 10px; background: rgba(128,128,128,0.14); text-decoration: none; font-weight: 700; font-size: 16px; color: inherit">Каталог</a>
+<a href="gotovye-resheniya.html" style="min-height: 48px; display: flex; align-items: center; padding: 0 14px; border-radius: 10px; background: rgba(128,128,128,0.14); text-decoration: none; font-weight: 700; font-size: 16px; color: inherit">Готовые решения</a>
+<a href="ploshhadka-pro-platforma.html" style="min-height: 48px; display: flex; align-items: center; padding: 0 14px; border-radius: 10px; background: rgba(128,128,128,0.14); text-decoration: none; font-weight: 700; font-size: 16px; color: inherit">Площадка для мероприятий</a>
+<a href="zhurnal.html" style="min-height: 48px; display: flex; align-items: center; padding: 0 14px; border-radius: 10px; background: rgba(128,128,128,0.14); text-decoration: none; font-weight: 700; font-size: 16px; color: inherit">Журнал</a>
+<a href="o-nas.html" style="min-height: 48px; display: flex; align-items: center; padding: 0 14px; border-radius: 10px; background: rgba(128,128,128,0.14); text-decoration: none; font-weight: 700; font-size: 16px; color: inherit">О нас</a>
+<a href="kontakty.html" style="min-height: 48px; display: flex; align-items: center; padding: 0 14px; border-radius: 10px; background: rgba(128,128,128,0.14); text-decoration: none; font-weight: 700; font-size: 16px; color: inherit">Контакты</a>
+<a href="izbrannoe.html" style="min-height: 48px; display: flex; align-items: center; padding: 0 14px; border-radius: 10px; background: rgba(128,128,128,0.14); text-decoration: none; font-weight: 700; font-size: 16px; color: inherit">Избранное и заявка</a>
+</nav>
+
+<span class="pk-fly " aria-hidden="true"></span>
+
+
+
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 24px 24px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px">
+<div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="font-size: 14px; font-weight: 700; color: #45453F">Заявка на событие</div>
+<h1 style="margin: 0; font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: clamp(32px, 4.4vw, 54px); letter-spacing: -0.03em; line-height: 1.05">Расскажите о&nbsp;событии</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.5; color: #45453F; max-width: 640px">Каждое событие индивидуально, поэтому мы не считаем цену автоматически. Ответьте на несколько вопросов — менеджер уточнит детали и пришлёт предложение за 15 минут. Справа — ваше избранное: примерный список того, что приглянулось.</p>
+</div>
+<div style="flex: 0 1 300px; display: flex; flex-direction: column; gap: 8px">
+<div class="u6">Заполнено: 3 из 8</div>
+<div style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px" role="img" aria-label="Заполнено: 3 из 8">
+
+<span style="height: 22px; border-radius: 4px; background: #12A36B"></span>
+
+<span style="height: 22px; border-radius: 4px; background: #12A36B"></span>
+
+<span class="z15"></span>
+
+<span class="z15"></span>
+
+<span class="z15"></span>
+
+<span class="z15"></span>
+
+<span class="z15"></span>
+
+<span style="height: 22px; border-radius: 4px; background: #F5B700"></span>
+
+</div>
+</div>
+</section>
+
+
+
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 0 24px 80px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div class="u3">
+<div class="u9"><span style="flex: none; width: 32px; height: 32px; border-radius: 7px; background: #12A36B; color: #141414; display: flex; align-items: center; justify-content: center; font-family: 'Unbounded', sans-serif; font-weight: 800">1</span><h2 class="u7">Событие</h2></div>
+
+<div class="u4">
+<div class="u6">Формат</div>
+<div class="u8" role="group" aria-label="Формат">
+
+<button type="button" aria-pressed="true" class="z11">Свадьба</button>
+
+<button type="button" aria-pressed="false" class="z1">Корпоратив</button>
+
+<button type="button" aria-pressed="false" class="z1">День рождения</button>
+
+<button type="button" aria-pressed="false" class="z1">Выпускной</button>
+
+<button type="button" aria-pressed="false" class="z1">Детский праздник</button>
+
+<button type="button" aria-pressed="false" class="z1">Конференция</button>
+
+<button type="button" aria-pressed="false" class="z1">Другое</button>
+
+</div>
+</div>
+<div class="pk-g2" style="display: grid; gap: 12px"><label class="u1">Дата<input type="date" value="" class="u2"></label><label class="u1">Длительность<input type="text" value="" placeholder="например, с 16:00 до 23:00" class="u2"></label></div>
+<div class="u4">
+<div class="u6">Гостей</div>
+<div class="u8" role="group" aria-label="Гостей">
+
+<button type="button" aria-pressed="false" class="z1">до 30</button>
+
+<button type="button" aria-pressed="false" class="z1">30–80</button>
+
+<button type="button" aria-pressed="true" class="z11">80–150</button>
+
+<button type="button" aria-pressed="false" class="z1">150–300</button>
+
+<button type="button" aria-pressed="false" class="z1">больше 300</button>
+
+</div>
+</div>
+</div>
+<div class="u3">
+<div class="u9"><span style="flex: none; width: 32px; height: 32px; border-radius: 7px; background: #2F5BEA; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: 'Unbounded', sans-serif; font-weight: 800">2</span><h2 class="u7">Площадка и логистика</h2></div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #45453F">Эти ответы нужны, чтобы спланировать доставку и монтаж: они у каждого события свои.</p>
+<div class="u4">
+<div class="u6">Где пройдёт</div>
+<div class="u8" role="group" aria-label="Где пройдёт">
+
+<button type="button" aria-pressed="false" class="z1">В помещении</button>
+
+<button type="button" aria-pressed="false" class="z1">На улице</button>
+
+<button type="button" aria-pressed="false" class="z1">Пока не знаем</button>
+
+</div>
+</div>
+<label class="u1">Адрес или город<input type="text" value="" placeholder="Город и площадка — или «ещё ищем»" class="u2"></label>
+<div class="u4">
+<div class="u6">Когда можно начать монтаж</div>
+<div class="u8" role="group" aria-label="Когда можно начать монтаж">
+
+<button type="button" aria-pressed="false" class="z1">Накануне</button>
+
+<button type="button" aria-pressed="false" class="z1">За 3–4 часа</button>
+
+<button type="button" aria-pressed="false" class="z1">За 1–2 часа</button>
+
+<button type="button" aria-pressed="false" class="z1">Не знаем</button>
+
+</div>
+</div>
+<div class="u4">
+<div class="u6">Заезд и разгрузка</div>
+<div class="u8" role="group" aria-label="Заезд и разгрузка">
+
+<button type="button" aria-pressed="false" class="z1">Первый этаж или грузовой лифт</button>
+
+<button type="button" aria-pressed="false" class="z1">Есть лестница</button>
+
+<button type="button" aria-pressed="false" class="z1">Не знаем</button>
+
+</div>
+</div>
+</div>
+<div class="u3">
+<div class="u9"><span style="flex: none; width: 32px; height: 32px; border-radius: 7px; background: #E8553A; color: #141414; display: flex; align-items: center; justify-content: center; font-family: 'Unbounded', sans-serif; font-weight: 800">3</span><h2 class="u7">Бюджет и пожелания</h2></div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #45453F">Ориентир по бюджету помогает сразу предложить подходящий вариант, а не самый дорогой.</p>
+<div class="u4">
+<div class="u6">Бюджет</div>
+<div class="u8" role="group" aria-label="Бюджет">
+
+<button type="button" aria-pressed="false" class="z1">до 150 тыс. ₽</button>
+
+<button type="button" aria-pressed="false" class="z1">150–400 тыс. ₽</button>
+
+<button type="button" aria-pressed="false" class="z1">400 тыс. – 1 млн ₽</button>
+
+<button type="button" aria-pressed="false" class="z1">больше 1 млн ₽</button>
+
+<button type="button" aria-pressed="false" class="z1">Пока не знаем</button>
+
+</div>
+</div>
+<div class="u4">
+<div class="u6">Что важно<span style="font-weight: 500; color: #45453F"> — можно несколько</span></div>
+<div class="u8" role="group" aria-label="Что важно">
+
+<button type="button" aria-pressed="false" class="z1">Уложиться в бюджет</button>
+
+<button type="button" aria-pressed="false" class="z1">Вау-эффект для гостей</button>
+
+<button type="button" aria-pressed="false" class="z1">Всё под ключ</button>
+
+<button type="button" aria-pressed="false" class="z1">Фирменный стиль</button>
+
+</div>
+</div>
+<label class="u1">Пожелания и референсы<textarea rows="3" value="" placeholder="Тема, цвета, ссылки на фото, что точно не нужно" style="padding: 12px; border-radius: 10px; border: 1px solid #C9C9C2; background: #FFFFFF; font-size: 16px; color: #141414; resize: vertical; font-family: 'Manrope', sans-serif"></textarea></label>
+</div>
+<div class="u3">
+<div class="u9"><span style="flex: none; width: 32px; height: 32px; border-radius: 7px; background: #F5B700; color: #141414; display: flex; align-items: center; justify-content: center; font-family: 'Unbounded', sans-serif; font-weight: 800">4</span><h2 class="u7">Контакты</h2></div>
+
+<div class="pk-g3" style="display: grid; gap: 12px"><label class="u1">Имя *<input type="text" autocomplete="name" value="" aria-invalid="false" class="z14"></label><label class="u1">Телефон *<input type="tel" autocomplete="tel" value="" aria-invalid="false" placeholder="+7" class="z14"></label><label class="u1">Почта<input type="email" autocomplete="email" value="" placeholder="по желанию" class="u2"></label></div>
+<div class="u4">
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 15px">Фото площадки <span style="font-weight: 500; font-size: 13px; color: #45453F">Можно до 3 фото — поможет точнее подобрать состав</span>
+<input type="file" accept="image/*" multiple style="min-height: 48px; padding: 10px 12px; box-sizing: border-box; border-radius: 10px; border: 1px dashed #8A8A82; background: #F7F7F4; font-size: 14px; color: #141414; max-width: 100%">
+</label>
+
+</div>
+<div class="u4">
+<div class="u6">Где удобнее ответить</div>
+<div class="u8" role="group" aria-label="Где удобнее ответить">
+
+<button type="button" aria-pressed="false" class="z1">Telegram</button>
+
+<button type="button" aria-pressed="true" class="z11">WhatsApp</button>
+
+<button type="button" aria-pressed="false" class="z1">Звонок</button>
+
+</div>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
+
+<button type="button" style="min-height: 56px; padding: 0 32px; border-radius: 12px; border: 0; background: #F5B700; color: #141414; font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 17px; cursor: pointer">Отправить заявку</button>
+<span style="flex: 1 1 260px; font-size: 13px; line-height: 1.5; color: #45453F">Обязательны только имя и телефон — остальное уточним в переписке. Заявка откроется в мессенджере готовым сообщением: останется нажать «Отправить». Нажимая кнопку, вы соглашаетесь на обработку персональных данных по <a href="politika-konfidencialnosti.html" style="color: inherit">политике конфиденциальности</a>.</span>
+</div>
+</div>
+
+<aside style="flex: 1 1 320px; min-width: 0; background: #141414; color: #FFFFFF; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 16px" aria-label="Избранное">
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 22px">Избранное</div>
+<div style="font-size: 14px; color: #B8B8B0">14 позиций · 5 направлений</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, 14px); gap: 3px" role="img" aria-label="Сетка направлений: выбранные подсвечены">
+
+<span style="height: 14px; border-radius: 3px; background: #12A36B"></span>
+
+<span style="height: 14px; border-radius: 3px; background: #E8553A"></span>
+
+<span style="height: 14px; border-radius: 3px; background: #23B5D3"></span>
+
+<span style="height: 14px; border-radius: 3px; background: #EDEDE8"></span>
+
+<span style="height: 14px; border-radius: 3px; background: #2F5BEA"></span>
+
+<span class="z16"></span>
+
+<span class="z16"></span>
+
+<span class="z16"></span>
+
+<span class="z16"></span>
+
+</div>
+</div>
+<div style="align-self: flex-start; padding: 5px 10px; border-radius: 999px; background: #2A2A27; font-size: 12px; font-weight: 700; color: #D6D6D0">Примерный список · количество уточним</div>
+<div style="display: flex; gap: 12px; padding: 14px; border-radius: 14px; border: 1px dashed #4A4A45">
+<span style="flex: none; display: grid; grid-template-columns: repeat(3, 8px); gap: 2px; padding-top: 3px" aria-hidden="true"><span style="height: 8px; background: #12A36B"></span><span style="height: 8px; background: #E8553A"></span><span style="height: 8px; background: #23B5D3"></span><span style="height: 8px; background: #EDEDE8"></span><span style="height: 8px; background: #2F5BEA"></span><span style="height: 8px; background: #F07FB0"></span><span style="height: 8px; background: #7A4FE0"></span><span style="height: 8px; background: #A3C93A"></span><span style="height: 8px; background: #F5B700"></span></span>
+<span style="font-size: 14px; line-height: 1.5; color: #D6D6D0"><b style="color: #FFFFFF">Подготовка, доставка, монтаж и логистика считаются индивидуально</b> — после разговора с менеджером. Цену считаем под ваше событие. <a href="usloviya-arendy.html" style="color: #F5B700; font-weight: 700">Условия аренды →</a></span>
+</div>
+
+
+
+
+<div class="z13">
+<a href="interaktivy.html" style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; color: #FFFFFF; text-decoration: none; box-shadow: inset 0 -1px 0 #2E2E2B">
+<span style="flex: none; width: 26px; height: 26px; border-radius: 6px; background: #12A36B; display: flex; align-items: center; justify-content: center"><span style="display: block; aspect-ratio: 1; background-image: url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27 shape-rendering=%27crispEdges%27%3E%3Cpath fill=%27%23141414%27 d=%27M2 4h12v1h-12zM1 5h14v1h-14zM0 6h7v1h-7zM9 6h3v1h-3zM13 6h3v1h-3zM0 7h3v1h-3zM4 7h12v1h-12zM0 8h2v1h-2zM5 8h5v1h-5zM11 8h3v1h-3zM15 8h1v1h-1zM0 9h3v1h-3zM4 9h12v1h-12zM0 10h12v1h-12zM13 10h3v1h-3zM0 11h16v1h-16zM1 12h4v1h-4zM11 12h4v1h-4zM1 13h4v1h-4zM11 13h4v1h-4zM2 14h3v1h-3zM11 14h3v1h-3z%27/%3E%3C/svg%3E'); background-size: 100% 100%; background-repeat: no-repeat; width: 16px" aria-hidden="true"></span></span>
+<b class="z19">Интерактивы</b><span class="z17">3</span>
+</a>
+
+<div class="z5">
+<span style="flex: 1; min-width: 0">VR-зона на 4 шлема</span>
+<span class="z12">≈ 1 зона</span>
+<button type="button" aria-label="Убрать из избранного: VR-зона на 4 шлема" class="z4">✕</button>
+</div>
+
+<div class="z5">
+<span style="flex: 1; min-width: 0">Фиджитал-арена</span>
+<span class="z12">≈ 1 зона</span>
+<button type="button" aria-label="Убрать из избранного: Фиджитал-арена" class="z4">✕</button>
+</div>
+
+<div class="z5">
+<span style="flex: 1; min-width: 0">Лазерный тир</span>
+<span class="z12">≈ 1 зона</span>
+<button type="button" aria-label="Убрать из избранного: Лазерный тир" class="z4">✕</button>
+</div>
+
+</div>
+
+<div class="z13">
+<a href="arenda-mebeli.html" style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; color: #FFFFFF; text-decoration: none; box-shadow: inset 0 -1px 0 #2E2E2B">
+<span style="flex: none; width: 26px; height: 26px; border-radius: 6px; background: #E8553A; display: flex; align-items: center; justify-content: center"><span style="display: block; aspect-ratio: 1; background-image: url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27 shape-rendering=%27crispEdges%27%3E%3Cpath fill=%27%23141414%27 d=%27M4 2h8v1h-8zM3 3h4v1h-4zM8 3h5v1h-5zM3 4h4v1h-4zM8 4h5v1h-5zM1 5h6v1h-6zM8 5h7v1h-7zM0 6h16v1h-16zM0 7h3v1h-3zM13 7h3v1h-3zM0 8h16v1h-16zM0 9h16v1h-16zM0 10h16v1h-16zM0 11h16v1h-16zM0 12h16v1h-16zM1 13h2v1h-2zM13 13h2v1h-2zM1 14h2v1h-2zM13 14h2v1h-2z%27/%3E%3C/svg%3E'); background-size: 100% 100%; background-repeat: no-repeat; width: 16px" aria-hidden="true"></span></span>
+<b class="z19">Мебель</b><span class="z17">3</span>
+</a>
+
+<div class="z5">
+<span style="flex: 1; min-width: 0">Стол круглый Ø 180</span>
+<span class="z12">≈ 10 шт</span>
+<button type="button" aria-label="Убрать из избранного: Стол круглый Ø 180" class="z4">✕</button>
+</div>
+
+<div class="z5">
+<span style="flex: 1; min-width: 0">Стул «Кьявари»</span>
+<span class="z12">≈ 100 шт</span>
+<button type="button" aria-label="Убрать из избранного: Стул «Кьявари»" class="z4">✕</button>
+</div>
+
+<div class="z5">
+<span style="flex: 1; min-width: 0">Скатерть в пол, белая</span>
+<span class="z12">≈ 10 шт</span>
+<button type="button" aria-label="Убрать из избранного: Скатерть в пол, белая" class="z4">✕</button>
+</div>
+
+</div>
+
+<div class="z13">
+<a href="fan-kazino.html" style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; color: #FFFFFF; text-decoration: none; box-shadow: inset 0 -1px 0 #2E2E2B">
+<span style="flex: none; width: 26px; height: 26px; border-radius: 6px; background: #23B5D3; display: flex; align-items: center; justify-content: center"><span style="display: block; aspect-ratio: 1; background-image: url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27 shape-rendering=%27crispEdges%27%3E%3Cpath fill=%27%23141414%27 d=%27M2 0h9v1h-9zM2 1h1v1h-1zM4 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM10 1h1v1h-1zM14 1h2v1h-2zM2 2h9v1h-9zM14 2h2v1h-2zM14 3h1v1h-1zM0 4h13v1h-13zM14 4h1v1h-1zM0 5h13v1h-13zM14 5h1v1h-1zM0 6h1v1h-1zM4 6h1v1h-1zM8 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM0 7h3v1h-3zM4 7h3v1h-3zM8 7h3v1h-3zM12 7h1v1h-1zM14 7h1v1h-1zM0 8h2v1h-2zM3 8h3v1h-3zM7 8h3v1h-3zM11 8h2v1h-2zM14 8h1v1h-1zM0 9h2v1h-2zM3 9h3v1h-3zM7 9h3v1h-3zM11 9h4v1h-4zM0 10h2v1h-2zM3 10h3v1h-3zM7 10h3v1h-3zM11 10h2v1h-2zM0 11h13v1h-13zM0 12h13v1h-13zM1 14h11v1h-11zM1 15h11v1h-11z%27/%3E%3C/svg%3E'); background-size: 100% 100%; background-repeat: no-repeat; width: 16px" aria-hidden="true"></span></span>
+<b class="z19">Фан-казино</b><span class="z17">4</span>
+</a>
+
+<div class="z5">
+<span style="flex: 1; min-width: 0">Американская рулетка</span>
+<span class="z12">≈ 1 стол</span>
+<button type="button" aria-label="Убрать из избранного: Американская рулетка" class="z4">✕</button>
+</div>
+
+<div class="z5">
+<span style="flex: 1; min-width: 0">Стол для холдема</span>
+<span class="z12">≈ 2 стола</span>
+<button type="button" aria-label="Убрать из избранного: Стол для холдема" class="z4">✕</button>
+</div>
+
+<div class="z5">
+<span style="flex: 1; min-width: 0">Стол блэкджека</span>
+<span class="z12">≈ 1 стол</span>
+<button type="button" aria-label="Убрать из избранного: Стол блэкджека" class="z4">✕</button>
+</div>
+
+<div class="z5">
+<span style="flex: 1; min-width: 0">Именная валюта</span>
+<span class="z12">≈ 1 тираж</span>
+<button type="button" aria-label="Убрать из избранного: Именная валюта" class="z4">✕</button>
+</div>
+
+</div>
+
+<div class="z13">
+<a href="kejtering.html" style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; color: #FFFFFF; text-decoration: none; box-shadow: inset 0 -1px 0 #2E2E2B">
+<span style="flex: none; width: 26px; height: 26px; border-radius: 6px; background: #1F1F1F; display: flex; align-items: center; justify-content: center"><span style="display: block; aspect-ratio: 1; background-image: url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27 shape-rendering=%27crispEdges%27%3E%3Cpath fill=%27%23FFFFFF%27 d=%27M1 0h1v1h-1zM3 0h1v1h-1zM5 0h1v1h-1zM11 0h1v1h-1zM1 1h1v1h-1zM3 1h1v1h-1zM5 1h1v1h-1zM10 1h4v1h-4zM1 2h1v1h-1zM3 2h1v1h-1zM5 2h1v1h-1zM10 2h4v1h-4zM1 3h1v1h-1zM3 3h1v1h-1zM5 3h1v1h-1zM10 3h4v1h-4zM1 4h1v1h-1zM3 4h1v1h-1zM5 4h1v1h-1zM10 4h4v1h-4zM1 5h5v1h-5zM10 5h4v1h-4zM2 6h3v1h-3zM10 6h4v1h-4zM2 7h3v1h-3zM10 7h3v1h-3zM3 8h1v1h-1zM10 8h4v1h-4zM2 9h3v1h-3zM10 9h3v1h-3zM2 10h3v1h-3zM10 10h3v1h-3zM2 11h3v1h-3zM10 11h3v1h-3zM2 12h3v1h-3zM10 12h3v1h-3zM2 13h3v1h-3zM10 13h3v1h-3zM2 14h3v1h-3zM10 14h3v1h-3zM3 15h1v1h-1zM11 15h1v1h-1z%27/%3E%3C/svg%3E'); background-size: 100% 100%; background-repeat: no-repeat; width: 16px" aria-hidden="true"></span></span>
+<b class="z19">Кейтеринг</b><span class="z17">3</span>
+</a>
+
+<div class="z5">
+<span style="flex: 1; min-width: 0">Канапе и закуски</span>
+<span class="z12">≈ 1200 шт</span>
+<button type="button" aria-label="Убрать из избранного: Канапе и закуски" class="z4">✕</button>
+</div>
+
+<div class="z5">
+<span style="flex: 1; min-width: 0">Напитки</span>
+<span class="z12">≈ 80 л</span>
+<button type="button" aria-label="Убрать из избранного: Напитки" class="z4">✕</button>
+</div>
+
+<div class="z5">
+<span style="flex: 1; min-width: 0">Официанты</span>
+<span class="z12">≈ 4 чел</span>
+<button type="button" aria-label="Убрать из избранного: Официанты" class="z4">✕</button>
+</div>
+
+</div>
+
+<div class="z13">
+<a href="arenda-shatrov.html" style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; color: #FFFFFF; text-decoration: none; box-shadow: inset 0 -1px 0 #2E2E2B">
+<span style="flex: none; width: 26px; height: 26px; border-radius: 6px; background: #2F5BEA; display: flex; align-items: center; justify-content: center"><span style="display: block; aspect-ratio: 1; background-image: url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27 shape-rendering=%27crispEdges%27%3E%3Cpath fill=%27%23FFFFFF%27 d=%27M7 0h4v1h-4zM7 1h3v1h-3zM7 2h1v1h-1zM7 3h2v1h-2zM6 4h4v1h-4zM5 5h6v1h-6zM4 6h8v1h-8zM3 7h10v1h-10zM2 8h12v1h-12zM0 9h16v1h-16zM0 10h3v1h-3zM4 10h1v1h-1zM6 10h1v1h-1zM10 10h1v1h-1zM12 10h3v1h-3zM1 11h6v1h-6zM9 11h6v1h-6zM1 12h5v1h-5zM10 12h5v1h-5zM1 13h5v1h-5zM10 13h5v1h-5zM1 14h4v1h-4zM11 14h4v1h-4zM0 15h16v1h-16z%27/%3E%3C/svg%3E'); background-size: 100% 100%; background-repeat: no-repeat; width: 16px" aria-hidden="true"></span></span>
+<b class="z19">Шатры</b><span class="z17">1</span>
+</a>
+
+<div class="z5">
+<span style="flex: 1; min-width: 0">Шатёр 10×15</span>
+<span class="z12">≈ 2 шт</span>
+<button type="button" aria-label="Убрать из избранного: Шатёр 10×15" class="z4">✕</button>
+</div>
+
+</div>
+
+
+
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 14px; background: #1F1F1C; border: 1px solid #2E2E2B">
+<div style="display: flex; flex-direction: column; gap: 4px"><b style="font-size: 16px">Отправить список менеджеру</b><span style="font-size: 13px; line-height: 1.45; color: #B8B8B0">Соберём сообщение из выбранного — останется нажать «Отправить» в мессенджере.</span></div>
+<div style="max-height: 150px; overflow: auto; padding: 10px 12px; border-radius: 10px; background: #141414; border: 1px dashed #3A3A36; font-size: 13px; line-height: 1.5; color: #D6D6D0; white-space: pre-line" aria-label="Текст сообщения">Заявка с сайта Прокатеки · П-1311-595
+Ответить: WhatsApp
+Событие: Свадьба · гостей 80–150
+
+Примерный список:
+— Интерактивы: VR-зона на 4 шлема ≈ 1 зона
+— Интерактивы: Фиджитал-арена ≈ 1 зона
+— Интерактивы: Лазерный тир ≈ 1 зона
+— Мебель: Стол круглый Ø 180 ≈ 10 шт
+— Мебель: Стул «Кьявари» ≈ 100 шт
+— Мебель: Скатерть в пол, белая ≈ 10 шт
+— Фан-казино: Американская рулетка ≈ 1 стол
+— Фан-казино: Стол для холдема ≈ 2 стола
+— Фан-казино: Стол блэкджека ≈ 1 стол
+— Фан-казино: Именная валюта ≈ 1 тираж
+— Кейтеринг: Канапе и закуски ≈ 1200 шт
+— Кейтеринг: Напитки ≈ 80 л
+— Кейтеринг: Официанты ≈ 4 чел
+— Шатры: Шатёр 10×15 ≈ 2 шт
+
+Страница: Избранное и заявка</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+
+<a data-goal="contact_tg" href="https://t.me/+79264614264" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 10px; border-radius: 10px; background: #2A2A27; color: #FFFFFF; text-decoration: none">
+<span style="flex: none; width: 32px; height: 32px; border-radius: 7px; background: #FFFFFF; box-shadow: inset 0 0 0 2px #2F5BEA; display: flex; align-items: center; justify-content: center"><span style="display: block; width: 26px; aspect-ratio: 1; background-image: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2012%2012%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%224%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23141414%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23141414%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23141414%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23141414%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23141414%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23141414%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23141414%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23141414%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23141414%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23141414%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23141414%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23F2C9A0%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23F2C9A0%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23F2C9A0%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23F2C9A0%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23141414%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23F2C9A0%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23141414%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23F2C9A0%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23F2C9A0%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23141414%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23F2C9A0%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23F2C9A0%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23F2C9A0%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23F2C9A0%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23F2C9A0%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23F2C9A0%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23F2C9A0%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23F2C9A0%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23C0504D%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23C0504D%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23F2C9A0%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232F5BEA%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232F5BEA%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232F5BEA%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232F5BEA%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232F5BEA%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232F5BEA%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232F5BEA%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232F5BEA%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232F5BEA%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232F5BEA%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232F5BEA%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232F5BEA%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232F5BEA%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232F5BEA%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232F5BEA%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232F5BEA%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232F5BEA%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232F5BEA%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232F5BEA%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232F5BEA%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232F5BEA%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232F5BEA%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232F5BEA%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232F5BEA%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232F5BEA%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232F5BEA%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232F5BEA%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232F5BEA%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232F5BEA%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232F5BEA%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232F5BEA%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232F5BEA%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232F5BEA%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232F5BEA%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%2211%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232F5BEA%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2211%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232F5BEA%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%2211%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232F5BEA%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%2211%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232F5BEA%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%2211%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232F5BEA%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%2211%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232F5BEA%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2211%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232F5BEA%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%2211%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232F5BEA%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%2211%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232F5BEA%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2211%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232F5BEA%22%2F%3E%3C%2Fsvg%3E'); background-size: 100% 100%" aria-hidden="true"></span></span>
+<span style="flex: 1; display: flex; flex-direction: column"><b style="font-size: 14px">Влад · Telegram</b><span style="font-size: 12px; color: #B8B8B0">Скопируйте текст и вставьте в чат</span></span>
+<span style="font-weight: 800; font-size: 14px; color: #F5B700" aria-hidden="true">→</span>
+</a>
+
+<a data-goal="contact_wa" href="https://wa.me/79264614264?text=%D0%97%D0%B0%D1%8F%D0%B2%D0%BA%D0%B0%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%D0%9F%D1%80%D0%BE%D0%BA%D0%B0%D1%82%D0%B5%D0%BA%D0%B8%20%C2%B7%20%D0%9F-1311-595%0A%D0%9E%D1%82%D0%B2%D0%B5%D1%82%D0%B8%D1%82%D1%8C%3A%20WhatsApp%0A%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B5%3A%20%D0%A1%D0%B2%D0%B0%D0%B4%D1%8C%D0%B1%D0%B0%20%C2%B7%20%D0%B3%D0%BE%D1%81%D1%82%D0%B5%D0%B9%2080%E2%80%93150%0A%0A%D0%9F%D1%80%D0%B8%D0%BC%D0%B5%D1%80%D0%BD%D1%8B%D0%B9%20%D1%81%D0%BF%D0%B8%D1%81%D0%BE%D0%BA%3A%0A%E2%80%94%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D1%8B%3A%20VR-%D0%B7%D0%BE%D0%BD%D0%B0%20%D0%BD%D0%B0%204%20%D1%88%D0%BB%D0%B5%D0%BC%D0%B0%20%E2%89%88%201%20%D0%B7%D0%BE%D0%BD%D0%B0%0A%E2%80%94%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D1%8B%3A%20%D0%A4%D0%B8%D0%B4%D0%B6%D0%B8%D1%82%D0%B0%D0%BB-%D0%B0%D1%80%D0%B5%D0%BD%D0%B0%20%E2%89%88%201%20%D0%B7%D0%BE%D0%BD%D0%B0%0A%E2%80%94%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D1%8B%3A%20%D0%9B%D0%B0%D0%B7%D0%B5%D1%80%D0%BD%D1%8B%D0%B9%20%D1%82%D0%B8%D1%80%20%E2%89%88%201%20%D0%B7%D0%BE%D0%BD%D0%B0%0A%E2%80%94%20%D0%9C%D0%B5%D0%B1%D0%B5%D0%BB%D1%8C%3A%20%D0%A1%D1%82%D0%BE%D0%BB%20%D0%BA%D1%80%D1%83%D0%B3%D0%BB%D1%8B%D0%B9%20%C3%98%20180%20%E2%89%88%2010%20%D1%88%D1%82%0A%E2%80%94%20%D0%9C%D0%B5%D0%B1%D0%B5%D0%BB%D1%8C%3A%20%D0%A1%D1%82%D1%83%D0%BB%20%C2%AB%D0%9A%D1%8C%D1%8F%D0%B2%D0%B0%D1%80%D0%B8%C2%BB%20%E2%89%88%20100%20%D1%88%D1%82%0A%E2%80%94%20%D0%9C%D0%B5%D0%B1%D0%B5%D0%BB%D1%8C%3A%20%D0%A1%D0%BA%D0%B0%D1%82%D0%B5%D1%80%D1%82%D1%8C%20%D0%B2%20%D0%BF%D0%BE%D0%BB%2C%20%D0%B1%D0%B5%D0%BB%D0%B0%D1%8F%20%E2%89%88%2010%20%D1%88%D1%82%0A%E2%80%94%20%D0%A4%D0%B0%D0%BD-%D0%BA%D0%B0%D0%B7%D0%B8%D0%BD%D0%BE%3A%20%D0%90%D0%BC%D0%B5%D1%80%D0%B8%D0%BA%D0%B0%D0%BD%D1%81%D0%BA%D0%B0%D1%8F%20%D1%80%D1%83%D0%BB%D0%B5%D1%82%D0%BA%D0%B0%20%E2%89%88%201%20%D1%81%D1%82%D0%BE%D0%BB%0A%E2%80%94%20%D0%A4%D0%B0%D0%BD-%D0%BA%D0%B0%D0%B7%D0%B8%D0%BD%D0%BE%3A%20%D0%A1%D1%82%D0%BE%D0%BB%20%D0%B4%D0%BB%D1%8F%20%D1%85%D0%BE%D0%BB%D0%B4%D0%B5%D0%BC%D0%B0%20%E2%89%88%202%20%D1%81%D1%82%D0%BE%D0%BB%D0%B0%0A%E2%80%94%20%D0%A4%D0%B0%D0%BD-%D0%BA%D0%B0%D0%B7%D0%B8%D0%BD%D0%BE%3A%20%D0%A1%D1%82%D0%BE%D0%BB%20%D0%B1%D0%BB%D1%8D%D0%BA%D0%B4%D0%B6%D0%B5%D0%BA%D0%B0%20%E2%89%88%201%20%D1%81%D1%82%D0%BE%D0%BB%0A%E2%80%94%20%D0%A4%D0%B0%D0%BD-%D0%BA%D0%B0%D0%B7%D0%B8%D0%BD%D0%BE%3A%20%D0%98%D0%BC%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F%20%D0%B2%D0%B0%D0%BB%D1%8E%D1%82%D0%B0%20%E2%89%88%201%20%D1%82%D0%B8%D1%80%D0%B0%D0%B6%0A%E2%80%94%20%D0%9A%D0%B5%D0%B9%D1%82%D0%B5%D1%80%D0%B8%D0%BD%D0%B3%3A%20%D0%9A%D0%B0%D0%BD%D0%B0%D0%BF%D0%B5%20%D0%B8%20%D0%B7%D0%B0%D0%BA%D1%83%D1%81%D0%BA%D0%B8%20%E2%89%88%201200%20%D1%88%D1%82%0A%E2%80%94%20%D0%9A%D0%B5%D0%B9%D1%82%D0%B5%D1%80%D0%B8%D0%BD%D0%B3%3A%20%D0%9D%D0%B0%D0%BF%D0%B8%D1%82%D0%BA%D0%B8%20%E2%89%88%2080%20%D0%BB%0A%E2%80%94%20%D0%9A%D0%B5%D0%B9%D1%82%D0%B5%D1%80%D0%B8%D0%BD%D0%B3%3A%20%D0%9E%D1%84%D0%B8%D1%86%D0%B8%D0%B0%D0%BD%D1%82%D1%8B%20%E2%89%88%204%20%D1%87%D0%B5%D0%BB%0A%E2%80%94%20%D0%A8%D0%B0%D1%82%D1%80%D1%8B%3A%20%D0%A8%D0%B0%D1%82%D1%91%D1%80%2010%C3%9715%20%E2%89%88%202%20%D1%88%D1%82%0A%0A%D0%A1%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0%3A%20%D0%98%D0%B7%D0%B1%D1%80%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5%20%D0%B8%20%D0%B7%D0%B0%D1%8F%D0%B2%D0%BA%D0%B0" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 10px; border-radius: 10px; background: #2A2A27; color: #FFFFFF; text-decoration: none">
+<span style="flex: none; width: 32px; height: 32px; border-radius: 7px; background: #FFFFFF; box-shadow: inset 0 0 0 2px #12A36B; display: flex; align-items: center; justify-content: center"><span style="display: block; width: 26px; aspect-ratio: 1; background-image: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2012%2012%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%224%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23141414%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23141414%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23141414%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23141414%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23141414%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23141414%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23141414%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23141414%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23141414%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23141414%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23141414%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23F2C9A0%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23F2C9A0%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23F2C9A0%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23F2C9A0%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23141414%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23F2C9A0%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23141414%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23F2C9A0%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23F2C9A0%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23141414%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23F2C9A0%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23F2C9A0%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23F2C9A0%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23F2C9A0%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23F2C9A0%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23F2C9A0%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23F2C9A0%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23F2C9A0%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23C0504D%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23C0504D%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23F2C9A0%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2312A36B%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2312A36B%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2312A36B%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2312A36B%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2312A36B%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2312A36B%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2312A36B%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2312A36B%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2312A36B%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2312A36B%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2312A36B%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2312A36B%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2312A36B%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2312A36B%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2312A36B%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2312A36B%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2312A36B%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2312A36B%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2312A36B%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2312A36B%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2312A36B%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2312A36B%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2312A36B%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2312A36B%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2312A36B%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2312A36B%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2312A36B%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2312A36B%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2312A36B%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2312A36B%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2312A36B%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2312A36B%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2312A36B%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2312A36B%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%2211%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2312A36B%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2211%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2312A36B%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%2211%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2312A36B%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%2211%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2312A36B%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%2211%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2312A36B%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%2211%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2312A36B%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2211%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2312A36B%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%2211%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2312A36B%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%2211%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2312A36B%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2211%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2312A36B%22%2F%3E%3C%2Fsvg%3E'); background-size: 100% 100%" aria-hidden="true"></span></span>
+<span style="flex: 1; display: flex; flex-direction: column"><b style="font-size: 14px">Влад · WhatsApp</b><span style="font-size: 12px; color: #B8B8B0">Текст подставится сам</span></span>
+<span style="font-weight: 800; font-size: 14px; color: #F5B700" aria-hidden="true">→</span>
+</a>
+
+</div>
+<button type="button" style="min-height: 44px; border-radius: 10px; border: 0; background: #FFFFFF; color: #141414; font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 14px; cursor: pointer">Поделиться подборкой</button>
+<span style="font-size: 12px; line-height: 1.4; color: #B8B8B0">По ссылке откроется этот же список — его можно поправить и отправить менеджеру.</span>
+<button type="button" style="min-height: 44px; border-radius: 10px; border: 1px solid #4A4A45; background: transparent; color: #FFFFFF; font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 14px; cursor: pointer">Скопировать текст</button>
+</div>
+
+
+
+<div class="u4">
+<div style="font-size: 13px; font-weight: 700; color: #B8B8B0">Может пригодиться</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+
+<button type="button" class="z6"><span style="width: 10px; height: 10px; border-radius: 2px; background: #F07FB0" aria-hidden="true"></span>+ Декор</button>
+
+<button type="button" class="z6"><span style="width: 10px; height: 10px; border-radius: 2px; background: #7A4FE0" aria-hidden="true"></span>+ Мастер-классы</button>
+
+<button type="button" class="z6"><span style="width: 10px; height: 10px; border-radius: 2px; background: #A3C93A" aria-hidden="true"></span>+ Фотозоны</button>
+
+<button type="button" class="z6"><span style="width: 10px; height: 10px; border-radius: 2px; background: #F5B700" aria-hidden="true"></span>+ Звук и сцена</button>
+
+</div>
+</div>
+
+
+<button type="button" style="min-height: 52px; border-radius: 12px; border: 0; background: #F5B700; color: #141414; font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 16px; cursor: pointer">Отправить заявку</button>
+</aside>
+</section>
+
+<footer style="background: #141414; color: #A8A8A0; border-top: 1px solid #33332F">
+<div style="max-width: 1240px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; font-size: 14px">
+<span>© 2026 Прокатека — библиотека оборудования для мероприятий · склад в Москве, работаем по всей России<br>ИП Миронов Николай Алексеевич · ИНН 504230215403 · <a href="politika-konfidencialnosti.html" style="color: #D6D6D0">Политика конфиденциальности</a></span>
+<span style="display: flex; flex-wrap: wrap; gap: 10px 18px"><a href="kontakty.html" style="color: #D6D6D0">Контакты</a><a href="podbor.html" style="color: #D6D6D0">Подбор за минуту</a><a href="zhurnal.html" style="color: #D6D6D0">Журнал</a><a href="usloviya-arendy.html" style="color: #D6D6D0">Условия</a><a href="ploshhadka-pro-platforma.html" style="color: #D6D6D0">Площадка</a><a href="dostavka-i-montazh.html" style="color: #D6D6D0">Доставка</a><a href="planirovshhik-ploshhadki.html" style="color: #D6D6D0">План площадки</a><a href="kalkulyatory.html" style="color: #D6D6D0">Калькуляторы</a><a href="raschet-sobytiya.html" style="color: #D6D6D0">Расчёт события</a><a href="agentstvam.html" style="color: #D6D6D0">Агентствам</a><a href="o-nas.html" style="color: #D6D6D0">О нас</a><a href="izbrannoe.html" style="color: #D6D6D0">Избранное</a></span>
+</div>
+</footer>
+</div>
+<script>
+document.addEventListener('click',function(e){
+  var b=e.target.closest('.pk-burger');
+  if(b){var m=document.getElementById('pk-menu');if(m){m.hidden=!m.hidden;b.setAttribute('aria-expanded',String(!m.hidden));}}
+  var f=e.target.closest('[data-fab]');
+  if(f){var n=document.getElementById('pk-fabmenu');if(n){n.hidden=!n.hidden;f.setAttribute('aria-expanded',String(!n.hidden));var t=f.querySelector('.pk-fabtext');if(t)t.textContent=n.hidden?'Написать':'Закрыть';}}
+});
+</script><style>#pk-cookie{position:fixed;left:12px;right:12px;bottom:12px;z-index:90;max-width:720px;margin:0 auto;display:flex;gap:10px 14px;align-items:center;padding:12px 14px;border-radius:14px;background:#141414;color:#fff;border:2px solid #F5B700;font:500 14px/1.4 Manrope,sans-serif}#pk-cookie span{flex:1;min-width:0}#pk-cookie button{flex:none;min-height:44px;padding:0 16px;border-radius:10px;border:0;background:#F5B700;color:#141414;font:700 15px Manrope,sans-serif;cursor:pointer}@media (max-width:860px){#pk-cookie{bottom:80px;left:8px;right:8px;padding:8px 8px 8px 12px;font-size:12px;line-height:1.35}}</style><div id="pk-cookie" hidden><span>Мы используем cookie. <a href="politika-konfidencialnosti.html" style="color:#F5B700">Подробнее</a></span><button type="button" id="pk-cookie-ok">Понятно</button></div>
+<script>
+(function(){var b=document.getElementById('pk-cookie');try{if(!localStorage.getItem('pk-cookie'))b.hidden=false;}catch(e){b.hidden=false;}
+document.getElementById('pk-cookie-ok').addEventListener('click',function(){b.hidden=true;try{localStorage.setItem('pk-cookie','1');}catch(e){}});
+/* Яндекс Метрика: вставьте код счётчика перед этим скриптом и укажите его номер в PK_YM */
+window.PK_YM=window.PK_YM||0;window.PK_STATIC=1;
+document.addEventListener('click',function(e){var g=e.target.closest('[data-goal]');if(g&&window.ym&&window.PK_YM)ym(window.PK_YM,'reachGoal',g.getAttribute('data-goal'));});
+/* метки рекламы: запоминаем источник, чтобы он попал в заявку */
+try{var q=location.search,m={},h=false;q.replace(/[?&]([^=&]+)=([^&]*)/g,function(a,k,v){if(/^(utm_source|utm_medium|utm_campaign|utm_content|utm_term|yclid)$/.test(k)){m[k]=decodeURIComponent(v.replace(/\+/g,' ')).slice(0,80);h=true;}});if(h)localStorage.setItem('pk-src',JSON.stringify(m));}catch(e){}
+})();
+</script><script>/* Цели Яндекс Метрики: укажите номер счётчика вместо 0 */
+var PK_METRIKA_ID = 0;
+document.addEventListener('click', function (e) {
+  var g = e.target.closest('[data-goal]');
+  if (g && window.ym && PK_METRIKA_ID) window.ym(PK_METRIKA_ID, 'reachGoal', g.getAttribute('data-goal'));
+});
+</script></body></html>

@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /izbrannoe/
+Disallow: /*?utm_
+Allow: /
+
+Sitemap: https://[ДОМЕН]/sitemap.xml

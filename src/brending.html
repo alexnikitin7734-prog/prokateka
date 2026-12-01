@@ -1,0 +1,639 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Брендирование мероприятия в фирменных цветах — Прокатека</title><meta name="description" content="Брендирование мероприятия: фишки казино, пресс-стена, неон и табло квиза в фирменных цветах компании."><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#141414"><meta property="og:type" content="website"><meta property="og:site_name" content="Прокатека"><meta property="og:locale" content="ru_RU"><meta property="og:title" content="Брендирование мероприятия в фирменных цветах — Прокатека"><meta property="og:description" content="Брендирование мероприятия: фишки казино, пресс-стена, неон и табло квиза в фирменных цветах компании."><meta property="og:image" content="assets/og.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="preload" href="assets/fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:Unbounded;src:url(assets/fonts/unbounded.woff2) format("woff2");font-weight:100 900;font-display:swap}@font-face{font-family:Manrope;src:url(assets/fonts/manrope.woff2) format("woff2");font-weight:100 900;font-display:swap}</style>
+
+<style>
+body{margin:0;background:#F7F7F4;color:#141414;font-family:'Manrope',system-ui,sans-serif}
+a{color:#141414}a:hover{color:#2F5BEA}
+input,textarea{font-family:'Manrope',system-ui,sans-serif}
+/*pk-hdr*/
+.pk-burger{display:none}
+@media (max-width:760px){.pk-nav{display:none !important}.pk-burger{display:inline-flex}.pk-favtext{display:none}}
+@keyframes pkpop{0%{transform:scale(1)}40%{transform:scale(.5)}100%{transform:scale(1)}}
+@media (hover:hover){
+.pk-live:hover .pk-ico div,.pk-live:hover .pk-ico span{animation:pkpop .45s ease-in-out}
+.pk-live:hover .pk-ico div:nth-child(4n+1),.pk-live:hover .pk-ico span:nth-child(4n+1){animation-delay:.05s}
+.pk-live:hover .pk-ico div:nth-child(4n+2),.pk-live:hover .pk-ico span:nth-child(4n+2){animation-delay:.1s}
+.pk-live:hover .pk-ico div:nth-child(4n+3),.pk-live:hover .pk-ico span:nth-child(4n+3){animation-delay:.15s}
+
+}
+@keyframes pkbumpA{0%{transform:scale(1)}40%{transform:scale(1.5)}100%{transform:scale(1)}}
+@keyframes pkbumpB{0%{transform:scale(1)}40%{transform:scale(1.5)}100%{transform:scale(1)}}
+.pk-bumpA{animation:pkbumpA .45s ease}.pk-bumpB{animation:pkbumpB .45s ease}
+@keyframes pkflyA{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(38vw,-78vh) scale(.4)}}
+@keyframes pkflyB{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(38vw,-78vh) scale(.4)}}
+.pk-fly{position:fixed;left:50%;bottom:110px;width:18px;height:18px;border-radius:4px;background:#F5B700;box-shadow:0 0 0 3px #141414;z-index:60;pointer-events:none;opacity:0}
+.pk-flyA{animation:pkflyA .8s ease-in forwards}.pk-flyB{animation:pkflyB .8s ease-in forwards}
+@media (prefers-reduced-motion: reduce){.pk-live:hover .pk-ico div,.pk-live:hover .pk-ico span,.pk-bumpA,.pk-bumpB,.pk-flyA,.pk-flyB{animation:none}}
+/*pk-resp*/
+
+
+
+
+
+
+
+
+
+
+
+/*pk-sprite*/
+.pk-fr{opacity:0}.pk-f0{opacity:1}
+@keyframes pkf0{0%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@keyframes pkf1{0%{opacity:0}25%{opacity:1}50%{opacity:0}100%{opacity:0}}
+@keyframes pkf2{0%{opacity:0}50%{opacity:1}75%{opacity:0}100%{opacity:0}}
+@keyframes pkf3{0%{opacity:0}75%{opacity:1}100%{opacity:1}}
+.pk-play .pk-fr{animation-duration:var(--pkT,.8s);animation-timing-function:steps(1,end);animation-iteration-count:infinite}
+.pk-play .pk-f0{animation-name:pkf0}.pk-play .pk-f1{animation-name:pkf1}.pk-play .pk-f2{animation-name:pkf2}.pk-play .pk-f3{animation-name:pkf3}
+
+
+
+
+
+
+
+
+@media (prefers-reduced-motion: reduce){.pk-play .pk-fr{animation:none}.pk-fr{opacity:0}.pk-f0{opacity:1}}
+/*pk-faq*/
+
+
+
+
+
+
+/*pk-ext*/
+.pk-tabbar{display:none}
+
+
+:focus-visible{outline:3px solid #2F5BEA;outline-offset:2px}
+@media (max-width:760px){footer a{display:inline-flex;align-items:center;min-height:32px}a:not(p a):not(li a){min-height:24px}a:not([style*="display"]){padding-top:3px;padding-bottom:3px}.pk-burger + a{display:none !important}.pk-fab{right:12px !important;bottom:84px !important}.pk-fab > button{display:none !important}.pk-tabbar{display:grid}body{padding-bottom:72px}div[style*="position: sticky; bottom: 16px"]{bottom:84px !important}}
+</style>
+<style>/*pk-slim*/
+.u1.u1{display:flex;flex-direction:column;border-radius:18px;background:#FFFFFF;border:1px solid #E2E2DC;overflow:hidden}
+.u2.u2{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px;border-top:1px solid #E2E2DC}
+.u3.u3{height:220px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.u4.u4{display:flex;align-items:center;gap:8px;font-size:13px;color:#45453F}
+.u5.u5{font-size:14px;line-height:1.45;color:#45453F}
+.u6.u6{width:44px;height:36px;padding:0;border:1px solid #C9C9C2;border-radius:8px;background:#FFFFFF;cursor:pointer}
+.u7.u7{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#45453F}
+.u8.u8{display:flex;flex-direction:column;gap:8px}
+.u9.u9{height:3px;background:currentColor}
+</style>
+<style>[hidden]{display:none !important}</style><style>.z1.z1{aspect-ratio:1;background:transparent}
+.z2.z2{aspect-ratio:1;background:#F5B700}
+.z3.z3{display:flex;align-items:center;justify-content:center;background:#FFFFFF;color:#141414;font-family:'Unbounded', sans-serif;font-weight:800;font-size:12px;text-align:center;overflow:hidden;padding:2px}
+.z4.z4{display:flex;align-items:center;justify-content:center;background:#2F5BEA;color:#FFFFFF;font-family:'Unbounded', sans-serif;font-weight:800;font-size:12px;text-align:center;overflow:hidden;padding:2px}
+.z5.z5{width:64px;height:64px;border-radius:50%;box-sizing:border-box;border:7px dashed #F5B700;background:#2F5BEA;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-family:'Unbounded', sans-serif;font-weight:800;font-size:15px;box-shadow:0 0 0 3px #2F5BEA, 3px 5px 0 3px rgba(0,0,0,0.25)}
+.z6.z6{aspect-ratio:1;background:#F07FB0}
+.z7.z7{height:3px;background:transparent}
+.z8.z8{aspect-ratio:1;background:currentColor}
+.z9.z9{height:3px;background:#12A36B}
+.z10.z10{width:64px;height:64px;border-radius:50%;box-sizing:border-box;border:7px dashed #2F5BEA;background:#F5B700;color:#141414;display:flex;align-items:center;justify-content:center;font-family:'Unbounded', sans-serif;font-weight:800;font-size:15px;box-shadow:0 0 0 3px #F5B700, 3px 5px 0 3px rgba(0,0,0,0.25)}
+.z11.z11{width:36px;height:36px;border-radius:8px;border:3px solid #E2E2DC;background:#E8553A;box-shadow:inset 0 0 0 2px #FFFFFF;cursor:pointer;padding:0}
+.z12.z12{width:36px;height:36px;border-radius:8px;border:3px solid #E2E2DC;background:#12A36B;box-shadow:inset 0 0 0 2px #FFFFFF;cursor:pointer;padding:0}
+.z13.z13{width:36px;height:36px;border-radius:8px;border:3px solid #E2E2DC;background:#23B5D3;box-shadow:inset 0 0 0 2px #FFFFFF;cursor:pointer;padding:0}
+.z14.z14{width:36px;height:36px;border-radius:8px;border:3px solid #E2E2DC;background:#7A4FE0;box-shadow:inset 0 0 0 2px #FFFFFF;cursor:pointer;padding:0}
+.z15.z15{width:36px;height:36px;border-radius:8px;border:3px solid #E2E2DC;background:#F07FB0;box-shadow:inset 0 0 0 2px #FFFFFF;cursor:pointer;padding:0}
+.z16.z16{width:36px;height:36px;border-radius:8px;border:3px solid #E2E2DC;background:#A3C93A;box-shadow:inset 0 0 0 2px #FFFFFF;cursor:pointer;padding:0}
+.z17.z17{width:36px;height:36px;border-radius:8px;border:3px solid #E2E2DC;background:#141414;box-shadow:inset 0 0 0 2px #FFFFFF;cursor:pointer;padding:0}
+.z18.z18{width:36px;height:36px;border-radius:8px;border:3px solid #E2E2DC;background:#D7263D;box-shadow:inset 0 0 0 2px #FFFFFF;cursor:pointer;padding:0}
+.z19.z19{width:36px;height:36px;border-radius:8px;border:3px solid #E2E2DC;background:#0B4F8A;box-shadow:inset 0 0 0 2px #FFFFFF;cursor:pointer;padding:0}
+.z20.z20{width:36px;height:36px;border-radius:8px;border:3px solid #E2E2DC;background:#FF7A00;box-shadow:inset 0 0 0 2px #FFFFFF;cursor:pointer;padding:0}
+.z21.z21{display:flex;align-items:center;gap:8px;font-size:13px}
+.z22.z22{flex:1;height:16px;background:#2A2A27;display:flex}
+.z23.z23{height:18px;border-radius:3px;background:#2F5BEA}
+.z24.z24{height:18px;border-radius:3px;background:#F5B700}
+.z25.z25{width:14px;height:14px;border-radius:3px;background:#F5B700}
+.z26.z26{width:14px;height:14px;border-radius:3px;background:#FFFFFF}
+.z27.z27{flex:none;width:24px;text-align:right}
+.z28.z28{width:22px;height:30px;background:#FFFFFF;border-radius:3px;opacity:.85}
+.z29.z29{position:relative;display:block;flex:none;width:32px;aspect-ratio:1}
+.z30.z30{flex:0 0 82px;color:#D6D6D0}
+.z31.z31{display:flex;flex-direction:column}
+.z32.z32{font-size:13px;color:#45453F}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://[ДОМЕН]/"}, {"@type": "ListItem", "position": 2, "name": "Примерить бренд", "item": "https://[ДОМЕН]/brending/"}]}</script></head><body>
+
+<div style="background: #F7F7F4; color: #141414; font-family: 'Manrope', system-ui, sans-serif; min-height: 100vh; display: flex; flex-direction: column">
+
+<a href="novogodnij-korporativ.html" style="position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 40px; padding: 6px 16px; border-bottom: 1px solid rgba(128,128,128,0.25); background: #141414; color: #FFFFFF; text-decoration: none; font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 14px; line-height: 1.3; text-align: center">
+<span style="flex: none; display: grid; grid-template-columns: repeat(7, 3px)" aria-hidden="true">
+
+<span class="z7"></span>
+
+<span class="z7"></span>
+
+<span class="z7"></span>
+
+<span style="height: 3px; background: #F5B700"></span>
+
+<span class="z7"></span>
+
+<span class="z7"></span>
+
+<span class="z7"></span>
+
+<span class="z7"></span>
+
+<span class="z7"></span>
+
+<span class="z9"></span>
+
+<span class="z9"></span>
+
+<span class="z9"></span>
+
+<span class="z7"></span>
+
+<span class="z7"></span>
+
+<span class="z7"></span>
+
+<span class="z9"></span>
+
+<span class="z9"></span>
+
+<span class="z9"></span>
+
+<span class="z9"></span>
+
+<span class="z9"></span>
+
+<span class="z7"></span>
+
+<span class="z7"></span>
+
+<span class="z7"></span>
+
+<span class="z9"></span>
+
+<span class="z9"></span>
+
+<span class="z9"></span>
+
+<span class="z7"></span>
+
+<span class="z7"></span>
+
+<span class="z7"></span>
+
+<span class="z9"></span>
+
+<span class="z9"></span>
+
+<span class="z9"></span>
+
+<span class="z9"></span>
+
+<span class="z9"></span>
+
+<span class="z7"></span>
+
+<span class="z9"></span>
+
+<span class="z9"></span>
+
+<span class="z9"></span>
+
+<span class="z9"></span>
+
+<span class="z9"></span>
+
+<span class="z9"></span>
+
+<span class="z9"></span>
+
+<span class="z7"></span>
+
+<span class="z7"></span>
+
+<span class="z7"></span>
+
+<span class="z9"></span>
+
+<span class="z7"></span>
+
+<span class="z7"></span>
+
+<span class="z7"></span>
+
+</span>
+<span>Новогодние корпоративы: соберём праздник под ваших гостей</span><span style="flex: none; color: #F5B700" aria-hidden="true">→</span>
+</a>
+
+<header style="max-width: 1240px; margin: 0 auto; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="index.html" aria-label="Прокатека — на главную" style="display: flex; align-items: center; gap: 3px; text-decoration: none; font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 17px">
+<span style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 5px; background: #E8553A; color: #FFFFFF">П</span>
+<span style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 5px; background: #2F5BEA; color: #FFFFFF">Р</span>
+<span style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 5px; background: #F5B700; color: #141414">О</span>
+<span style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 5px; background: #7A4FE0; color: #FFFFFF">К</span>
+<span style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 5px; background: #12A36B; color: #FFFFFF">А</span>
+<span style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 5px; background: #1F1F1F; color: #FFFFFF">Т</span>
+<span style="font-weight: 500; font-size: 22px; color: #141414; padding-left: 4px">ека</span>
+</a>
+<nav aria-label="Основное меню" class="pk-nav" style="display: flex; flex-wrap: wrap; gap: 24px; font-weight: 500; font-size: 15px">
+<a href="index.html#catalog" style="text-decoration: none">Каталог</a>
+<a href="gotovye-resheniya.html" style="text-decoration: none">Готовые решения</a>
+<a href="ploshhadka-pro-platforma.html" style="text-decoration: none">Площадка</a>
+<a href="zhurnal.html" style="text-decoration: none">Журнал</a>
+<a href="o-nas.html" style="text-decoration: none">О нас</a>
+<a href="kontakty.html" style="text-decoration: none">Контакты</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 8px">
+
+
+<div style="display: inline-flex; align-items: center; font-family: 'Manrope', sans-serif; color: #141414">
+<button type="button" aria-expanded="false" aria-label="Поиск по каталогу" style="width: 44px; height: 44px; border-radius: 10px; border: 1px solid rgba(128,128,128,0.45); background: transparent; color: #141414; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0"><span style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); width: 18px" aria-hidden="true"><span class="z1"></span><span class="z8"></span><span class="z8"></span><span class="z8"></span><span class="z8"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z8"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z8"></span><span class="z1"></span><span class="z1"></span><span class="z8"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z8"></span><span class="z1"></span><span class="z1"></span><span class="z8"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z8"></span><span class="z1"></span><span class="z1"></span><span class="z8"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z8"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z8"></span><span class="z8"></span><span class="z8"></span><span class="z8"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z8"></span><span class="z8"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z8"></span><span class="z8"></span></span></button>
+
+
+<div class="pk-fab" style="position: fixed; right: 20px; bottom: 20px; z-index: 40; display: flex; flex-direction: column; align-items: flex-end; gap: 10px">
+
+<nav id="pk-fabmenu" hidden aria-label="Написать нам" style="width: 270px; max-width: calc(100vw - 24px); box-sizing: border-box; background: #FFFFFF; color: #141414; border: 2px solid #141414; border-radius: 16px; padding: 10px; display: flex; flex-direction: column; gap: 6px; box-shadow: 6px 6px 0 #F5B700">
+<span style="padding: 4px 6px; font-size: 13px; font-weight: 700; color: #45453F">Пришлите фото площадки — подскажем состав</span>
+
+<a data-goal="contact_tg" href="https://t.me/+79264614264" class="pk-play" style="--pkT: 1.6s; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 10px; border-radius: 10px; background: #F7F7F4; color: #141414; text-decoration: none">
+<span style="flex: none; width: 40px; height: 40px; border-radius: 8px; background: #FFFFFF; box-shadow: inset 0 0 0 2px #2F5BEA; display: flex; align-items: center; justify-content: center"><span class="z29" aria-hidden="true"><span class="pk-fr pk-f0" style="position: absolute; inset: 0; background-image: url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 12 12%27 shape-rendering=%27crispEdges%27%3E%3Cpath fill=%27%23141414%27 d=%27M4 1h4v1h-4zM3 2h6v1h-6zM3 3h1v1h-1zM8 3h1v1h-1zM4 4h1v1h-1zM7 4h1v1h-1z%27/%3E%3Cpath fill=%27%23F2C9A0%27 d=%27M4 3h4v1h-4zM3 4h1v1h-1zM5 4h2v1h-2zM8 4h1v1h-1zM3 5h6v1h-6zM4 6h1v1h-1zM7 6h1v1h-1z%27/%3E%3Cpath fill=%27%23C0504D%27 d=%27M5 6h2v1h-2z%27/%3E%3Cpath fill=%27%232F5BEA%27 d=%27M3 7h6v1h-6zM2 8h8v1h-8zM1 9h10v1h-10zM1 10h10v1h-10zM1 11h10v1h-10z%27/%3E%3C/svg%3E'); background-size: 100% 100%; background-repeat: no-repeat"></span><span class="pk-fr pk-f1" style="position: absolute; inset: 0; background-image: url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 12 12%27 shape-rendering=%27crispEdges%27%3E%3Cpath fill=%27%23141414%27 d=%27M4 1h4v1h-4zM3 2h6v1h-6zM3 3h1v1h-1zM8 3h1v1h-1zM4 4h1v1h-1zM7 4h1v1h-1z%27/%3E%3Cpath fill=%27%23F2C9A0%27 d=%27M4 3h4v1h-4zM10 3h2v1h-2zM3 4h1v1h-1zM5 4h2v1h-2zM8 4h1v1h-1zM10 4h2v1h-2zM3 5h6v1h-6zM4 6h1v1h-1zM7 6h1v1h-1z%27/%3E%3Cpath fill=%27%232F5BEA%27 d=%27M10 5h1v1h-1zM10 6h1v1h-1zM3 7h6v1h-6zM10 7h1v1h-1zM2 8h8v1h-8zM1 9h10v1h-10zM1 10h10v1h-10zM1 11h10v1h-10z%27/%3E%3Cpath fill=%27%23C0504D%27 d=%27M5 6h2v1h-2z%27/%3E%3C/svg%3E'); background-size: 100% 100%; background-repeat: no-repeat"></span><span class="pk-fr pk-f2" style="position: absolute; inset: 0; background-image: url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 12 12%27 shape-rendering=%27crispEdges%27%3E%3Cpath fill=%27%23141414%27 d=%27M4 1h4v1h-4zM3 2h6v1h-6zM3 3h1v1h-1zM8 3h1v1h-1zM4 4h1v1h-1zM7 4h1v1h-1z%27/%3E%3Cpath fill=%27%23F2C9A0%27 d=%27M4 3h4v1h-4zM3 4h1v1h-1zM5 4h2v1h-2zM8 4h1v1h-1zM3 5h6v1h-6zM10 5h2v1h-2zM4 6h1v1h-1zM7 6h1v1h-1zM10 6h2v1h-2z%27/%3E%3Cpath fill=%27%23C0504D%27 d=%27M5 6h2v1h-2z%27/%3E%3Cpath fill=%27%232F5BEA%27 d=%27M3 7h6v1h-6zM10 7h1v1h-1zM2 8h8v1h-8zM1 9h10v1h-10zM1 10h10v1h-10zM1 11h10v1h-10z%27/%3E%3C/svg%3E'); background-size: 100% 100%; background-repeat: no-repeat"></span><span class="pk-fr pk-f3" style="position: absolute; inset: 0; background-image: url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 12 12%27 shape-rendering=%27crispEdges%27%3E%3Cpath fill=%27%23141414%27 d=%27M4 1h4v1h-4zM3 2h6v1h-6zM3 3h1v1h-1zM8 3h1v1h-1zM4 4h1v1h-1zM7 4h1v1h-1z%27/%3E%3Cpath fill=%27%23F2C9A0%27 d=%27M4 3h4v1h-4zM10 3h2v1h-2zM3 4h1v1h-1zM5 4h2v1h-2zM8 4h1v1h-1zM10 4h2v1h-2zM3 5h6v1h-6zM4 6h1v1h-1zM7 6h1v1h-1z%27/%3E%3Cpath fill=%27%232F5BEA%27 d=%27M10 5h1v1h-1zM10 6h1v1h-1zM3 7h6v1h-6zM10 7h1v1h-1zM2 8h8v1h-8zM1 9h10v1h-10zM1 10h10v1h-10zM1 11h10v1h-10z%27/%3E%3Cpath fill=%27%23C0504D%27 d=%27M5 6h2v1h-2z%27/%3E%3C/svg%3E'); background-size: 100% 100%; background-repeat: no-repeat"></span></span></span>
+<span class="z31"><b style="font-size: 15px">Влад</b><span class="z32">Telegram · +7 926 461-42-64</span></span>
+</a>
+
+<a data-goal="contact_wa" href="https://wa.me/79264614264" class="pk-play" style="--pkT: 1.6s; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 10px; border-radius: 10px; background: #F7F7F4; color: #141414; text-decoration: none">
+<span style="flex: none; width: 40px; height: 40px; border-radius: 8px; background: #FFFFFF; box-shadow: inset 0 0 0 2px #12A36B; display: flex; align-items: center; justify-content: center"><span class="z29" aria-hidden="true"><span class="pk-fr pk-f0" style="position: absolute; inset: 0; background-image: url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 12 12%27 shape-rendering=%27crispEdges%27%3E%3Cpath fill=%27%23141414%27 d=%27M4 1h4v1h-4zM3 2h6v1h-6zM3 3h1v1h-1zM8 3h1v1h-1zM4 4h1v1h-1zM7 4h1v1h-1z%27/%3E%3Cpath fill=%27%23F2C9A0%27 d=%27M4 3h4v1h-4zM3 4h1v1h-1zM5 4h2v1h-2zM8 4h1v1h-1zM3 5h6v1h-6zM4 6h1v1h-1zM7 6h1v1h-1z%27/%3E%3Cpath fill=%27%23C0504D%27 d=%27M5 6h2v1h-2z%27/%3E%3Cpath fill=%27%2312A36B%27 d=%27M3 7h6v1h-6zM2 8h8v1h-8zM1 9h10v1h-10zM1 10h10v1h-10zM1 11h10v1h-10z%27/%3E%3C/svg%3E'); background-size: 100% 100%; background-repeat: no-repeat"></span><span class="pk-fr pk-f1" style="position: absolute; inset: 0; background-image: url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 12 12%27 shape-rendering=%27crispEdges%27%3E%3Cpath fill=%27%23141414%27 d=%27M4 1h4v1h-4zM3 2h6v1h-6zM3 3h1v1h-1zM8 3h1v1h-1zM4 4h1v1h-1zM7 4h1v1h-1z%27/%3E%3Cpath fill=%27%23F2C9A0%27 d=%27M4 3h4v1h-4zM10 3h2v1h-2zM3 4h1v1h-1zM5 4h2v1h-2zM8 4h1v1h-1zM10 4h2v1h-2zM3 5h6v1h-6zM4 6h1v1h-1zM7 6h1v1h-1z%27/%3E%3Cpath fill=%27%2312A36B%27 d=%27M10 5h1v1h-1zM10 6h1v1h-1zM3 7h6v1h-6zM10 7h1v1h-1zM2 8h8v1h-8zM1 9h10v1h-10zM1 10h10v1h-10zM1 11h10v1h-10z%27/%3E%3Cpath fill=%27%23C0504D%27 d=%27M5 6h2v1h-2z%27/%3E%3C/svg%3E'); background-size: 100% 100%; background-repeat: no-repeat"></span><span class="pk-fr pk-f2" style="position: absolute; inset: 0; background-image: url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 12 12%27 shape-rendering=%27crispEdges%27%3E%3Cpath fill=%27%23141414%27 d=%27M4 1h4v1h-4zM3 2h6v1h-6zM3 3h1v1h-1zM8 3h1v1h-1zM4 4h1v1h-1zM7 4h1v1h-1z%27/%3E%3Cpath fill=%27%23F2C9A0%27 d=%27M4 3h4v1h-4zM3 4h1v1h-1zM5 4h2v1h-2zM8 4h1v1h-1zM3 5h6v1h-6zM10 5h2v1h-2zM4 6h1v1h-1zM7 6h1v1h-1zM10 6h2v1h-2z%27/%3E%3Cpath fill=%27%23C0504D%27 d=%27M5 6h2v1h-2z%27/%3E%3Cpath fill=%27%2312A36B%27 d=%27M3 7h6v1h-6zM10 7h1v1h-1zM2 8h8v1h-8zM1 9h10v1h-10zM1 10h10v1h-10zM1 11h10v1h-10z%27/%3E%3C/svg%3E'); background-size: 100% 100%; background-repeat: no-repeat"></span><span class="pk-fr pk-f3" style="position: absolute; inset: 0; background-image: url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 12 12%27 shape-rendering=%27crispEdges%27%3E%3Cpath fill=%27%23141414%27 d=%27M4 1h4v1h-4zM3 2h6v1h-6zM3 3h1v1h-1zM8 3h1v1h-1zM4 4h1v1h-1zM7 4h1v1h-1z%27/%3E%3Cpath fill=%27%23F2C9A0%27 d=%27M4 3h4v1h-4zM10 3h2v1h-2zM3 4h1v1h-1zM5 4h2v1h-2zM8 4h1v1h-1zM10 4h2v1h-2zM3 5h6v1h-6zM4 6h1v1h-1zM7 6h1v1h-1z%27/%3E%3Cpath fill=%27%2312A36B%27 d=%27M10 5h1v1h-1zM10 6h1v1h-1zM3 7h6v1h-6zM10 7h1v1h-1zM2 8h8v1h-8zM1 9h10v1h-10zM1 10h10v1h-10zM1 11h10v1h-10z%27/%3E%3Cpath fill=%27%23C0504D%27 d=%27M5 6h2v1h-2z%27/%3E%3C/svg%3E'); background-size: 100% 100%; background-repeat: no-repeat"></span></span></span>
+<span class="z31"><b style="font-size: 15px">Влад</b><span class="z32">WhatsApp · +7 926 461-42-64</span></span>
+</a>
+
+<a data-goal="contact_call" href="tel:+79264614264" style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 10px; border-radius: 10px; background: #F7F7F4; color: #141414; text-decoration: none">
+<span style="flex: none; width: 32px; height: 32px; border-radius: 6px; background: #F5B700; color: #141414; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800" aria-hidden="true">ТЕЛ</span>
+<span class="z31"><b style="font-size: 15px">Позвонить</b><span class="z32">+7 926 461-42-64 · 9:00–22:00</span></span>
+</a>
+</nav>
+
+<button type="button" data-fab data-goal="fab_open" aria-expanded="false" aria-label="Написать нам" style="display: inline-flex; align-items: center; gap: 10px; min-height: 56px; min-width: 56px; justify-content: center; padding: 0 18px 0 16px; box-sizing: border-box; border-radius: 16px; border: 2px solid #141414; background: #141414; color: #FFFFFF; font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 15px; cursor: pointer; box-shadow: 4px 4px 0 #F5B700">
+<span style="display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); width: 22px" aria-hidden="true"><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z1"></span><span class="z2"></span><span class="z2"></span><span class="z1"></span><span class="z2"></span><span class="z2"></span><span class="z1"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z2"></span><span class="z2"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span></span>
+<span class="pk-fabtext">Написать</span>
+</button>
+</div>
+<nav class="pk-tabbar" aria-label="Быстрые действия" style="position: fixed; left: 0; right: 0; bottom: 0; z-index: 41; grid-template-columns: repeat(3, minmax(0, 1fr)); background: #141414; border-top: 2px solid #F5B700; padding-bottom: env(safe-area-inset-bottom)">
+<a href="index.html#catalog" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-height: 62px; color: #FFFFFF; text-decoration: none; font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 12px"><span style="display: grid; grid-template-columns: repeat(3, 6px); gap: 1px" aria-hidden="true"><span style="height: 6px; background: #12A36B"></span><span style="height: 6px; background: #E8553A"></span><span style="height: 6px; background: #23B5D3"></span><span style="height: 6px; background: #EDEDE8"></span><span style="height: 6px; background: #2F5BEA"></span><span style="height: 6px; background: #F07FB0"></span><span style="height: 6px; background: #7A4FE0"></span><span style="height: 6px; background: #A3C93A"></span><span style="height: 6px; background: #F5B700"></span></span>Каталог</a>
+<a href="izbrannoe.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-height: 62px; color: #FFFFFF; text-decoration: none; font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 12px"><span style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); width: 20px" aria-hidden="true"><span class="z1"></span><span class="z6"></span><span class="z6"></span><span class="z1"></span><span class="z6"></span><span class="z6"></span><span class="z1"></span><span class="z6"></span><span class="z6"></span><span class="z6"></span><span class="z6"></span><span class="z6"></span><span class="z6"></span><span class="z6"></span><span class="z6"></span><span class="z6"></span><span class="z6"></span><span class="z6"></span><span class="z6"></span><span class="z6"></span><span class="z6"></span><span class="z1"></span><span class="z6"></span><span class="z6"></span><span class="z6"></span><span class="z6"></span><span class="z6"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z6"></span><span class="z6"></span><span class="z6"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z6"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span></span>Избранное</a>
+<button type="button" data-fab data-goal="fab_open" aria-expanded="false" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-height: 62px; border: 0; background: transparent; color: #FFFFFF; font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 12px; cursor: pointer; padding: 0"><span style="display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); width: 20px" aria-hidden="true"><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z1"></span><span class="z2"></span><span class="z2"></span><span class="z1"></span><span class="z2"></span><span class="z2"></span><span class="z1"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z2"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z2"></span><span class="z2"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span><span class="z1"></span></span>Написать</button>
+</nav>
+</div>
+
+<a href="izbrannoe.html" aria-label="Избранное: 0" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid rgba(128,128,128,0.45); text-decoration: none; font-weight: 700; font-size: 14px; color: inherit">
+<span style="display: grid; grid-template-columns: repeat(3, 5px); gap: 1px" aria-hidden="true"><span style="height: 5px; border-radius: 1px; background: #12A36B"></span><span style="height: 5px; border-radius: 1px; background: #E8553A"></span><span style="height: 5px; border-radius: 1px; background: #23B5D3"></span><span style="height: 5px; border-radius: 1px; background: #EDEDE8"></span><span style="height: 5px; border-radius: 1px; background: #2F5BEA"></span><span style="height: 5px; border-radius: 1px; background: #F07FB0"></span><span style="height: 5px; border-radius: 1px; background: #7A4FE0"></span><span style="height: 5px; border-radius: 1px; background: #A3C93A"></span><span style="height: 5px; border-radius: 1px; background: #F5B700"></span></span>
+<span class="pk-favtext">Избранное</span>
+<span class="" style="min-width: 22px; height: 22px; padding: 0 6px; box-sizing: border-box; border-radius: 999px; background: #F5B700; color: #141414; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800">0</span>
+</a>
+<button type="button" class="pk-burger" aria-expanded="false" aria-label="Меню" style="width: 44px; height: 44px; border-radius: 10px; border: 1px solid rgba(128,128,128,0.45); background: transparent; color: inherit; align-items: center; justify-content: center; cursor: pointer; padding: 0"><span style="display: grid; gap: 3px; width: 18px" aria-hidden="true"><span class="u9"></span><span class="u9"></span><span class="u9"></span></span></button>
+<a href="izbrannoe.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 10px; background: #141414; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 15px">Получить расчёт</a>
+</div>
+</header>
+
+<nav id="pk-menu" hidden aria-label="Меню" style="width: 100%; max-width: 1240px; box-sizing: border-box; margin: 0 auto; padding: 0 24px 16px; display: flex; flex-direction: column; gap: 6px">
+<a href="index.html#catalog" style="min-height: 48px; display: flex; align-items: center; padding: 0 14px; border-radius: 10px; background: rgba(128,128,128,0.14); text-decoration: none; font-weight: 700; font-size: 16px; color: inherit">Каталог</a>
+<a href="gotovye-resheniya.html" style="min-height: 48px; display: flex; align-items: center; padding: 0 14px; border-radius: 10px; background: rgba(128,128,128,0.14); text-decoration: none; font-weight: 700; font-size: 16px; color: inherit">Готовые решения</a>
+<a href="ploshhadka-pro-platforma.html" style="min-height: 48px; display: flex; align-items: center; padding: 0 14px; border-radius: 10px; background: rgba(128,128,128,0.14); text-decoration: none; font-weight: 700; font-size: 16px; color: inherit">Площадка для мероприятий</a>
+<a href="zhurnal.html" style="min-height: 48px; display: flex; align-items: center; padding: 0 14px; border-radius: 10px; background: rgba(128,128,128,0.14); text-decoration: none; font-weight: 700; font-size: 16px; color: inherit">Журнал</a>
+<a href="o-nas.html" style="min-height: 48px; display: flex; align-items: center; padding: 0 14px; border-radius: 10px; background: rgba(128,128,128,0.14); text-decoration: none; font-weight: 700; font-size: 16px; color: inherit">О нас</a>
+<a href="kontakty.html" style="min-height: 48px; display: flex; align-items: center; padding: 0 14px; border-radius: 10px; background: rgba(128,128,128,0.14); text-decoration: none; font-weight: 700; font-size: 16px; color: inherit">Контакты</a>
+<a href="izbrannoe.html" style="min-height: 48px; display: flex; align-items: center; padding: 0 14px; border-radius: 10px; background: rgba(128,128,128,0.14); text-decoration: none; font-weight: 700; font-size: 16px; color: inherit">Избранное и заявка</a>
+</nav>
+
+<span class="pk-fly " aria-hidden="true"></span>
+
+<main style="flex: 1">
+<section style="max-width: 1240px; margin: 0 auto; padding: 32px 24px 8px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-size: 14px; font-weight: 500; color: #45453F"><a href="index.html">Главная</a> / <a href="agentstvam.html">Агентствам</a> / Примерить бренд</div>
+<h1 style="margin: 0; font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: clamp(32px, 4.6vw, 58px); line-height: 1.04; letter-spacing: -0.03em">Примерить бренд</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.5; color: #45453F; max-width: 720px">Введите название компании и выберите фирменные цвета — покажем, как событие будет выглядеть «под вас»: казино, фотозоны, квиз, фуршет и интерактивы.</p>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 16px 24px 64px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 18px; padding: 22px; border-radius: 20px; background: #FFFFFF; border: 1px solid #E2E2DC">
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 14px">Название компании или события
+<input type="text" value="" placeholder="Ваша компания" autocomplete="organization" style="min-height: 52px; padding: 0 14px; border-radius: 12px; border: 2px solid #141414; background: #F7F7F4; font-family: 'Manrope', sans-serif; font-size: 17px; color: #141414; min-width: 0">
+</label>
+<div class="u8">
+<div style="font-weight: 700; font-size: 14px">Основной цвет</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center" role="group" aria-label="Основной цвет">
+
+<button type="button" aria-pressed="true" aria-label="синий" style="width: 36px; height: 36px; border-radius: 8px; border: 3px solid #141414; background: #2F5BEA; box-shadow: inset 0 0 0 2px #FFFFFF; cursor: pointer; padding: 0"></button>
+
+<button type="button" aria-pressed="false" aria-label="коралловый" class="z11"></button>
+
+<button type="button" aria-pressed="false" aria-label="зелёный" class="z12"></button>
+
+<button type="button" aria-pressed="false" aria-label="бирюзовый" class="z13"></button>
+
+<button type="button" aria-pressed="false" aria-label="фиолетовый" class="z14"></button>
+
+<button type="button" aria-pressed="false" aria-label="розовый" class="z15"></button>
+
+<button type="button" aria-pressed="false" aria-label="жёлтый" style="width: 36px; height: 36px; border-radius: 8px; border: 3px solid #E2E2DC; background: #F5B700; box-shadow: inset 0 0 0 2px #FFFFFF; cursor: pointer; padding: 0"></button>
+
+<button type="button" aria-pressed="false" aria-label="салатовый" class="z16"></button>
+
+<button type="button" aria-pressed="false" aria-label="чёрный" class="z17"></button>
+
+<button type="button" aria-pressed="false" aria-label="красный" class="z18"></button>
+
+<button type="button" aria-pressed="false" aria-label="тёмно-синий" class="z19"></button>
+
+<button type="button" aria-pressed="false" aria-label="оранжевый" class="z20"></button>
+
+<label class="u7">Свой
+<input type="color" value="#2F5BEA" class="u6">
+</label>
+</div>
+</div><div class="u8">
+<div style="font-weight: 700; font-size: 14px">Второй цвет</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center" role="group" aria-label="Второй цвет">
+
+<button type="button" aria-pressed="false" aria-label="синий" style="width: 36px; height: 36px; border-radius: 8px; border: 3px solid #E2E2DC; background: #2F5BEA; box-shadow: inset 0 0 0 2px #FFFFFF; cursor: pointer; padding: 0"></button>
+
+<button type="button" aria-pressed="false" aria-label="коралловый" class="z11"></button>
+
+<button type="button" aria-pressed="false" aria-label="зелёный" class="z12"></button>
+
+<button type="button" aria-pressed="false" aria-label="бирюзовый" class="z13"></button>
+
+<button type="button" aria-pressed="false" aria-label="фиолетовый" class="z14"></button>
+
+<button type="button" aria-pressed="false" aria-label="розовый" class="z15"></button>
+
+<button type="button" aria-pressed="true" aria-label="жёлтый" style="width: 36px; height: 36px; border-radius: 8px; border: 3px solid #141414; background: #F5B700; box-shadow: inset 0 0 0 2px #FFFFFF; cursor: pointer; padding: 0"></button>
+
+<button type="button" aria-pressed="false" aria-label="салатовый" class="z16"></button>
+
+<button type="button" aria-pressed="false" aria-label="чёрный" class="z17"></button>
+
+<button type="button" aria-pressed="false" aria-label="красный" class="z18"></button>
+
+<button type="button" aria-pressed="false" aria-label="тёмно-синий" class="z19"></button>
+
+<button type="button" aria-pressed="false" aria-label="оранжевый" class="z20"></button>
+
+<label class="u7">Свой
+<input type="color" value="#F5B700" class="u6">
+</label>
+</div>
+</div>
+<button type="button" style="align-self: flex-start; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 2px solid #141414; background: #FFFFFF; color: #141414; font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 14px; cursor: pointer">⇄ Поменять цвета местами</button>
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; background: #F7F7F4">
+<span style="flex: none; width: 48px; height: 48px; border-radius: 10px; background: #2F5BEA; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 16px; box-shadow: 4px 4px 0 #F5B700" aria-hidden="true">ВК</span>
+<span style="font-size: 13px; line-height: 1.45; color: #45453F">Логотип пришлите файлом — на превью вместо него инициалы. Цвета сверим по брендбуку.</span>
+</div>
+<div class="u8">
+<button type="button" style="min-height: 52px; padding: 0 18px; border-radius: 12px; border: 0; background: #F5B700; color: #141414; font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 16px; cursor: pointer">Добавить брендирование в избранное</button>
+<a href="izbrannoe.html" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 18px; border-radius: 12px; border: 2px solid #141414; color: #141414; text-decoration: none; font-weight: 700; font-size: 16px">Обсудить брендирование</a>
+</div>
+</div>
+<div style="flex: 2 1 560px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 14px">
+<article class="u1">
+<div class="u3"><div style="width: 100%; height: 100%; background: #1E6B52; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; padding: 20px; box-sizing: border-box" role="img" aria-label="Фишки казино в фирменных цветах">
+
+<span class="z5">5</span>
+
+<span class="z10">10</span>
+
+<span class="z5">ВК</span>
+
+<span class="z10">25</span>
+
+<span class="z5">100</span>
+
+</div></div>
+<div class="u2">
+<span class="u4"><span style="width: 10px; height: 10px; border-radius: 2px; background: #23B5D3" aria-hidden="true"></span>Фан-казино</span>
+<b style="font-size: 17px">Фишки и валюта</b>
+<span class="u5">Фишки и именная валюта с вашими инициалами и цветами.</span>
+</div>
+</article>
+<article class="u1">
+<div class="u3"><div style="width: 100%; height: 100%; background: #2A2A27; display: flex; align-items: center; justify-content: center; padding: 22px; box-sizing: border-box">
+<div style="width: 100%; height: 100%; border-radius: 90px 90px 18px 18px; background: #2F5BEA; border: 6px solid #F5B700; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #FFFFFF">
+<span style="font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: 0.08em; text-transform: uppercase; text-align: center; padding: 0 12px">Ваша компания</span>
+<span style="display: flex; gap: 4px" aria-hidden="true"><span style="width: 22px; height: 30px; background: #F5B700; border-radius: 3px"></span><span class="z28"></span><span style="width: 22px; height: 30px; background: #F5B700; border-radius: 3px"></span><span class="z28"></span></span>
+</div>
+</div></div>
+<div class="u2">
+<span class="u4"><span style="width: 10px; height: 10px; border-radius: 2px; background: #23B5D3" aria-hidden="true"></span>Фан-казино</span>
+<b style="font-size: 17px">Сукно игрового стола</b>
+<span class="u5">Название компании на сукне рулетки или покерного стола.</span>
+</div>
+</article>
+<article class="u1">
+<div class="u3"><div style="width: 100%; height: 100%; background: #FFFFFF; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr))" role="img" aria-label="Пресс-стена с логотипом">
+
+<span class="z3">ВК</span>
+
+<span class="z4">ВК</span>
+
+<span class="z3">ВК</span>
+
+<span class="z4">ВК</span>
+
+<span class="z4">ВК</span>
+
+<span class="z3">ВК</span>
+
+<span class="z4">ВК</span>
+
+<span class="z3">ВК</span>
+
+<span class="z3">ВК</span>
+
+<span class="z4">ВК</span>
+
+<span class="z3">ВК</span>
+
+<span class="z4">ВК</span>
+
+<span class="z4">ВК</span>
+
+<span class="z3">ВК</span>
+
+<span class="z4">ВК</span>
+
+<span class="z3">ВК</span>
+
+</div></div>
+<div class="u2">
+<span class="u4"><span style="width: 10px; height: 10px; border-radius: 2px; background: #A3C93A" aria-hidden="true"></span>Фотозоны</span>
+<b style="font-size: 17px">Пресс-стена</b>
+<span class="u5">Фон для фото гостей и спикеров — с логотипом в шахматном порядке.</span>
+</div>
+</article>
+<article class="u1">
+<div class="u3"><div style="width: 100%; height: 100%; background: #0E0E14; display: flex; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box">
+<span style="font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 30px; line-height: 1.1; text-align: center; color: #FFFFFF; text-shadow: 0 0 4px #2F5BEA, 0 0 12px #2F5BEA, 0 0 26px #2F5BEA, 0 0 40px #2F5BEA">Ваша компания</span>
+</div></div>
+<div class="u2">
+<span class="u4"><span style="width: 10px; height: 10px; border-radius: 2px; background: #F07FB0" aria-hidden="true"></span>Фотозоны и декор</span>
+<b style="font-size: 17px">Неоновая надпись</b>
+<span class="u5">Название или слоган светом — главный кадр вечера.</span>
+</div>
+</article>
+<article class="u1">
+<div class="u3"><div style="width: 100%; height: 100%; background: #141414; color: #FFFFFF; display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 18px 20px; box-sizing: border-box">
+<span style="font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 15px; color: #F5B700">КВИЗ · Ваша компания</span>
+
+<div class="z21">
+<span class="z30">Маркетинг</span>
+<span class="z22">
+<span style="width: 90%; background: #2F5BEA"></span>
+</span>
+<b class="z27">9</b>
+</div>
+
+<div class="z21">
+<span class="z30">Продажи</span>
+<span class="z22">
+<span style="width: 70%; background: #F5B700"></span>
+</span>
+<b class="z27">7</b>
+</div>
+
+<div class="z21">
+<span class="z30">ИТ</span>
+<span class="z22">
+<span style="width: 60%; background: rgb(120,148,241)"></span>
+</span>
+<b class="z27">6</b>
+</div>
+
+<div class="z21">
+<span class="z30">Финансы</span>
+<span class="z22">
+<span style="width: 40%; background: rgb(249,208,89)"></span>
+</span>
+<b class="z27">4</b>
+</div>
+
+</div></div>
+<div class="u2">
+<span class="u4"><span style="width: 10px; height: 10px; border-radius: 2px; background: #B5179E" aria-hidden="true"></span>Квизы</span>
+<b style="font-size: 17px">Табло квиза</b>
+<span class="u5">Игра про компанию: свои вопросы, команды по отделам, табло в цветах бренда.</span>
+</div>
+</article>
+<article class="u1">
+<div class="u3"><div style="width: 100%; height: 100%; background: #EFEAE0; display: flex; align-items: flex-end; justify-content: center; padding: 20px 20px 0; box-sizing: border-box">
+<div style="width: 100%; display: flex; flex-direction: column; align-items: center">
+<span style="padding: 6px 12px; border-radius: 4px; background: #FFFFFF; border: 2px solid #2F5BEA; font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 13px; margin-bottom: 8px; color: #141414; max-width: 90%; text-align: center">Ваша компания</span>
+<div style="width: 100%; display: flex; justify-content: space-evenly; padding-bottom: 4px" aria-hidden="true">
+
+<span class="z25"></span>
+
+<span class="z26"></span>
+
+<span class="z25"></span>
+
+<span class="z26"></span>
+
+<span class="z25"></span>
+
+<span class="z26"></span>
+
+</div>
+<div style="width: 100%; height: 26px; background: #2F5BEA"></div>
+<div style="width: 100%; height: 90px; background: #2F5BEA; display: flex; justify-content: center">
+<span style="width: 30%; height: 100%; background: #F5B700"></span>
+</div>
+</div>
+</div></div>
+<div class="u2">
+<span class="u4"><span style="width: 10px; height: 10px; border-radius: 2px; background: #1F1F1F" aria-hidden="true"></span>Кейтеринг и декор</span>
+<b style="font-size: 17px">Фуршет и текстиль</b>
+<span class="u5">Скатерти и дорожки в фирменных цветах, таблички на фуршете.</span>
+</div>
+</article>
+<article class="u1">
+<div class="u3"><div style="width: 100%; height: 100%; background: #0E1430; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 20px; box-sizing: border-box">
+<span style="display: grid; grid-template-columns: repeat(3, 18px); gap: 3px" aria-hidden="true">
+
+<span class="z23"></span>
+
+<span class="z24"></span>
+
+<span class="z23"></span>
+
+<span class="z24"></span>
+
+<span style="height: 18px; border-radius: 3px; background: #FFFFFF"></span>
+
+<span class="z24"></span>
+
+<span class="z23"></span>
+
+<span class="z24"></span>
+
+<span class="z23"></span>
+
+</span>
+<span style="font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 18px; text-align: center">Ваша компания</span>
+<span style="font-size: 13px; color: #B8C4E0">Добро пожаловать в игру · нажмите курок</span>
+</div></div>
+<div class="u2">
+<span class="u4"><span style="width: 10px; height: 10px; border-radius: 2px; background: #12A36B" aria-hidden="true"></span>Интерактивы — аттракционы, фиджитал, VR</span>
+<b style="font-size: 17px">Заставка VR и интерактивов</b>
+<span class="u5">Ваш логотип на экранах фиджитал-арены и в VR-шлемах.</span>
+</div>
+</article>
+<article class="u1">
+<div class="u3"><div style="width: 100%; height: 100%; background: #F1F1EC; display: flex; align-items: center; justify-content: center; padding: 14px; box-sizing: border-box">
+<div style="width: 130px; background: #FFFFFF; border: 5px solid #2F5BEA; box-sizing: border-box; display: flex; flex-direction: column; gap: 5px; padding: 6px; box-shadow: 4px 4px 0 rgba(0,0,0,0.15)">
+<span style="height: 40px; background: #D6D6D0"></span><span style="height: 40px; background: #C9C9C2"></span><span style="height: 40px; background: #D6D6D0"></span>
+<span style="padding: 4px; background: #F5B700; color: #141414; font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 10px; text-align: center; overflow: hidden">Ваша компания</span>
+</div>
+</div></div>
+<div class="u2">
+<span class="u4"><span style="width: 10px; height: 10px; border-radius: 2px; background: #A3C93A" aria-hidden="true"></span>Фотозоны</span>
+<b style="font-size: 17px">Лента фотобудки</b>
+<span class="u5">Рамка снимков с названием события — гости уносят с собой.</span>
+</div>
+</article>
+</div>
+</section>
+
+<section style="background: #141414; color: #FFFFFF">
+<div style="max-width: 1240px; margin: 0 auto; padding: 56px 24px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: clamp(24px, 3vw, 36px); letter-spacing: -0.02em; line-height: 1.1">Брендируем под ваше событие</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #D6D6D0">Что именно можно сделать в ваших цветах и к какой дате — обсудим индивидуально. Для агентств — отдельные условия.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<a href="agentstvam.html" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 22px; border-radius: 12px; border: 2px solid #FFFFFF; color: #FFFFFF; text-decoration: none; font-weight: 700">Агентствам</a>
+<a href="lukbuk.html" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 22px; border-radius: 12px; background: #F5B700; color: #141414; text-decoration: none; font-weight: 700">Лукбук настроений</a>
+</div>
+</div>
+</section>
+</main>
+<footer style="background: #141414; color: #A8A8A0; border-top: 1px solid #33332F">
+<div style="max-width: 1240px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; font-size: 14px">
+<span>© 2026 Прокатека — библиотека оборудования для мероприятий · склад в Москве, работаем по всей России<br>ИП Миронов Николай Алексеевич · ИНН 504230215403 · <a href="politika-konfidencialnosti.html" style="color: #D6D6D0">Политика конфиденциальности</a></span>
+<span style="display: flex; flex-wrap: wrap; gap: 10px 18px"><a href="kontakty.html" style="color: #D6D6D0">Контакты</a><a href="podbor.html" style="color: #D6D6D0">Подбор за минуту</a><a href="zhurnal.html" style="color: #D6D6D0">Журнал</a><a href="usloviya-arendy.html" style="color: #D6D6D0">Условия</a><a href="ploshhadka-pro-platforma.html" style="color: #D6D6D0">Площадка</a><a href="dostavka-i-montazh.html" style="color: #D6D6D0">Доставка</a><a href="planirovshhik-ploshhadki.html" style="color: #D6D6D0">План площадки</a><a href="kalkulyatory.html" style="color: #D6D6D0">Калькуляторы</a><a href="raschet-sobytiya.html" style="color: #D6D6D0">Расчёт события</a><a href="agentstvam.html" style="color: #D6D6D0">Агентствам</a><a href="o-nas.html" style="color: #D6D6D0">О нас</a><a href="izbrannoe.html" style="color: #D6D6D0">Избранное</a></span>
+</div>
+</footer>
+</div>
+<script>
+document.addEventListener('click',function(e){
+  var b=e.target.closest('.pk-burger');
+  if(b){var m=document.getElementById('pk-menu');if(m){m.hidden=!m.hidden;b.setAttribute('aria-expanded',String(!m.hidden));}}
+  var f=e.target.closest('[data-fab]');
+  if(f){var n=document.getElementById('pk-fabmenu');if(n){n.hidden=!n.hidden;f.setAttribute('aria-expanded',String(!n.hidden));var t=f.querySelector('.pk-fabtext');if(t)t.textContent=n.hidden?'Написать':'Закрыть';}}
+});
+</script><style>#pk-cookie{position:fixed;left:12px;right:12px;bottom:12px;z-index:90;max-width:720px;margin:0 auto;display:flex;gap:10px 14px;align-items:center;padding:12px 14px;border-radius:14px;background:#141414;color:#fff;border:2px solid #F5B700;font:500 14px/1.4 Manrope,sans-serif}#pk-cookie span{flex:1;min-width:0}#pk-cookie button{flex:none;min-height:44px;padding:0 16px;border-radius:10px;border:0;background:#F5B700;color:#141414;font:700 15px Manrope,sans-serif;cursor:pointer}@media (max-width:860px){#pk-cookie{bottom:80px;left:8px;right:8px;padding:8px 8px 8px 12px;font-size:12px;line-height:1.35}}</style><div id="pk-cookie" hidden><span>Мы используем cookie. <a href="politika-konfidencialnosti.html" style="color:#F5B700">Подробнее</a></span><button type="button" id="pk-cookie-ok">Понятно</button></div>
+<script>
+(function(){var b=document.getElementById('pk-cookie');try{if(!localStorage.getItem('pk-cookie'))b.hidden=false;}catch(e){b.hidden=false;}
+document.getElementById('pk-cookie-ok').addEventListener('click',function(){b.hidden=true;try{localStorage.setItem('pk-cookie','1');}catch(e){}});
+/* Яндекс Метрика: вставьте код счётчика перед этим скриптом и укажите его номер в PK_YM */
+window.PK_YM=window.PK_YM||0;window.PK_STATIC=1;
+document.addEventListener('click',function(e){var g=e.target.closest('[data-goal]');if(g&&window.ym&&window.PK_YM)ym(window.PK_YM,'reachGoal',g.getAttribute('data-goal'));});
+/* метки рекламы: запоминаем источник, чтобы он попал в заявку */
+try{var q=location.search,m={},h=false;q.replace(/[?&]([^=&]+)=([^&]*)/g,function(a,k,v){if(/^(utm_source|utm_medium|utm_campaign|utm_content|utm_term|yclid)$/.test(k)){m[k]=decodeURIComponent(v.replace(/\+/g,' ')).slice(0,80);h=true;}});if(h)localStorage.setItem('pk-src',JSON.stringify(m));}catch(e){}
+})();
+</script><script>/* Цели Яндекс Метрики: укажите номер счётчика вместо 0 */
+var PK_METRIKA_ID = 0;
+document.addEventListener('click', function (e) {
+  var g = e.target.closest('[data-goal]');
+  if (g && window.ym && PK_METRIKA_ID) window.ym(PK_METRIKA_ID, 'reachGoal', g.getAttribute('data-goal'));
+});
+</script></body></html>
