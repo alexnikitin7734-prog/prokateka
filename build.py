@@ -29,7 +29,8 @@ def esc(s): return html.escape(str(s), quote=True)
 def load_feed():
     if len(sys.argv) > 1:
         return json.load(open(sys.argv[1], encoding='utf-8'))
-    req = urllib.request.Request(os.environ['FEED_URL'], headers={'X-Feed-Key': os.environ['FEED_KEY'], 'Accept-Encoding': 'identity'})
+    env = lambda k: os.environ[k].strip().lstrip(chr(0xFEFF))
+    req = urllib.request.Request(env('FEED_URL'), headers={'X-Feed-Key': env('FEED_KEY'), 'Accept-Encoding': 'identity'})
     return json.loads(urllib.request.urlopen(req, timeout=300).read().decode('utf-8'))
 
 TR = dict(zip('абвгдеёжзийклмнопрстуфхцчшщъыьэюя', ['a','b','v','g','d','e','e','zh','z','i','j','k','l','m','n','o','p','r','s','t','u','f','h','c','ch','sh','shh','','y','','e','yu','ya']))
