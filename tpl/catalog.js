@@ -101,10 +101,27 @@
   if (item) {
     var main = item.querySelector('[data-pc-main]'), qty = item.querySelector('[data-pc-qty]'), date = item.querySelector('[data-pc-date]'), wa = item.querySelector('[data-pc-wa]');
     var price = item.querySelector('[data-pc-price]'), sub = item.querySelector('[data-pc-sub]');
-    function set() { var s = item.querySelector('.pc-set[aria-pressed="true"]'); return s ? s.getAttribute('data-name') : ''; }
+    var gbox = item.querySelector('[data-pc-guests]'), guests = gbox ? +gbox.getAttribute('data-min') : 0;
+    function rub(n) { return n.toLocaleString('ru-RU') + '\u00a0₽'; }
+    function station() {
+      if (!gbox) return;
+      var bar = gbox.hasAttribute('data-bar');
+      item.querySelectorAll('.pc-set[data-portion]').forEach(function (b) {
+        var pr = rub(+b.getAttribute('data-fee') + +b.getAttribute('data-portion') * guests), su = bar ? '' : 'станция на ' + guests + ' чел';
+        b.setAttribute('data-price', pr); b.setAttribute('data-sub', su);
+        b.querySelector('em').textContent = pr + (su ? ' ' + su : '');
+      });
+      var s = item.querySelector('.pc-set[aria-pressed="true"]');
+      if (s) { price.textContent = s.getAttribute('data-price'); sub.textContent = s.getAttribute('data-sub'); }
+      gbox.querySelector('[data-pc-staff]').hidden = guests < +gbox.getAttribute('data-staff');
+    }
+    function set() {
+      var s = item.querySelector('.pc-set[aria-pressed="true"]'), n = s ? s.getAttribute('data-name') : '';
+      return gbox ? (n ? n + ' · ' : '') + guests + ' гостей' : n;
+    }
     function q() { return Math.max(1, parseInt(qty.value, 10) || 1); }
     function upd() {
-      var t = 'Здравствуйте! Интересует «' + item.getAttribute('data-n') + '» (' + item.getAttribute('data-d') + ')' + (set() ? ', комплектация ' + set() : '') + '.\nКоличество: ' + q() +
+      var t = 'Здравствуйте! Интересует «' + item.getAttribute('data-n') + '» (' + item.getAttribute('data-d') + ')' + (set() ? ', ' + set() : '') + '.' + (gbox ? '' : '\nКоличество: ' + q()) +
         '\nДата: ' + (date.value ? date.value.split('-').reverse().join('.') : '') + '\nГостей: \nГород: \n\nС сайта Прокатеки: ' + location.href.split('#')[0];
       wa.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t);
       var a = load(), i = a.findIndex(function (x) { return x.id === item.getAttribute('data-pc-item'); });
@@ -118,6 +135,12 @@
         item.querySelectorAll('.pc-set').forEach(function (b) { b.setAttribute('aria-pressed', b === s ? 'true' : 'false'); });
         price.textContent = s.getAttribute('data-price'); sub.textContent = s.getAttribute('data-sub'); upd();
       }
+      var g = e.target.closest('[data-g]');
+      if (g) {
+        guests = +g.getAttribute('data-g'); gbox.querySelector('[data-pc-g]').value = '';
+        gbox.querySelectorAll('[data-g]').forEach(function (b) { b.setAttribute('aria-pressed', b === g ? 'true' : 'false'); });
+        station(); upd();
+      }
       var d = e.target.closest('[data-pc-q]');
       if (d) { qty.value = Math.max(1, q() + parseInt(d.getAttribute('data-pc-q'), 10)); upd(); }
       if (e.target.closest('[data-pc-add]')) {
@@ -126,10 +149,19 @@
       }
     });
     qty.addEventListener('input', upd); date.addEventListener('change', upd);
+    if (gbox) gbox.querySelector('[data-pc-g]').addEventListener('change', function () {
+      var min = +gbox.getAttribute('data-min'), v = Math.max(min, parseInt(this.value, 10) || min);
+      this.value = v; guests = v;
+      gbox.querySelectorAll('[data-g]').forEach(function (b) { b.setAttribute('aria-pressed', +b.getAttribute('data-g') === v ? 'true' : 'false'); });
+      station(); upd();
+    });
     var saved = load().filter(function (x) { return x.id === item.getAttribute('data-pc-item'); })[0];
     if (saved) {
       qty.value = saved.q || 1; if (saved.t) date.value = saved.t;
-      item.querySelectorAll('.pc-set').forEach(function (b) { if (b.getAttribute('data-name') === saved.s) b.click(); });
+      var sg = /(\d+) гостей$/.exec(saved.s || '');
+      if (gbox && sg) { var gi = gbox.querySelector('[data-pc-g]'); gi.value = sg[1]; gi.dispatchEvent(new Event('change')); }
+      var sn = (saved.s || '').replace(/( · )?\d+ гостей$/, '');
+      item.querySelectorAll('.pc-set').forEach(function (b) { if (b.getAttribute('data-name') === sn) b.click(); });
     }
     upd();
   }
@@ -177,7 +209,7 @@
     if (sum) sum.textContent = a.length ? a.length + ' ' + plur(a.length, 'позиция', 'позиции', 'позиций') + ' · ' + nd + ' ' + plur(nd, 'направление', 'направления', 'направлений') : 'Пока пусто';
     wrap.innerHTML = a.length ? Object.keys(dirs).map(function (d) {
       return '<div class="pc-favs"><b style="padding:10px 12px 4px;font-size:15px">' + esc(d) + '</b>' + dirs[d].map(function (x) {
-        return '<div class="pc-favrow"><img src="' + esc(x.p) + '" alt=""><a href="' + esc(x.u) + '">' + esc(x.n) + (x.s ? '<small>' + esc(x.s) + '</small>' : '') + '</a><span class="pc-q">≈ ' + (x.q || 1) + ' шт</span>' +
+        return '<div class="pc-favrow"><img src="' + esc(x.p) + '" alt=""><a href="' + esc(x.u) + '">' + esc(x.n) + (x.s ? '<small>' + esc(x.s) + '</small>' : '') + '</a>' + (/гостей$/.test(x.s || '') ? '' : '<span class="pc-q">≈ ' + (x.q || 1) + ' шт</span>') + '' +
           '<button type="button" data-pc-del="' + esc(x.id) + '" aria-label="Убрать из избранного: ' + esc(x.n) + '">✕</button></div>';
       }).join('') + '</div>';
     }).join('') : '<p style="margin:0;padding:12px;color:#B8B8B0;font-size:14px;line-height:1.5">Добавляйте позиции кнопкой «В избранное» в каталоге — они соберутся здесь списком для менеджера. <a href="index.html#catalog" style="color:#F5B700;font-weight:700">В каталог →</a></p>';
@@ -213,7 +245,7 @@
       if (gv('Что важно')) L.push('Важно: ' + gv('Что важно'));
       if (v(F.wish)) L.push('Пожелания: ' + v(F.wish));
       var a = load();
-      if (a.length) { L.push('', 'Примерный список:'); a.forEach(function (x) { L.push('— ' + x.d + ': ' + x.n + (x.s ? ' (' + x.s + ')' : '') + ' ≈ ' + (x.q || 1) + ' шт' + (x.t ? ', ' + x.t.split('-').reverse().join('.') : '')); }); }
+      if (a.length) { L.push('', 'Примерный список:'); a.forEach(function (x) { L.push('— ' + x.d + ': ' + x.n + (x.s ? ' (' + x.s + ')' : '') + (/гостей$/.test(x.s || '') ? '' : ' ≈ ' + (x.q || 1) + ' шт') + (x.t ? ', ' + x.t.split('-').reverse().join('.') : '')); }); }
       try { var src = JSON.parse(localStorage.getItem('pk-src') || 'null'); if (src) L.push('', 'Источник: ' + Object.keys(src).map(function (k) { return k + '=' + src[k]; }).join(' · ')); } catch (e) {}
       var t = L.join('\n');
       if (box) box.textContent = t;

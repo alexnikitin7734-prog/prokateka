@@ -49,6 +49,8 @@ def price_of(p):
     """(текст цены, подпись) для карточки"""
     if p['price'] is None or p['price'] < 0: return 'По запросу', ''
     sub = ''
+    st = p.get('station')
+    if st: return 'от ' + money(p['price']), '' if st['bar'] else 'станция на %d чел' % st['guests_min']
     s = [x for x in p['sets'] if not x.get('on_request')]
     if s: sub = unit(s[0]['time_unit'], s[0]['min_time'])
     return ('от ' if p['price_from'] else '') + money(p['price']), sub
@@ -256,10 +258,19 @@ def item_page(p):
                 su = s.get('price_buy_postfix') or ''
             else:
                 sp, su = 'по запросу', ''
-            btn.append('<button type="button" class="pc-set" aria-pressed="%s" data-name="%s" data-price="%s" data-sub="%s"><b>%s</b>%s<em>%s</em></button>' % (
-                'true' if i == 0 else 'false', esc(s['name']), esc(sp), esc(su), esc(s['name']),
+            sta = ' data-portion="%d" data-fee="%d"' % (s['station']['portion_price'], s['station']['fee']) if s.get('station') else ''
+            btn.append('<button type="button" class="pc-set" aria-pressed="%s" data-name="%s" data-price="%s" data-sub="%s"%s><b>%s</b>%s<em>%s</em></button>' % (
+                'true' if i == 0 else 'false', esc(s['name']), esc(sp), esc(su), sta, esc(s['name']),
                 ('<span>%s</span>' % esc(s['subtitle'])) if s.get('subtitle') else '', esc(sp + (' ' + su if su else ''))))
         sets = '<div class="pc-label">Комплектация</div><div class="pc-sets">%s</div>' % ''.join(btn)
+        st = p.get('station')
+        if st:
+            sets += ('<div class="pc-guests" data-pc-guests data-min="%d" data-staff="%d"%s><span class="pc-label">%s</span><div class="pc-chips">%s'
+                     '<input type="number" min="%d" placeholder="своё" inputmode="numeric" aria-label="Своё число гостей" data-pc-g></div>'
+                     '<p class="pc-note" data-pc-staff hidden>От %d гостей на станцию выходит больше персонала — посчитаем его в смете отдельно.</p></div>') % (
+                st['guests_min'], st['staff_from'], ' data-bar' if st['bar'] else '', 'Сколько гостей' if st['bar'] else 'Сколько гостей — по порции на каждого',
+                ''.join('<button type="button" class="pc-chip" aria-pressed="%s" data-g="%d">%d</button>' % ('true' if g == st['guests_min'] else 'false', g, g) for g in st['guests_options']),
+                st['guests_min'], st['staff_from'])
         s0 = real[0]
         if s0.get('price') and not s0.get('on_request'):
             pr = ('от ' if s0.get('is_from') else '') + money(s0['price'])
@@ -280,8 +291,12 @@ def item_page(p):
     same = [x for x, ch in d['items'] if x['id'] != pid and chips and chips[0] in ch][:4] or [x for x, _ in d['items'] if x['id'] != pid][:4]
     similar = ''.join(card_html(card_data(x, d, x['_chips'] if x.get('_dir') is d else []), d) for x in same)
     info = ''
+    st = p.get('station')
+    if st and st.get('included'):
+        info += '<section class="pc-wrap pc-inc"><h2 class="pc-h2">В %s включено</h2><div class="pc-inc__grid">%s</div></section>' % (
+            'бар' if st['bar'] else 'станцию', ''.join('<div class="pc-inc__item"><b>%s</b><span>%s</span></div>' % (esc(x['title']), esc(x['text'])) for x in st['included']))
     if params or desc:
-        info = '<section class="pc-wrap pc-info">%s%s</section>' % (
+        info += '<section class="pc-wrap pc-info">%s%s</section>' % (
             ('<div><h2 class="pc-h2">Характеристики</h2><dl class="pc-params">%s</dl></div>' % params) if params else '',
             ('<div><h2 class="pc-h2">Описание</h2><div class="pc-desc">%s</div></div>' % desc) if desc else '')
     main = (
@@ -291,7 +306,7 @@ def item_page(p):
         '<div class="pc-buy"><h1 class="pc-h1">%s</h1>%s%s'
         '<div class="pc-box"><div class="pc-price"><b data-pc-price>%s</b><span data-pc-sub>%s</span></div>%s'
         '<div class="pc-row"><label class="pc-field"><span class="pc-label">Дата события</span><input type="date" data-pc-date></label>'
-        '<div class="pc-field"><span class="pc-label">Количество</span><div class="pc-qty"><button type="button" data-pc-q="-1" aria-label="Меньше">−</button><input type="number" min="1" value="1" inputmode="numeric" data-pc-qty aria-label="Количество"><button type="button" data-pc-q="1" aria-label="Больше">+</button></div></div></div>'
+        '<div class="pc-field"%s><span class="pc-label">Количество</span><div class="pc-qty"><button type="button" data-pc-q="-1" aria-label="Меньше">−</button><input type="number" min="1" value="1" inputmode="numeric" data-pc-qty aria-label="Количество"><button type="button" data-pc-q="1" aria-label="Больше">+</button></div></div></div>'
         '<div class="pc-actions"><button type="button" class="pc-btn pc-btn--main" data-pc-add>Добавить в избранное</button>'
         '<a class="pc-btn" data-goal="contact_wa" data-pc-wa href="%s" target="_blank" rel="noopener">Спросить в WhatsApp</a></div>'
         '<p class="pc-note">Доставку, монтаж и демонтаж считаем индивидуально — они зависят от площадки и даты.</p></div></div></section>'
@@ -300,7 +315,7 @@ def item_page(p):
     ) % (crumbs, d['color'], d['tint'], esc(pid), esc(name), esc(d['name']), esc(p['_url']), esc(pics[0]),
          esc(pics[0]), esc(name), thumbs, esc(name),
          ('<p class="pc-lead">%s</p>' % esc(lead)) if lead else '', ('<div class="pc-tags">%s</div>' % tags) if tags else '',
-         esc(pr), esc(sub), sets, esc(wa_link(wa)), info, d['page'], esc(d['name']), similar)
+         esc(pr), esc(sub), sets, ' hidden' if st else '', esc(wa_link(wa)), info, d['page'], esc(d['name']), similar)
     return finish(h + main + BOTTOM)
 
 for p in items.values():

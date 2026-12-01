@@ -2,3 +2,4 @@ dist/
 feed.json
 _mob.html
 __pycache__/
+feed-dev.json

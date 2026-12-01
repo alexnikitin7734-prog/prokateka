@@ -70,6 +70,15 @@
 .pc-prow dt{color:#5C5C55}.pc-prow dd{margin:0;font-weight:700;text-align:right}
 .pc-desc p{margin:0 0 14px;font-size:16px;line-height:1.65;color:#2A2A26}
 .pc-link{font-weight:700;font-size:15px}
+.pc-field[hidden]{display:none}
+.pc-guests .pc-chips{align-items:center}
+.pc-guests input{width:96px;min-height:44px;padding:0 12px;box-sizing:border-box;border-radius:10px;border:2px solid #141414;font:700 15px 'Manrope',sans-serif;background:#fff;color:#141414}
+.pc-guests .pc-note{margin-top:8px}
+.pc-inc{padding-top:0;padding-bottom:56px}
+.pc-inc__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pc-inc__item{display:flex;flex-direction:column;gap:4px;padding:18px;border-radius:16px;background:#fff;border:1px solid #E2E2DC;border-top:6px solid var(--pc)}
+.pc-inc__item b{font-family:'Unbounded',sans-serif;font-size:16px}
+.pc-inc__item span{font-size:14px;color:#5C5C55}
 
 .pc-search{position:fixed;inset:0;z-index:100;background:rgba(20,20,20,.55);display:flex;justify-content:center;align-items:flex-start;padding:72px 16px 16px;box-sizing:border-box}
 .pc-search[hidden]{display:none}
@@ -109,4 +118,5 @@
 .pc-box{padding:18px}
 .pc-info{padding:40px 16px 48px;gap:32px}
 .pc-search{padding:12px 8px}
+.pc-inc__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
