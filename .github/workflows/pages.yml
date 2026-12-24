@@ -30,6 +30,15 @@ jobs:
           FEED_KEY: ${{ secrets.FEED_KEY }}
           SITE_URL: ${{ vars.SITE_URL }}
         run: python build.py
+      - name: Подготовить копию для other
+        run: |
+          test -s dist/index.html
+          test -s dist/assets/data/search.json
+          test -z "$(find dist -type l -print -quit)"
+          echo "$GITHUB_SHA $GITHUB_RUN_ID $GITHUB_RUN_ATTEMPT" > dist/version.txt
+          tar -czf site.tar.gz -C dist .
+          sha256sum site.tar.gz > dist/site.sha256
+          mv site.tar.gz dist/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
