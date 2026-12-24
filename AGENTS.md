@@ -1,4 +1,4 @@
-﻿# Прокатека · инструкция для ИИ Дениса
+# Прокатека · инструкция для ИИ Дениса
 
 Рабочий сайт https://other.mariagolubkova.com/prokateka/ · репозиторий https://github.com/alexnikitin7734-prog/prokateka · основная ветка `main`.
 
