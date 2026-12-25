@@ -139,3 +139,12 @@ dialog.pc-draft{box-sizing:border-box;width:min(480px,calc(100% - 24px));max-wid
 #pc-question + [role=group] button[aria-pressed=true] .z6{border-radius:50%}
 #pc-continue{padding:13px 18px;border-radius:12px;background:#f5b700;color:#141414;font-weight:800;text-decoration:none}
 #pc-question{scroll-margin:120px}
+
+.pc-contacts-jump{display:inline-flex;align-items:center;background:#f5b700;color:#141414;font-weight:800;border-radius:12px;padding:15px 20px;text-decoration:none}
+.pc-contacts-jump:hover{background:#ffcb33}
+#order-contacts{scroll-margin-top:82px}
+[data-order-directions]:not([hidden]){display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+[data-order-directions]:not([hidden])::before{content:'В заявке';font-weight:700}
+[data-order-directions] button{cursor:pointer;border:none;background:#141414;color:white;font:700 15px Manrope,sans-serif;min-height:44px;border-radius:10px;padding:10px 15px}
+[data-order-directions] button:hover{background:#353532}
+[data-pc-favs][hidden]{display:none}

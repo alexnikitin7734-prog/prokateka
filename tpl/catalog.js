@@ -255,6 +255,9 @@
     a.forEach(function (x) { (dirs[x.d] = dirs[x.d] || []).push(x); });
     var nd = Object.keys(dirs).length;
     if (sum) sum.textContent = a.length ? a.length + ' ' + plur(a.length, 'позиция', 'позиции', 'позиций') + ' · ' + nd + ' ' + plur(nd, 'направление', 'направления', 'направлений') : 'Пока пусто';
+    var hasDirs = requestedDirs && requestedDirs.length;
+    if (hasDirs && !a.length && sum) sum.textContent = 'Подберём оборудование по вашему запросу';
+    wrap.hidden = !!hasDirs && !a.length;
     wrap.innerHTML = a.length ? Object.keys(dirs).map(function (d) {
       return '<div class="pc-favs"><b style="padding:10px 12px 4px;font-size:15px">' + esc(d) + '</b>' + dirs[d].map(function (x) {
         return '<div class="pc-favrow"><img src="' + esc(x.p) + '" alt=""><a href="' + esc(x.u) + '">' + esc(x.n) + (x.s ? '<small>' + esc(x.s) + '</small>' : '') + '</a>' + (x.params || /гостей$/.test(x.s || '') ? '' : '<span class="pc-q">≈ ' + (x.q || 1) + ' шт</span>') + '' +
@@ -426,23 +429,32 @@
     var F = { date: field('Дата'), dur: field('Длительность'), addr: field('Адрес'), wish: field('Пожелания'), name: field('Имя'), tel: field('Телефон'), mail: field('Почта') };
     var messageBox = document.querySelector('[aria-label="Текст сообщения"]');
     var validateContacts = contactFields(F.name, F.tel);
-    var progress = [].filter.call(document.querySelectorAll('div'), function (x) { return /^Заполнено: \d+ из \d+$/.test(x.textContent.trim()); })[0];
     function v(el) { return el && el.value ? el.value.trim() : ''; }
     var directionNames = { 'interaktivy':'Интерактивы','arenda-mebeli':'Мебель','fan-kazino':'Фан-казино','kejtering':'Кейтеринг','arenda-shatrov':'Шатры','dekor':'Декор','master-klassy':'Мастер-классы','fotozony':'Фотозоны','zvuk-i-scena':'Звук и сцена','kvizy':'Квизы и тимбилдинг' };
     var requestedDirs = Array.from(new Set((new URLSearchParams(location.search).get('directions') || '').split(','))).filter(function (d) { return Object.prototype.hasOwnProperty.call(directionNames, d); });
-    if (requestedDirs.length) {
-      var selection = document.createElement('div');
-      selection.className = 'pk-selected-directions';
-      var title = document.createElement('strong');
-      title.textContent = 'Выбрано на главной: ' + requestedDirs.map(function (d) { return directionNames[d]; }).join(', ');
-      var clear = document.createElement('button');
-      clear.type = 'button'; clear.textContent = 'Очистить направления';
-      clear.addEventListener('click', function () {
-        requestedDirs = []; selection.remove();
-        var url = new URL(location.href); url.searchParams.delete('directions'); history.replaceState(null, '', url.href); msg();
+    var directionsBox = document.querySelector('[data-order-directions]');
+    function renderDirections() {
+      if (!directionsBox) return;
+      directionsBox.replaceChildren();
+      directionsBox.hidden = !requestedDirs.length;
+      requestedDirs.forEach(function (id) {
+        var chip = document.createElement('button');
+        chip.type = 'button';
+        chip.textContent = directionNames[id] + '  ×';
+        chip.setAttribute('aria-label', 'Убрать направление ' + directionNames[id]);
+        chip.onclick = function () {
+          requestedDirs = requestedDirs.filter(function (d) { return d !== id; });
+          var url = new URL(location.href);
+          if (requestedDirs.length) url.searchParams.set('directions', requestedDirs.join(','));
+          else url.searchParams.delete('directions');
+          history.replaceState(null, '', url.href);
+          renderDirections();
+          renderFavs();
+        };
+        directionsBox.append(chip);
       });
-      selection.append(title, clear); favs.before(selection);
     }
+    renderDirections();
     function msg() {
       var L = ['Заявка с сайта Прокатеки'];
       if (v(F.name) || v(F.tel)) L.push('Имя: ' + v(F.name) + (v(F.tel) ? ' · ' + v(F.tel) : '') + (v(F.mail) ? ' · ' + v(F.mail) : ''));
@@ -461,10 +473,6 @@
       var t = L.join('\n');
       if (messageBox) messageBox.textContent = t;
       document.querySelectorAll('aside a[data-goal="contact_wa"]').forEach(function (x) { x.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t); });
-      if (progress) {
-        var filled = groups.filter(function (g) { return val(g); }).length;
-        progress.textContent = 'Заполнено: ' + filled + ' из ' + groups.length;
-      }
       return t;
     }
     window.pcMsg = msg;
@@ -491,8 +499,11 @@
       if (t === 'Скопировать текст') copy(msg(), btn);
       if (t === 'Поделиться подборкой') {
         var selection = load().map(function (x) { return x.params ? [x.id,x.params] : [x.id, x.q || 1, x.s || '', x.t || '']; });
-        if (!selection.length) { btn.textContent = 'Сначала добавьте товары'; setTimeout(function () { btn.textContent = t; }, 2000); return; }
-        var url = location.origin + location.pathname + '#fav2=' + encodeURIComponent(JSON.stringify(selection));
+        if (!selection.length && !requestedDirs.length) { btn.textContent = 'Сначала добавьте товары'; setTimeout(function () { btn.textContent = t; }, 2000); return; }
+        var link = new URL(location.pathname, location.origin);
+        if (requestedDirs.length) link.searchParams.set('directions', requestedDirs.join(','));
+        if (selection.length) link.hash = 'fav2=' + encodeURIComponent(JSON.stringify(selection));
+        var url = link.href;
         if (navigator.share) navigator.share({ title: 'Подборка Прокатеки', url: url }).catch(function () {}); else copy(url, btn);
       }
       if (btn.matches('[data-pc-prepare]') && validateContacts()) preview(msg(), gv('Где удобнее ответить') === 'Telegram');
