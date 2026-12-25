@@ -12,7 +12,7 @@ FIRST = 24  # карточек в разметке раздела, осталь�
 
 # Направления сайта -> категории фида. Порядок = приоритет, если товар попал в несколько.
 DIRS = [
-    dict(page='arenda-shatrov', name='Шатры', color='#2F5BEA', tint='#E7ECFC', roots=['63168'], before='order'),
+    dict(page='arenda-shatrov', name='Шатры', color='#2F5BEA', tint='#E7ECFC', roots=['63168'], section='catalog'),
     dict(page='arenda-mebeli', name='Мебель', color='#E8553A', tint='#FCE6E0', roots=['63148'], skip=['102690'], section='mebel-catalog'),
     dict(page='fan-kazino', name='Фан-казино', color='#23B5D3', tint='#E0F4F9', roots=['63133'], section='casino-catalog'),
     dict(page='kejtering', name='Кейтеринг', color='#141414', tint='#EDEDE8', roots=['63141'], section='catering-catalog'),
@@ -116,8 +116,8 @@ shutil.copytree(SRC, OUT)
 for f in ('catalog.css', 'catalog.js'): shutil.copy(TPL + '/' + f, OUT + '/assets/' + f)
 os.makedirs(OUT + '/assets/data'); os.makedirs(OUT + '/p')
 VER = datetime.datetime.now().strftime('%y%m%d%H%M')
-HEAD_ADD = '<link rel="stylesheet" href="assets/catalog.css?v=%s">' % VER
-BODY_ADD = '<script src="assets/catalog.js?v=%s" defer></script>' % VER
+HEAD_ADD = '<link rel="stylesheet" href="assets/catalog.css?v=%s"><link rel="stylesheet" href="assets/site.css?v=%s">' % (VER, VER)
+BODY_ADD = '<script src="assets/catalog.js?v=%s" defer></script><script src="assets/site.js?v=%s" defer></script>' % (VER, VER)
 if not SITE_URL: HEAD_ADD += '<meta name="robots" content="noindex, nofollow">'
 
 def chip_name(d, cid):
@@ -159,6 +159,11 @@ def catalog_section(d, sid):
             ) % (sid, d['color'], d['tint'], d['page'], esc(d['name'].lower()), n, plural(n, 'позиция', 'позиции', 'позиций'), chips, cards, '' if n > FIRST else ' hidden')
 
 def finish(h):
+    # Один плоский знак во всех шапках, подвалах и карточках товаров.
+    h = re.sub(r'(<span style="[^"]*?)(border-radius: [0-9]+px;)([^"]*">\s*[ПРОКАТ]\s*</span>)', r'\1border-radius: 0;\3', h)
+    h = re.sub(r'(<button[^>]*aria-label="Поиск по каталогу"[^>]*)(>)(.*?)(</button>)',
+               lambda m: m[1] + ' class="pk-search-trigger"' + m[2] + m[3] + '<span class="pk-search-label">Поиск по каталогу</span>' + m[4],
+               h, flags=re.S)
     h = h.replace('</head>', HEAD_ADD + '</head>', 1)
     return h.replace('</body>', BODY_ADD + '</body>', 1)
 
@@ -267,7 +272,7 @@ def item_page(p):
         if st:
             sets += ('<div class="pc-guests" data-pc-guests data-min="%d" data-staff="%d"%s><span class="pc-label">%s</span><div class="pc-chips">%s'
                      '<input type="number" min="%d" placeholder="своё" inputmode="numeric" aria-label="Своё число гостей" data-pc-g></div>'
-                     '<p class="pc-note" data-pc-staff hidden>От %d гостей на станцию выходит больше персонала — посчитаем его в смете отдельно.</p></div>') % (
+                     '<p class="pc-note" data-pc-staff hidden>От %d гостей на станцию выходит больше персонала — рассчитаем его отдельно.</p></div>') % (
                 st['guests_min'], st['staff_from'], ' data-bar' if st['bar'] else '', 'Сколько гостей' if st['bar'] else 'Сколько гостей — по порции на каждого',
                 ''.join('<button type="button" class="pc-chip" aria-pressed="%s" data-g="%d">%d</button>' % ('true' if g == st['guests_min'] else 'false', g, g) for g in st['guests_options']),
                 st['guests_min'], st['staff_from'])

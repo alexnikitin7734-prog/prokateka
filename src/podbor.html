@@ -168,10 +168,10 @@ input,textarea{font-family:'Manrope',system-ui,sans-serif}
 <div style="max-width: 880px; margin: 0 auto; padding: 40px 24px 56px; display: flex; flex-direction: column; gap: 22px">
 <div style="display: flex; flex-direction: column; gap: 10px">
 <h1 style="margin: 0; font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: clamp(28px, 4vw, 46px); line-height: 1.08; letter-spacing: -0.03em">Подберём оборудование за минуту</h1>
-<p style="margin: 0; font-size: 17px; line-height: 1.5; color: #D6D6D0">Четыре вопроса — и менеджер пришлёт состав под ваше событие. Ответим за 15 минут.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.5; color: #D6D6D0">Ответьте на четыре вопроса, проверьте ответы и отправьте заявку менеджеру. Он подберёт оборудование для вашего события.</p>
 </div>
 <div style="display: flex; align-items: center; gap: 12px">
-<div style="flex: 1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px" role="img" aria-label="Шаг 1 из 5">
+<div id="pc-steps" style="flex: 1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px" role="img" aria-label="Шаг 1 из 5">
 <span style="height: 12px; border-radius: 3px; background: #F5B700"></span><span class="z7"></span><span class="z7"></span><span class="z7"></span><span class="z7"></span>
 </div>
 <span style="flex: none; font-weight: 700; font-size: 14px; color: #D6D6D0">1 / 5</span>
@@ -179,7 +179,7 @@ input,textarea{font-family:'Manrope',system-ui,sans-serif}
 <div style="display: flex; flex-direction: column; gap: 18px; padding: 26px; border-radius: 22px; background: #1F1F1C; border: 2px solid #F5B700">
 
 <div style="display: flex; flex-direction: column; gap: 16px">
-<h2 class="u1">Какое событие планируете?</h2>
+<h2 class="u1" id="pc-question" tabindex="-1">Какое событие планируете?</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 10px" role="group" aria-label="Какое событие планируете?">
 
 <button type="button" aria-pressed="false" class="z3"><span class="z6" aria-hidden="true"></span>Корпоратив</button>
@@ -200,7 +200,8 @@ input,textarea{font-family:'Manrope',system-ui,sans-serif}
 
 
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px">
-<button type="button" style="min-height: 48px; padding: 0 18px; border-radius: 12px; border: 2px solid #FFFFFF; background: transparent; color: #FFFFFF; font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 15px; cursor: pointer; visibility: hidden">← Назад</button>
+<button id="pc-previous" type="button" style="min-height: 48px; padding: 0 18px; border-radius: 12px; border: 2px solid #FFFFFF; background: transparent; color: #FFFFFF; font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 15px; cursor: pointer; visibility: hidden">← Назад</button>
+<a id="pc-continue" href="izbrannoe.html" hidden>Перейти к заявке →</a>
 
 </div>
 
