@@ -9,6 +9,12 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function getJSON(url, cb, fail) { fetch(url).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(cb).catch(function () { if (fail) fail(); }); }
 
+  document.addEventListener('pk:calculation', function (e) {
+    var entry = e.detail, cart = load();
+    var index = cart.findIndex(function (x) { return x.id === entry.id; });
+    if (index < 0) cart.push(entry); else cart[index] = entry;
+    save(cart); fly();
+  });
   function fly() {
     var f = document.querySelector('.pk-fly'); if (!f) return;
     var b = f.classList.contains('pk-flyA');
@@ -251,7 +257,7 @@
     if (sum) sum.textContent = a.length ? a.length + ' ' + plur(a.length, 'позиция', 'позиции', 'позиций') + ' · ' + nd + ' ' + plur(nd, 'направление', 'направления', 'направлений') : 'Пока пусто';
     wrap.innerHTML = a.length ? Object.keys(dirs).map(function (d) {
       return '<div class="pc-favs"><b style="padding:10px 12px 4px;font-size:15px">' + esc(d) + '</b>' + dirs[d].map(function (x) {
-        return '<div class="pc-favrow"><img src="' + esc(x.p) + '" alt=""><a href="' + esc(x.u) + '">' + esc(x.n) + (x.s ? '<small>' + esc(x.s) + '</small>' : '') + '</a>' + (/гостей$/.test(x.s || '') ? '' : '<span class="pc-q">≈ ' + (x.q || 1) + ' шт</span>') + '' +
+        return '<div class="pc-favrow"><img src="' + esc(x.p) + '" alt=""><a href="' + esc(x.u) + '">' + esc(x.n) + (x.s ? '<small>' + esc(x.s) + '</small>' : '') + '</a>' + (x.params || /гостей$/.test(x.s || '') ? '' : '<span class="pc-q">≈ ' + (x.q || 1) + ' шт</span>') + '' +
           '<button type="button" data-pc-del="' + esc(x.id) + '" aria-label="Убрать из избранного: ' + esc(x.n) + '">✕</button></div>';
       }).join('') + '</div>';
     }).join('') : '<p style="margin:0;padding:12px;color:#B8B8B0;font-size:14px;line-height:1.5">Добавляйте позиции кнопкой «В избранное» в каталоге — они соберутся здесь списком для менеджера. <a href="index.html#catalog" style="color:#F5B700;font-weight:700">В каталог →</a></p>';
@@ -450,7 +456,7 @@
       if (requestedDirs.length) L.push('Направления: ' + requestedDirs.map(function (d) { return directionNames[d]; }).join(', '));
       if (v(F.wish)) L.push('Пожелания: ' + v(F.wish));
       var a = load();
-      if (a.length) { L.push('', 'Примерный список:'); a.forEach(function (x) { L.push('— ' + x.d + ': ' + x.n + (x.s ? ' (' + x.s + ')' : '') + (/гостей$/.test(x.s || '') ? '' : ' ≈ ' + (x.q || 1) + ' шт') + (x.t ? ', ' + x.t.split('-').reverse().join('.') : '')); }); }
+      if (a.length) { L.push('', 'Примерный список:'); a.forEach(function (x) { L.push('— ' + x.d + ': ' + x.n + (x.s ? ' (' + x.s + ')' : '') + (x.params || /гостей$/.test(x.s || '') ? '' : ' ≈ ' + (x.q || 1) + ' шт') + (x.t ? ', ' + x.t.split('-').reverse().join('.') : '')); }); }
       try { var src = JSON.parse(localStorage.getItem('pk-src') || 'null'); if (src) L.push('', 'Источник: ' + Object.keys(src).map(function (k) { return k + '=' + src[k]; }).join(' · ')); } catch (e) {}
       var t = L.join('\n');
       if (messageBox) messageBox.textContent = t;
@@ -484,7 +490,7 @@
       var t = btn.textContent.trim();
       if (t === 'Скопировать текст') copy(msg(), btn);
       if (t === 'Поделиться подборкой') {
-        var selection = load().map(function (x) { return [x.id, x.q || 1, x.s || '', x.t || '']; });
+        var selection = load().map(function (x) { return x.params ? [x.id,x.params] : [x.id, x.q || 1, x.s || '', x.t || '']; });
         if (!selection.length) { btn.textContent = 'Сначала добавьте товары'; setTimeout(function () { btn.textContent = t; }, 2000); return; }
         var url = location.origin + location.pathname + '#fav2=' + encodeURIComponent(JSON.stringify(selection));
         if (navigator.share) navigator.share({ title: 'Подборка Прокатеки', url: url }).catch(function () {}); else copy(url, btn);
@@ -515,6 +521,12 @@
         var a = load(), original = a.length, skipped = 0;
         var ids = new Set(a.map(function (x) { return x.id; }));
         rows.forEach(function (row) {
+          if (Array.isArray(row) && typeof row[0] === 'string' && row[0].startsWith('calc-') && window.pkCalculation) {
+            var entry = window.pkCalculation(row[0], row[1]);
+            if (!entry) skipped++;
+            else if (!ids.has(entry.id)) { a.push(entry); ids.add(entry.id); }
+            return;
+          }
           if (!Array.isArray(row) || !by.has(row[0])) { skipped++; return; }
           var r = by.get(row[0]), q = Number(row[1] || 1);
           if (ids.has(r[0])) return;
