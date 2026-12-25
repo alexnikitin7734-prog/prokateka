@@ -290,6 +290,77 @@
     return idx.map(function (row, i) { return { row: row, score: rank(row), order: i }; }).filter(function (x) { return x.score >= 0; })
       .sort(function (a, b) { return b.score - a.score || a.order - b.order; }).map(function (x) { return x.row; });
   }
+  function renderMatches(inp, out) {
+    if (!idx) return;
+    var q = inp.value.trim();
+    if (!norm(q)) { out.innerHTML = '<div class="pc-search__hint">В каталоге ' + idx.length + ' позиций. Введите название или направление.</div>'; return; }
+    var res = searchRows(q), corrected = '';
+    if (!res.length && /^[a-z\s\[\];,.'0-9]+$/i.test(q)) {
+      corrected = keyboard(q); if (norm(corrected)) res = searchRows(corrected);
+    }
+    out.innerHTML = res.length ? '<div class="pc-search__hint">' + (corrected ? 'Ищем: ' + esc(corrected) + ' · ' : '') + 'Найдено: ' + res.length + (res.length > 40 ? ' · показаны первые 40, уточните запрос' : '') + '</div>' + res.slice(0, 40).map(function (r) {
+      return '<a class="pc-hit" href="' + esc(r[4]) + '"><img src="' + esc(r[3]) + '" alt="" loading="lazy"><span><b>' + esc(r[1]) + '</b><span>' + esc(r[2]) + ' · ' + esc(r[5]) + '</span></span></a>';
+    }).join('') : '<div class="pc-search__hint">Ничего не нашли. Попробуйте другое слово или <a href="izbrannoe.html">оставьте заявку</a> — подберём сами.</div>';
+  }
+  function initLookup(form) {
+    var input = form.querySelector('input'), list = form.querySelector('.pc-search__list');
+    var wide = window.matchMedia('(min-width: 1280px)');
+    function hint() {
+      input.placeholder = wide.matches ? 'Поиск по каталогу — шатры, мебель, аттракционы' : 'Поиск по каталогу';
+    }
+    hint();
+    wide.addEventListener('change', hint);
+    var loading = false;
+    function show() {
+      list.hidden = false;
+      if (idx) { renderMatches(input, list); return; }
+      if (loading) return;
+      loading = true;
+      list.innerHTML = '<div class="pc-search__hint">Загружаем каталог…</div>';
+      getJSON('assets/data/search.json', function (rows) {
+        loading = false;
+        idx = rows;
+        renderMatches(input, list);
+      }, function () {
+        loading = false;
+        list.innerHTML = '<div class="pc-search__hint">Не удалось загрузить каталог. <button type="button" data-retry>Повторить</button> или <a href="index.html#catalog">открыть каталог</a>.</div>';
+      });
+    }
+    input.addEventListener('focus', show);
+    input.addEventListener('click', function () { if (list.hidden) show(); });
+    input.addEventListener('input', show);
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      input.focus();
+      show();
+    });
+    form.addEventListener('click', function (e) {
+      if (e.target.closest('[data-retry]')) input.focus();
+    });
+    document.addEventListener('click', function (e) {
+      if (!form.contains(e.target)) list.hidden = true;
+    });
+    form.addEventListener('focusout', function () {
+      setTimeout(function () { if (!form.contains(document.activeElement)) list.hidden = true; }, 0);
+    });
+    form.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        input.focus();
+        list.hidden = true;
+      }
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      e.preventDefault();
+      if (list.hidden) show();
+      var links = Array.from(list.querySelectorAll('.pc-hit'));
+      var next = links.indexOf(e.target) + (e.key === 'ArrowDown' ? 1 : -1);
+      if (next < 0) input.focus();
+      else if (links[next]) links[next].focus();
+    });
+  }
+  var lookup = document.querySelector('.pk-lookup');
+  if (lookup) initLookup(lookup);
+
   function closeSearch() {
     if (!box || box.hidden) return;
     box.hidden = true;
@@ -303,18 +374,7 @@
       box.innerHTML = '<div class="pc-search__box"><div class="pc-search__bar"><input type="search" placeholder="Что ищем? Шатёр, стулья, рулетка…" aria-label="Поиск"><button type="button" aria-label="Закрыть">✕</button></div><div class="pc-search__list" aria-live="polite"><div class="pc-search__hint">Загружаем каталог…</div></div></div>';
       document.body.appendChild(box);
       var inp = box.querySelector('input'), out = box.querySelector('.pc-search__list');
-      function run() {
-        if (!idx) return;
-        var q = inp.value.trim();
-        if (!norm(q)) { out.innerHTML = '<div class="pc-search__hint">В каталоге ' + idx.length + ' позиций. Введите название или направление.</div>'; return; }
-        var res = searchRows(q), corrected = '';
-        if (!res.length && /^[a-z\s\[\];,.'0-9]+$/i.test(q)) {
-          corrected = keyboard(q); if (norm(corrected)) res = searchRows(corrected);
-        }
-        out.innerHTML = res.length ? '<div class="pc-search__hint">' + (corrected ? 'Ищем: ' + esc(corrected) + ' · ' : '') + 'Найдено: ' + res.length + (res.length > 40 ? ' · показаны первые 40, уточните запрос' : '') + '</div>' + res.slice(0, 40).map(function (r) {
-          return '<a class="pc-hit" href="' + esc(r[4]) + '"><img src="' + esc(r[3]) + '" alt="" loading="lazy"><span><b>' + esc(r[1]) + '</b><span>' + esc(r[2]) + ' · ' + esc(r[5]) + '</span></span></a>';
-        }).join('') : '<div class="pc-search__hint">Ничего не нашли. Попробуйте другое слово или <a href="izbrannoe.html">оставьте заявку</a> — подберём сами.</div>';
-      }
+      function run() { renderMatches(inp, out); }
       function fetchIndex() {
         out.innerHTML = '<div class="pc-search__hint">Загружаем каталог…</div>';
         getJSON('assets/data/search.json', function (d) { idx = d; run(); }, function () {

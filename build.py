@@ -161,8 +161,13 @@ def catalog_section(d, sid):
 def finish(h):
     # Один плоский знак во всех шапках, подвалах и карточках товаров.
     h = re.sub(r'(<span style="[^"]*?)(border-radius: [0-9]+px;)([^"]*">\s*[ПРОКАТ]\s*</span>)', r'\1border-radius: 0;\3', h)
-    h = re.sub(r'(<button[^>]*aria-label="Поиск по каталогу"[^>]*)(>)(.*?)(</button>)',
-               lambda m: m[1] + ' class="pk-search-trigger"' + m[2] + m[3] + '<span class="pk-search-label">Поиск по каталогу</span>' + m[4],
+    # Keep the pixel magnifier supplied by each page.
+    h = re.sub(r'<button[^>]*aria-label="Поиск по каталогу"[^>]*>(.*?)</button>',
+               lambda m: '<form class="pk-lookup" role="search">' + m[1] +
+               '<input type="search" aria-label="Поиск по каталогу" placeholder="Поиск по каталогу" '
+               'aria-controls="pk-results" autocomplete="off">'
+               '<button type="submit">Найти</button>'
+               '<div class="pc-search__list" id="pk-results" aria-live="polite" hidden></div></form>',
                h, flags=re.S)
     h = h.replace('</head>', HEAD_ADD + '</head>', 1)
     return h.replace('</body>', BODY_ADD + '</body>', 1)
