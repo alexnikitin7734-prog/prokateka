@@ -2,6 +2,17 @@
 a[aria-label="Прокатека — на главную"] { flex-shrink: 0; gap: 2px !important; }
 a[aria-label="Прокатека — на главную"] > span:not(:last-child) { border-radius: 0 !important; }
 .pk-search-trigger { gap: 8px; }
+@media (min-width: 1280px) {
+  header .pk-nav { gap: 14px !important; }
+}
+@media (min-width: 1440px) {
+  header:has(.pk-nav) { max-width: 1360px !important; }
+}
+@media (min-width: 761px) and (max-width: 1279px) {
+  header .pk-nav { display: none !important; }
+  header .pk-burger { display: inline-flex; }
+}
+
 .pk-search-label { display: none; white-space: nowrap; font: 700 13px 'Manrope', sans-serif; }
 @media (min-width: 1440px) {
   .pk-search-trigger { width: auto !important; padding: 0 12px !important; }
