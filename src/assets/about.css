@@ -72,4 +72,4 @@
 }
 .about-tg{margin-left:24px}
 @media(min-width:881px){.about-end .about-wrap{padding-right:180px}}
-@media(max-width:520px){.about-tg{margin-left:12px}}
+@media(max-width:520px){.about-team .about-tg{display:flex;width:fit-content;margin:0}}
