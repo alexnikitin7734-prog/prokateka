@@ -105,7 +105,8 @@ a{color:#141414}a:hover{color:#2F5BEA}
 .z46.z46{font-size:15px;line-height:1.5;color:#45453F}
 .z47.z47{font-weight:700;font-size:18px}
 .z48.z48{font-size:13px;color:#45453F}
-</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://[ДОМЕН]/"}, {"@type": "ListItem", "position": 2, "name": "Готовые решения", "item": "https://[ДОМЕН]/gotovye-resheniya/"}]}</script></head><body>
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://[ДОМЕН]/"}, {"@type": "ListItem", "position": 2, "name": "Готовые решения", "item": "https://[ДОМЕН]/gotovye-resheniya/"}]}</script><link rel="stylesheet" href="assets/kits.css">
+</head><body>
 
 <div style="background: #F7F7F4; color: #141414; font-family: 'Manrope', system-ui, sans-serif; min-height: 100vh">
 
@@ -347,44 +348,28 @@ a{color:#141414}a:hover{color:#2F5BEA}
 </div>
 </section>
 
-<section style="max-width: 1240px; margin: 0 auto; padding: 40px 24px 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
-<div style="display: flex; flex-wrap: wrap; gap: 8px" role="group" aria-label="Формат события">
-
-<button type="button" aria-pressed="true" style="min-height: 44px; padding: 0 18px; border-radius: 10px; border: 2px solid #141414; background: #141414; color: #FFFFFF; font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 15px; cursor: pointer">Все</button>
-
-<button type="button" aria-pressed="false" class="z6">Свадьба</button>
-
-<button type="button" aria-pressed="false" class="z6">Корпоратив</button>
-
-<button type="button" aria-pressed="false" class="z6">Выпускной</button>
-
-<button type="button" aria-pressed="false" class="z6">Детский праздник</button>
-
-<button type="button" aria-pressed="false" class="z6">Конференция</button>
-
-<button type="button" aria-pressed="false" class="z6">Новый год</button>
-
+<section class="kits" aria-label="Подбор комплекта">
+<div class="kit-controls">
+<div role="group" aria-label="Формат события">
+<button type="button" data-format="Все" aria-pressed="true">Все</button>
+<button type="button" data-format="Свадьба" aria-pressed="false">Свадьба</button>
+<button type="button" data-format="Корпоратив" aria-pressed="false">Корпоратив</button>
+<button type="button" data-format="Выпускной" aria-pressed="false">Выпускной</button>
+<button type="button" data-format="Детский праздник" aria-pressed="false">Детский праздник</button>
+<button type="button" data-format="Конференция" aria-pressed="false">Конференция</button>
+<button type="button" data-format="Новый год" aria-pressed="false">Новый год</button>
 </div>
-<div style="display: flex; align-items: center; gap: 6px; padding: 4px; border-radius: 12px; background: #FFFFFF; border: 1px solid #E2E2DC" role="group" aria-label="Число гостей">
-<span style="padding: 0 8px; font-weight: 700; font-size: 14px; color: #45453F">Гостей</span>
-
-<button type="button" aria-pressed="false" class="z16">50</button>
-
-<button type="button" aria-pressed="true" style="min-width: 52px; min-height: 40px; padding: 0 10px; border-radius: 9px; border: 0; background: #141414; color: #FFFFFF; font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 14px; cursor: pointer">100</button>
-
-<button type="button" aria-pressed="false" class="z16">150</button>
-
-<button type="button" aria-pressed="false" class="z16">200</button>
-
-<button type="button" aria-pressed="false" class="z16">300</button>
-
+<div role="group" aria-label="Число гостей"><strong>Гостей</strong>
+<button type="button" data-guests="50" aria-pressed="false">50</button>
+<button type="button" data-guests="100" aria-pressed="true">100</button>
+<button type="button" data-guests="150" aria-pressed="false">150</button>
+<button type="button" data-guests="200" aria-pressed="false">200</button>
+<button type="button" data-guests="300" aria-pressed="false">300</button>
 </div>
-</section>
-
-<section style="max-width: 1240px; margin: 0 auto; padding: 16px 24px 72px">
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); gap: 16px">
-
-<article class="z14">
+</div>
+<p>Выберите событие и число гостей. Снимите галочки с того, что не понадобится. Состав и стоимость уточним после заявки.</p>
+<div class="kit-grid">
+<article class="z14" id="calc-kit-wedding" data-formats="Свадьба">
 <div class="z33" aria-hidden="true">
 
 <div class="z41">
@@ -416,49 +401,19 @@ a{color:#141414}a:hover{color:#2F5BEA}
 </div>
 <span class="z13">на 100 гостей</span>
 </div>
-<p class="z26">Шатёр, банкетная мебель, фуршет и игры для гостей — всё для выездной регистрации и вечера.</p>
+<p class="z26">Шатёр, банкетная мебель, декор и игры для гостей — всё для выездной регистрации и вечера.</p>
 <ul class="z22">
-
-<li class="z1">
-<span class="z4"><span class="z43" aria-hidden="true"></span><span class="z5"><a href="arenda-shatrov.html" class="z8">Шатёр 10×15 со стенками</a><span class="z11">Шатры</span></span></span>
-<b class="z9">2 шатра 10×15</b>
-</li>
-
-<li class="z1">
-<span class="z4"><span class="z36" aria-hidden="true"></span><span class="z5"><a href="arenda-mebeli.html" class="z8">Стулья «Кьявари» и круглые столы</a><span class="z11">Мебель</span></span></span>
-<b class="z9">10 столов · 100 стульев</b>
-</li>
-
-<li class="z1">
-<span class="z4"><span class="z37" aria-hidden="true"></span><span class="z5"><a href="dekor.html" class="z8">Свадебная арка и текстиль</a><span class="z11">Декор</span></span></span>
-<b class="z9">на весь зал</b>
-</li>
-
-<li class="z1">
-<span class="z4"><span class="z38" aria-hidden="true"></span><span class="z5"><a href="interaktivy.html" class="z8">Аттракционы и VR для гостей</a><span class="z11">Интерактивы</span></span></span>
-<b class="z9">2 зоны</b>
-</li>
-
-<li class="z1">
-<span class="z4"><span class="z28" aria-hidden="true"></span><span class="z5"><a href="fotozony.html" class="z8">Фотозона «Арка»</a><span class="z11">Фотозоны</span></span></span>
-<b class="z9">1 шт</b>
-</li>
-
+<li class="z1"><input type="checkbox" checked id="calc-kit-wedding-0"><label for="calc-kit-wedding-0">Шатёр 10×15 со стенками</label><b class="z9"></b></li>
+<li class="z1"><input type="checkbox" checked id="calc-kit-wedding-1"><label for="calc-kit-wedding-1">Круглые столы Ø 180 см и стулья «Кьявари»</label><b class="z9"></b></li>
+<li class="z1"><input type="checkbox" checked id="calc-kit-wedding-2"><label for="calc-kit-wedding-2">Свадебная арка и текстиль</label><b class="z9"></b></li>
+<li class="z1"><input type="checkbox" checked id="calc-kit-wedding-3"><label for="calc-kit-wedding-3">Аттракционы и VR для гостей</label><b class="z9"></b></li>
+<li class="z1"><input type="checkbox" checked id="calc-kit-wedding-4"><label for="calc-kit-wedding-4">Фотозона «Арка»</label><b class="z9"></b></li>
 </ul>
-<div class="z12">
-<div class="z5">
-<span class="z44">Комплект целиком</span>
-<span class="z24">Цена по запросу</span>
-</div>
-<div style="display: flex; gap: 8px">
-<a href="izbrannoe.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 16px; border-radius: 10px; border: 2px solid #141414; text-decoration: none; font-weight: 700; font-size: 14px">Собрать под себя</a>
-<button type="button" aria-pressed="true" style="min-height: 48px; padding: 0 18px; border-radius: 10px; border: 2px solid #141414; background: #141414; color: #FFFFFF; font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 14px; cursor: pointer">В избранном ✓</button>
-</div>
-</div>
+<div class="kit-end"><span>Цена по запросу</span><button class="kit-action" type="button">Добавить комплект в заявку</button></div>
+<div role="status"></div>
 </div>
 </article>
-
-<article class="z14">
+<article class="z14" id="calc-kit-party" data-formats="Корпоратив · Новый год">
 <div class="z33" aria-hidden="true">
 
 <div class="z42">
@@ -484,42 +439,16 @@ a{color:#141414}a:hover{color:#2F5BEA}
 </div>
 <p class="z26">Азартный вечер с крупье и выездным баром — гости не уходят до конца.</p>
 <ul class="z22">
-
-<li class="z1">
-<span class="z4"><span class="z39" aria-hidden="true"></span><span class="z5"><a href="fan-kazino.html" class="z8">Рулетка и покер с крупье</a><span class="z11">Фан-казино</span></span></span>
-<b class="z9">4 стола с крупье</b>
-</li>
-
-<li class="z1">
-<span class="z4"><span class="z39" aria-hidden="true"></span><span class="z5"><a href="fan-kazino.html" class="z8">Фирменная игровая валюта</a><span class="z11">Фан-казино</span></span></span>
-<b class="z9">тираж на 100</b>
-</li>
-
-<li class="z1">
-<span class="z4"><span class="z40" aria-hidden="true"></span><span class="z5"><a href="kejtering.html" class="z8">Выездной бар и бармены</a><span class="z11">Кейтеринг</span></span></span>
-<b class="z9">1 стойка · 2 бармена</b>
-</li>
-
-<li class="z1">
-<span class="z4"><span class="z36" aria-hidden="true"></span><span class="z5"><a href="arenda-mebeli.html" class="z8">Лаунж-зона и барные стулья</a><span class="z11">Мебель</span></span></span>
-<b class="z9">4 комплекта</b>
-</li>
-
+<li class="z1"><input type="checkbox" checked id="calc-kit-party-0"><label for="calc-kit-party-0">Рулетка и покер с крупье</label><b class="z9"></b></li>
+<li class="z1"><input type="checkbox" checked id="calc-kit-party-1"><label for="calc-kit-party-1">Фирменная игровая валюта</label><b class="z9"></b></li>
+<li class="z1"><input type="checkbox" checked id="calc-kit-party-2"><label for="calc-kit-party-2">Выездной бар и бармены</label><b class="z9"></b></li>
+<li class="z1"><input type="checkbox" checked id="calc-kit-party-3"><label for="calc-kit-party-3">Лаунж-зона и барные стулья</label><b class="z9"></b></li>
 </ul>
-<div class="z12">
-<div class="z5">
-<span class="z44">Комплект целиком</span>
-<span class="z24">Цена по запросу</span>
-</div>
-<div style="display: flex; gap: 8px">
-<a href="izbrannoe.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 16px; border-radius: 10px; border: 2px solid #141414; text-decoration: none; font-weight: 700; font-size: 14px">Собрать под себя</a>
-<button type="button" aria-pressed="false" class="z7">В избранное</button>
-</div>
-</div>
+<div class="kit-end"><span>Цена по запросу</span><button class="kit-action" type="button">Добавить комплект в заявку</button></div>
+<div role="status"></div>
 </div>
 </article>
-
-<article class="z14">
+<article class="z14" id="calc-kit-corporate" data-formats="Корпоратив">
 <div class="z33" aria-hidden="true">
 
 <div class="z41">
@@ -551,49 +480,19 @@ a{color:#141414}a:hover{color:#2F5BEA}
 </div>
 <span class="z13">на 100 гостей</span>
 </div>
-<p class="z26">Банкет, интерактивы (VR и фиджитал), фан-казино и фотозона с логотипом компании.</p>
+<p class="z26">Банкет, интерактивы (VR и фиджитал), лаунж-зона и фотозона с логотипом компании.</p>
 <ul class="z22">
-
-<li class="z1">
-<span class="z4"><span class="z43" aria-hidden="true"></span><span class="z5"><a href="arenda-shatrov.html" class="z8">Шатёр для выездной части</a><span class="z11">Шатры</span></span></span>
-<b class="z9">2 шатра 10×15</b>
-</li>
-
-<li class="z1">
-<span class="z4"><span class="z40" aria-hidden="true"></span><span class="z5"><a href="kejtering.html" class="z8">Банкет с обслуживанием</a><span class="z11">Кейтеринг</span></span></span>
-<b class="z9">100 порций</b>
-</li>
-
-<li class="z1">
-<span class="z4"><span class="z38" aria-hidden="true"></span><span class="z5"><a href="interaktivy.html" class="z8">VR-зона и фиджитал-игры</a><span class="z11">Интерактивы</span></span></span>
-<b class="z9">2 зоны</b>
-</li>
-
-<li class="z1">
-<span class="z4"><span class="z28" aria-hidden="true"></span><span class="z5"><a href="fotozony.html" class="z8">Пресс-стена с логотипом</a><span class="z11">Фотозоны</span></span></span>
-<b class="z9">1 шт</b>
-</li>
-
-<li class="z1">
-<span class="z4"><span class="z36" aria-hidden="true"></span><span class="z5"><a href="arenda-mebeli.html" class="z8">Лаунж-зона</a><span class="z11">Мебель</span></span></span>
-<b class="z9">4 комплекта</b>
-</li>
-
+<li class="z1"><input type="checkbox" checked id="calc-kit-corporate-0"><label for="calc-kit-corporate-0">Шатёр для выездной части</label><b class="z9"></b></li>
+<li class="z1"><input type="checkbox" checked id="calc-kit-corporate-1"><label for="calc-kit-corporate-1">Банкет с обслуживанием</label><b class="z9"></b></li>
+<li class="z1"><input type="checkbox" checked id="calc-kit-corporate-2"><label for="calc-kit-corporate-2">VR-зона и фиджитал-игры</label><b class="z9"></b></li>
+<li class="z1"><input type="checkbox" checked id="calc-kit-corporate-3"><label for="calc-kit-corporate-3">Пресс-стена с логотипом</label><b class="z9"></b></li>
+<li class="z1"><input type="checkbox" checked id="calc-kit-corporate-4"><label for="calc-kit-corporate-4">Лаунж-зона</label><b class="z9"></b></li>
 </ul>
-<div class="z12">
-<div class="z5">
-<span class="z44">Комплект целиком</span>
-<span class="z24">Цена по запросу</span>
-</div>
-<div style="display: flex; gap: 8px">
-<a href="izbrannoe.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 16px; border-radius: 10px; border: 2px solid #141414; text-decoration: none; font-weight: 700; font-size: 14px">Собрать под себя</a>
-<button type="button" aria-pressed="false" class="z7">В избранное</button>
-</div>
-</div>
+<div class="kit-end"><span>Цена по запросу</span><button class="kit-action" type="button">Добавить комплект в заявку</button></div>
+<div role="status"></div>
 </div>
 </article>
-
-<article class="z14">
+<article class="z14" id="calc-kit-graduation" data-formats="Выпускной">
 <div class="z33" aria-hidden="true">
 
 <div class="z41">
@@ -627,47 +526,17 @@ a{color:#141414}a:hover{color:#2F5BEA}
 </div>
 <p class="z26">Шатёр для танцпола, интерактивы (аттракционы и VR), неон и казино для взрослых выпускников.</p>
 <ul class="z22">
-
-<li class="z1">
-<span class="z4"><span class="z43" aria-hidden="true"></span><span class="z5"><a href="arenda-shatrov.html" class="z8">Шатёр 10×15 для танцпола</a><span class="z11">Шатры</span></span></span>
-<b class="z9">2 шатра 10×15</b>
-</li>
-
-<li class="z1">
-<span class="z4"><span class="z28" aria-hidden="true"></span><span class="z5"><a href="fotozony.html" class="z8">Неоновая фотозона</a><span class="z11">Фотозоны</span></span></span>
-<b class="z9">1 шт</b>
-</li>
-
-<li class="z1">
-<span class="z4"><span class="z39" aria-hidden="true"></span><span class="z5"><a href="fan-kazino.html" class="z8">Стол рулетки с крупье</a><span class="z11">Фан-казино</span></span></span>
-<b class="z9">4 стола с крупье</b>
-</li>
-
-<li class="z1">
-<span class="z4"><span class="z38" aria-hidden="true"></span><span class="z5"><a href="interaktivy.html" class="z8">Фиджитал-арена и аттракционы</a><span class="z11">Интерактивы</span></span></span>
-<b class="z9">2 зоны</b>
-</li>
-
-<li class="z1">
-<span class="z4"><span class="z37" aria-hidden="true"></span><span class="z5"><a href="dekor.html" class="z8">Гирлянды и неон</a><span class="z11">Декор</span></span></span>
-<b class="z9">на весь зал</b>
-</li>
-
+<li class="z1"><input type="checkbox" checked id="calc-kit-graduation-0"><label for="calc-kit-graduation-0">Шатёр 10×15 для танцпола</label><b class="z9"></b></li>
+<li class="z1"><input type="checkbox" checked id="calc-kit-graduation-1"><label for="calc-kit-graduation-1">Неоновая фотозона</label><b class="z9"></b></li>
+<li class="z1"><input type="checkbox" checked id="calc-kit-graduation-2"><label for="calc-kit-graduation-2">Стол рулетки с крупье</label><b class="z9"></b></li>
+<li class="z1"><input type="checkbox" checked id="calc-kit-graduation-3"><label for="calc-kit-graduation-3">Фиджитал-арена и аттракционы</label><b class="z9"></b></li>
+<li class="z1"><input type="checkbox" checked id="calc-kit-graduation-4"><label for="calc-kit-graduation-4">Гирлянды и неон</label><b class="z9"></b></li>
 </ul>
-<div class="z12">
-<div class="z5">
-<span class="z44">Комплект целиком</span>
-<span class="z24">Цена по запросу</span>
-</div>
-<div style="display: flex; gap: 8px">
-<a href="izbrannoe.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 16px; border-radius: 10px; border: 2px solid #141414; text-decoration: none; font-weight: 700; font-size: 14px">Собрать под себя</a>
-<button type="button" aria-pressed="false" class="z7">В избранное</button>
-</div>
-</div>
+<div class="kit-end"><span>Цена по запросу</span><button class="kit-action" type="button">Добавить комплект в заявку</button></div>
+<div role="status"></div>
 </div>
 </article>
-
-<article class="z14">
+<article class="z14" id="calc-kit-kids" data-formats="Детский праздник · День рождения">
 <div class="z33" aria-hidden="true">
 
 <div class="z31">
@@ -697,42 +566,16 @@ a{color:#141414}a:hover{color:#2F5BEA}
 </div>
 <p class="z26">Активности, мастер-класс и яркое оформление — родители отдыхают.</p>
 <ul class="z22">
-
-<li class="z1">
-<span class="z4"><span class="z38" aria-hidden="true"></span><span class="z5"><a href="interaktivy.html" class="z8">Аттракционы: батут и аэрохоккей</a><span class="z11">Интерактивы</span></span></span>
-<b class="z9">3 аттракциона</b>
-</li>
-
-<li class="z1">
-<span class="z4"><span style="width: 12px; height: 12px; border-radius: 3px; background: #7A4FE0; flex: none" aria-hidden="true"></span><span class="z5"><a href="master-klassy.html" class="z8">Детский мастер-класс</a><span class="z11">Мастер-классы</span></span></span>
-<b class="z9">7 групп</b>
-</li>
-
-<li class="z1">
-<span class="z4"><span class="z37" aria-hidden="true"></span><span class="z5"><a href="dekor.html" class="z8">Шары и тематический декор</a><span class="z11">Декор</span></span></span>
-<b class="z9">на весь зал</b>
-</li>
-
-<li class="z1">
-<span class="z4"><span class="z28" aria-hidden="true"></span><span class="z5"><a href="fotozony.html" class="z8">Сезонная фотозона</a><span class="z11">Фотозоны</span></span></span>
-<b class="z9">1 шт</b>
-</li>
-
+<li class="z1"><input type="checkbox" checked id="calc-kit-kids-0"><label for="calc-kit-kids-0">Аттракционы: батут и аэрохоккей</label><b class="z9"></b></li>
+<li class="z1"><input type="checkbox" checked id="calc-kit-kids-1"><label for="calc-kit-kids-1">Детский мастер-класс</label><b class="z9"></b></li>
+<li class="z1"><input type="checkbox" checked id="calc-kit-kids-2"><label for="calc-kit-kids-2">Шары и тематический декор</label><b class="z9"></b></li>
+<li class="z1"><input type="checkbox" checked id="calc-kit-kids-3"><label for="calc-kit-kids-3">Сезонная фотозона</label><b class="z9"></b></li>
 </ul>
-<div class="z12">
-<div class="z5">
-<span class="z44">Комплект целиком</span>
-<span class="z24">Цена по запросу</span>
-</div>
-<div style="display: flex; gap: 8px">
-<a href="izbrannoe.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 16px; border-radius: 10px; border: 2px solid #141414; text-decoration: none; font-weight: 700; font-size: 14px">Собрать под себя</a>
-<button type="button" aria-pressed="false" class="z7">В избранное</button>
-</div>
-</div>
+<div class="kit-end"><span>Цена по запросу</span><button class="kit-action" type="button">Добавить комплект в заявку</button></div>
+<div role="status"></div>
 </div>
 </article>
-
-<article class="z14">
+<article class="z14" id="calc-kit-conference" data-formats="Конференция">
 <div class="z33" aria-hidden="true">
 
 <div class="z29">
@@ -758,37 +601,15 @@ a{color:#141414}a:hover{color:#2F5BEA}
 </div>
 <p class="z26">Президиум, звук для спикеров и кофе-брейк в перерыве.</p>
 <ul class="z22">
-
-<li class="z1">
-<span class="z4"><span class="z36" aria-hidden="true"></span><span class="z5"><a href="arenda-mebeli.html" class="z8">Складные стулья и президиум</a><span class="z11">Мебель</span></span></span>
-<b class="z9">100 стульев · президиум</b>
-</li>
-
-<li class="z1">
-<span class="z4"><span style="width: 12px; height: 12px; border-radius: 3px; background: #F5B700; flex: none" aria-hidden="true"></span><span class="z5"><a href="zvuk-i-scena.html" class="z8">Радиомикрофоны и пульт</a><span class="z11">Звук и сцена</span></span></span>
-<b class="z9">2 микрофона</b>
-</li>
-
-<li class="z1">
-<span class="z4"><span class="z40" aria-hidden="true"></span><span class="z5"><a href="kejtering.html" class="z8">Кофе-брейк</a><span class="z11">Кейтеринг</span></span></span>
-<b class="z9">100 порций</b>
-</li>
-
+<li class="z1"><input type="checkbox" checked id="calc-kit-conference-0"><label for="calc-kit-conference-0">Складные стулья и президиум</label><b class="z9"></b></li>
+<li class="z1"><input type="checkbox" checked id="calc-kit-conference-1"><label for="calc-kit-conference-1">Радиомикрофоны и пульт</label><b class="z9"></b></li>
+<li class="z1"><input type="checkbox" checked id="calc-kit-conference-2"><label for="calc-kit-conference-2">Кофе-брейк</label><b class="z9"></b></li>
 </ul>
-<div class="z12">
-<div class="z5">
-<span class="z44">Комплект целиком</span>
-<span class="z24">Цена по запросу</span>
-</div>
-<div style="display: flex; gap: 8px">
-<a href="izbrannoe.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 16px; border-radius: 10px; border: 2px solid #141414; text-decoration: none; font-weight: 700; font-size: 14px">Собрать под себя</a>
-<button type="button" aria-pressed="false" class="z7">В избранное</button>
-</div>
-</div>
+<div class="kit-end"><span>Цена по запросу</span><button class="kit-action" type="button">Добавить комплект в заявку</button></div>
+<div role="status"></div>
 </div>
 </article>
-
-<article class="z14">
+<article class="z14" id="calc-kit-winter" data-formats="Новый год">
 <div class="z33" aria-hidden="true">
 
 <div class="z30">
@@ -818,41 +639,15 @@ a{color:#141414}a:hover{color:#2F5BEA}
 </div>
 <p class="z26">Тематический декор, фан-казино, фуршет и сезонная фотозона.</p>
 <ul class="z22">
-
-<li class="z1">
-<span class="z4"><span class="z37" aria-hidden="true"></span><span class="z5"><a href="dekor.html" class="z8">Новогоднее оформление зала</a><span class="z11">Декор</span></span></span>
-<b class="z9">на весь зал</b>
-</li>
-
-<li class="z1">
-<span class="z4"><span class="z39" aria-hidden="true"></span><span class="z5"><a href="fan-kazino.html" class="z8">Фан-казино с крупье</a><span class="z11">Фан-казино</span></span></span>
-<b class="z9">4 стола с крупье</b>
-</li>
-
-<li class="z1">
-<span class="z4"><span class="z40" aria-hidden="true"></span><span class="z5"><a href="kejtering.html" class="z8">Фуршет и выездной бар</a><span class="z11">Кейтеринг</span></span></span>
-<b class="z9">1200 закусок</b>
-</li>
-
-<li class="z1">
-<span class="z4"><span class="z28" aria-hidden="true"></span><span class="z5"><a href="fotozony.html" class="z8">Новогодняя фотозона</a><span class="z11">Фотозоны</span></span></span>
-<b class="z9">1 шт</b>
-</li>
-
+<li class="z1"><input type="checkbox" checked id="calc-kit-winter-0"><label for="calc-kit-winter-0">Новогоднее оформление зала</label><b class="z9"></b></li>
+<li class="z1"><input type="checkbox" checked id="calc-kit-winter-1"><label for="calc-kit-winter-1">Фан-казино с крупье</label><b class="z9"></b></li>
+<li class="z1"><input type="checkbox" checked id="calc-kit-winter-2"><label for="calc-kit-winter-2">Фуршет и выездной бар</label><b class="z9"></b></li>
+<li class="z1"><input type="checkbox" checked id="calc-kit-winter-3"><label for="calc-kit-winter-3">Новогодняя фотозона</label><b class="z9"></b></li>
 </ul>
-<div class="z12">
-<div class="z5">
-<span class="z44">Комплект целиком</span>
-<span class="z24">Цена по запросу</span>
-</div>
-<div style="display: flex; gap: 8px">
-<a href="izbrannoe.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 16px; border-radius: 10px; border: 2px solid #141414; text-decoration: none; font-weight: 700; font-size: 14px">Собрать под себя</a>
-<button type="button" aria-pressed="false" class="z7">В избранное</button>
-</div>
-</div>
+<div class="kit-end"><span>Цена по запросу</span><button class="kit-action" type="button">Добавить комплект в заявку</button></div>
+<div role="status"></div>
 </div>
 </article>
-
 </div>
 </section>
 
@@ -864,13 +659,13 @@ a{color:#141414}a:hover{color:#2F5BEA}
 <div class="z27">
 <span style="width: 40px; height: 40px; border-radius: 8px; background: #E8553A; color: #141414; display: flex; align-items: center; justify-content: center; font-family: 'Unbounded', sans-serif; font-weight: 800">1</span>
 <div class="z47">Выберите комплект</div>
-<div class="z46">Под формат и число гостей. Пиксели сверху показывают, какие направления входят.</div>
+<div class="z46">Укажите формат и число гостей. Количество оборудования пересчитается автоматически.</div>
 </div>
 
 <div class="z27">
 <span style="width: 40px; height: 40px; border-radius: 8px; background: #2F5BEA; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: 'Unbounded', sans-serif; font-weight: 800">2</span>
 <div class="z47">Поменяйте состав</div>
-<div class="z46">Уберите лишнее или добавьте позиции из каталога — комплект останется комплектом.</div>
+<div class="z46">Снимите лишние галочки и добавьте комплект в заявку. Другие позиции можно выбрать в каталоге.</div>
 </div>
 
 <div class="z27">
@@ -900,27 +695,6 @@ a{color:#141414}a:hover{color:#2F5BEA}
 <a href="izbrannoe.html" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 12px; background: #F5B700; color: #141414; text-decoration: none; font-weight: 700">Описать задачу</a>
 </div>
 </section>
-
-
-<div style="position: sticky; bottom: 16px; z-index: 5; padding: 0 24px; display: flex; justify-content: center; pointer-events: none">
-<div role="status" style="pointer-events: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 12px 12px 12px 20px; border-radius: 16px; background: #141414; color: #FFFFFF; box-shadow: 0 10px 30px rgba(0,0,0,0.25)">
-<div style="display: flex; gap: 4px" aria-hidden="true">
-
-<span style="width: 14px; height: 14px; border-radius: 3px; background: #2F5BEA"></span>
-
-<span style="width: 14px; height: 14px; border-radius: 3px; background: #E8553A"></span>
-
-<span style="width: 14px; height: 14px; border-radius: 3px; background: #F07FB0"></span>
-
-<span style="width: 14px; height: 14px; border-radius: 3px; background: #12A36B"></span>
-
-<span style="width: 14px; height: 14px; border-radius: 3px; background: #A3C93A"></span>
-
-</div>
-<span style="font-weight: 700; font-size: 15px">В избранном: 1 комплект</span>
-<a href="izbrannoe.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 10px; background: #F5B700; color: #141414; text-decoration: none; font-weight: 700; font-size: 14px">К избранному →</a>
-</div>
-</div>
 
 
 <footer style="background: #141414; color: #A8A8A0; border-top: 1px solid #33332F">
@@ -953,4 +727,5 @@ document.addEventListener('click', function (e) {
   var g = e.target.closest('[data-goal]');
   if (g && window.ym && PK_METRIKA_ID) window.ym(PK_METRIKA_ID, 'reachGoal', g.getAttribute('data-goal'));
 });
-</script></body></html>
+</script><script defer src="assets/kits.js"></script>
+</body></html>
