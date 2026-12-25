@@ -7,7 +7,7 @@
   function save(a) { try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) {} paint(); }
   function has(id) { return load().some(function (x) { return x.id === id; }); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function getJSON(url, cb) { fetch(url).then(function (r) { return r.json(); }).then(cb).catch(function () {}); }
+  function getJSON(url, cb, fail) { fetch(url).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(cb).catch(function () { if (fail) fail(); }); }
 
   function fly() {
     var f = document.querySelector('.pk-fly'); if (!f) return;
@@ -48,8 +48,8 @@
       else { a.push(fromEl(b)); save(a); fly(); }
       return;
     }
-    var s = e.target.closest('[aria-label="Поиск по каталогу"]');
-    if (s) { e.preventDefault(); openSearch(); }
+    var s = e.target.closest('button[aria-label="Поиск по каталогу"], [data-pk-catalog-search]');
+    if (s) { e.preventDefault(); openSearch(s); }
   });
 
   // ---------------------------------------------------------------- раздел каталога
@@ -167,39 +167,81 @@
   }
 
   // ---------------------------------------------------------------- поиск
-  var idx = null, box = null;
-  function norm(s) { return s.toLowerCase().replace(/ё/g, 'е'); }
-  function openSearch() {
+  var idx = null, box = null, searchTrigger = null;
+  function norm(s) { return String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/[^а-яa-z0-9]+/g, ' ').trim(); }
+  function keyboard(s) {
+    var from = "qwertyuiop[]asdfghjkl;'zxcvbnm,.", to = 'йцукенгшщзхъфывапролджэячсмитьбю';
+    return s.toLowerCase().split('').map(function (c) { var i = from.indexOf(c); return i < 0 ? c : to[i]; }).join('');
+  }
+  function token(s) {
+    if (/^стуль/.test(s)) return 'стул';
+    if (/^шат(?:ер|р)/.test(s)) return 'шат';
+    if (s === 'вр') return 'vr';
+    if (/^диван/.test(s)) return 'диван';
+    return s;
+  }
+  function searchRows(q) {
+    var query = norm(q), words = query.split(/\s+/).filter(Boolean).map(token);
+    function rank(row) {
+      var name = norm(row[1]), category = norm(row[2]), n = name.split(' ').map(token).join(' '), d = category.split(' ').map(token).join(' ');
+      if (!words.every(function (w) { return n.includes(w) || d.includes(w); })) return -1;
+      return (name === query ? 100 : 0) + (name.indexOf(query) === 0 ? 35 : 0) + words.reduce(function (score, w) {
+        return score + (n.split(' ').includes(w) ? 15 : n.includes(w) ? 7 : 1);
+      }, 0);
+    }
+    return idx.map(function (row, i) { return { row: row, score: rank(row), order: i }; }).filter(function (x) { return x.score >= 0; })
+      .sort(function (a, b) { return b.score - a.score || a.order - b.order; }).map(function (x) { return x.row; });
+  }
+  function closeSearch() {
+    if (!box || box.hidden) return;
+    box.hidden = true;
+    if (searchTrigger) { searchTrigger.setAttribute('aria-expanded', 'false'); searchTrigger.focus(); }
+  }
+  function openSearch(trigger) {
+    searchTrigger = trigger;
     if (!box) {
       box = document.createElement('div');
-      box.className = 'pc-search'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Поиск по каталогу');
-      box.innerHTML = '<div class="pc-search__box"><div class="pc-search__bar"><input type="search" placeholder="Что ищем? Шатёр, стулья, рулетка…" aria-label="Поиск"><button type="button" aria-label="Закрыть">✕</button></div><div class="pc-search__list"><div class="pc-search__hint">Загружаем каталог…</div></div></div>';
+      box.className = 'pc-search'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Поиск по каталогу'); box.setAttribute('aria-modal', 'true');
+      box.innerHTML = '<div class="pc-search__box"><div class="pc-search__bar"><input type="search" placeholder="Что ищем? Шатёр, стулья, рулетка…" aria-label="Поиск"><button type="button" aria-label="Закрыть">✕</button></div><div class="pc-search__list" aria-live="polite"><div class="pc-search__hint">Загружаем каталог…</div></div></div>';
       document.body.appendChild(box);
       var inp = box.querySelector('input'), out = box.querySelector('.pc-search__list');
       function run() {
         if (!idx) return;
-        var w = norm(inp.value).split(/\s+/).filter(Boolean);
-        if (!w.length) { out.innerHTML = '<div class="pc-search__hint">В каталоге ' + idx.length + ' позиций. Начните печатать название.</div>'; return; }
-        var res = [];
-        for (var i = 0; i < idx.length && res.length < 40; i++) {
-          var n = idx[i]._n || (idx[i]._n = norm(idx[i][1]));
-          if (w.every(function (x) { return n.indexOf(x) > -1; })) res.push(idx[i]);
+        var q = inp.value.trim();
+        if (!norm(q)) { out.innerHTML = '<div class="pc-search__hint">В каталоге ' + idx.length + ' позиций. Введите название или направление.</div>'; return; }
+        var res = searchRows(q), corrected = '';
+        if (!res.length && /^[a-z\s\[\];,.'0-9]+$/i.test(q)) {
+          corrected = keyboard(q); if (norm(corrected)) res = searchRows(corrected);
         }
-        out.innerHTML = res.length ? res.map(function (r) {
+        out.innerHTML = res.length ? '<div class="pc-search__hint">' + (corrected ? 'Ищем: ' + esc(corrected) + ' · ' : '') + 'Найдено: ' + res.length + (res.length > 40 ? ' · показаны первые 40, уточните запрос' : '') + '</div>' + res.slice(0, 40).map(function (r) {
           return '<a class="pc-hit" href="' + esc(r[4]) + '"><img src="' + esc(r[3]) + '" alt="" loading="lazy"><span><b>' + esc(r[1]) + '</b><span>' + esc(r[2]) + ' · ' + esc(r[5]) + '</span></span></a>';
         }).join('') : '<div class="pc-search__hint">Ничего не нашли. Попробуйте другое слово или <a href="izbrannoe.html">оставьте заявку</a> — подберём сами.</div>';
       }
+      function fetchIndex() {
+        out.innerHTML = '<div class="pc-search__hint">Загружаем каталог…</div>';
+        getJSON('assets/data/search.json', function (d) { idx = d; run(); }, function () {
+          out.innerHTML = '<div class="pc-search__hint">Не удалось загрузить каталог. <button type="button" data-pk-search-retry>Повторить</button> или <a href="index.html#catalog">открыть каталог</a>.</div>';
+        });
+      }
       inp.addEventListener('input', run);
       inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { var h = out.querySelector('.pc-hit'); if (h) location.href = h.href; } });
-      box.addEventListener('click', function (e) { if (e.target === box || e.target.closest('[aria-label="Закрыть"]')) box.hidden = true; });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box) box.hidden = true; });
-      getJSON('assets/data/search.json', function (d) { idx = d; run(); });
+      box.addEventListener('click', function (e) { if (e.target === box || e.target.closest('[aria-label="Закрыть"]')) closeSearch(); if (e.target.closest('[data-pk-search-retry]')) fetchIndex(); });
+      document.addEventListener('keydown', function (e) {
+        if (box.hidden) return;
+        if (e.key === 'Escape') closeSearch();
+        if (e.key === 'Tab') {
+          var focusable = box.querySelectorAll('input,button,a[href]'), first = focusable[0], last = focusable[focusable.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+      });
+      fetchIndex();
     }
     box.hidden = false;
+    trigger.setAttribute('aria-expanded', 'true');
     box.querySelector('input').focus();
   }
 
-  // ---------------------------------------------------------------- избранное и заявка
   function plur(n, a, b, c) { var x = n % 10, y = n % 100; return x === 1 && y !== 11 ? a : x >= 2 && x <= 4 && (y < 12 || y > 14) ? b : c; }
   function renderFavs() {
     var a = load(), wrap = document.querySelector('[data-pc-favs]'), sum = document.querySelector('[data-pc-favsum]');
@@ -216,6 +258,140 @@
     if (window.pcMsg) window.pcMsg();
   }
 
+  function contactFields(name, tel) {
+    var fields = [name, tel];
+    fields.forEach(function (field) {
+      field.required = true;
+      var error = document.createElement('span');
+      error.className = 'pc-field-error';
+      error.id = 'pc-error-' + field.type;
+      error.setAttribute('role', 'alert');
+      field.after(error);
+      field.setAttribute('aria-describedby', error.id);
+      field.addEventListener('input', function () {
+        field.setAttribute('aria-invalid', 'false');
+        error.textContent = '';
+      });
+    });
+    return function () {
+      var phone = tel.value.trim();
+      var validPhone = /^\+?[\d ()-]+$/.test(phone) && /^\d{10,15}$/.test(phone.replace(/\D/g, ''));
+      var errors = [name.value.trim() ? '' : 'Введите имя', validPhone ? '' : 'Проверьте телефон. Нужны от 10 до 15 цифр.'];
+      fields.forEach(function (field, i) {
+        field.setAttribute('aria-invalid', String(!!errors[i]));
+        document.getElementById('pc-error-' + field.type).textContent = errors[i];
+      });
+      var first = errors.findIndex(Boolean);
+      if (first >= 0) fields[first].focus();
+      return first < 0;
+    };
+  }
+
+  function copyText(text, done, failed) {
+    if (!navigator.clipboard || !navigator.clipboard.writeText) return failed();
+    navigator.clipboard.writeText(text).then(done, failed);
+  }
+
+  function preview(text, telegram) {
+    var dialog = document.createElement('dialog');
+    dialog.className = 'pc-draft';
+    dialog.setAttribute('aria-labelledby', 'pc-draft-heading');
+    dialog.innerHTML = '<h2 id="pc-draft-heading">Проверьте заявку</h2>' +
+      '<p>Заявка ещё не отправлена. Откройте WhatsApp и нажмите «Отправить» в чате.</p>' +
+      '<textarea readonly aria-label="Черновик заявки"></textarea>' +
+      '<a target="_blank" rel="noopener noreferrer">Открыть WhatsApp ↗</a>' +
+      '<button type="button" class="pc-copy">Скопировать заявку</button>' +
+      '<p role="status">Если WhatsApp не открылся, скопируйте текст и отправьте его менеджеру вручную.</p>' +
+      '<button type="button" class="pc-edit">Вернуться к форме</button>';
+    var area = dialog.querySelector('textarea'), status = dialog.querySelector('[role=status]');
+    area.value = text;
+    dialog.querySelector('a').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text);
+    if (telegram) {
+      dialog.querySelector('p').textContent = 'Скопируйте заявку, откройте Telegram и отправьте текст менеджеру в чате.';
+      dialog.querySelector('a').href = 'https://t.me/+' + WA;
+      dialog.querySelector('a').textContent = 'Открыть Telegram ↗';
+      status.textContent = 'Текст нужно вставить в чат вручную.';
+      dialog.querySelector('a').before(dialog.querySelector('.pc-copy'));
+    }
+    dialog.querySelector('.pc-copy').onclick = function () {
+      copyText(text, function () { status.textContent = 'Текст скопирован. Вставьте его в чат с менеджером.'; },
+        function () { area.focus(); area.select(); status.textContent = 'Текст выделен. Выберите «Копировать» в меню устройства.'; });
+    };
+    dialog.querySelector('.pc-edit').onclick = function () { dialog.close(); };
+    dialog.onclose = function () { dialog.remove(); };
+    document.body.appendChild(dialog);
+    dialog.showModal();
+  }
+
+  var quick = document.querySelector('#form');
+  if (quick && quick.querySelector('input[type=tel]')) {
+    var client = quick.querySelector('input[type=text]'), phone = quick.querySelector('input[type=tel]');
+    var validateQuick = contactFields(client, phone);
+    var prepare = quick.querySelector('button');
+    prepare.textContent = 'Подготовить заявку';
+    prepare.onclick = function () {
+      if (!validateQuick()) return;
+      preview(['Заявка с сайта Прокатеки', 'Нужен расчёт — ' + document.querySelector('h1').textContent.trim(),
+        'Имя: ' + client.value.trim(), 'Телефон: ' + phone.value.trim()].join('\n'));
+    };
+    quick.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && !e.isComposing && e.target.matches('input')) {
+        e.preventDefault();
+        prepare.click();
+      }
+    });
+  }
+
+  var questions = [
+    ['Формат', 'Какое событие планируете?', ['Корпоратив', 'Свадьба', 'День рождения', 'Выпускной', 'Детский праздник', 'Конференция', 'Другое']],
+    ['Гостей', 'Сколько будет гостей?', ['до 30', '30–80', '80–150', '150–300', 'больше 300']],
+    ['Где пройдёт', 'Где пройдёт событие?', ['В помещении', 'На улице', 'Пока не знаем']],
+    ['Бюджет', 'На какой бюджет ориентируетесь?', ['до 150 тыс. ₽', '150–400 тыс. ₽', '400 тыс. – 1 млн ₽', 'больше 1 млн ₽', 'Пока не знаем']]
+  ];
+  var question = document.getElementById('pc-question');
+  if (question) {
+    var steps = document.getElementById('pc-steps'), choices = question.nextElementSibling;
+    var previous = document.getElementById('pc-previous'), proceed = document.getElementById('pc-continue');
+    var answers = [], step = 0;
+    function renderStep(focus) {
+      var review = step === questions.length, current = questions[step];
+      steps.setAttribute('aria-label', 'Шаг ' + (step + 1) + ' из 5');
+      steps.nextElementSibling.textContent = (step + 1) + ' / 5';
+      Array.from(steps.children).forEach(function (bar, i) { bar.style.background = i <= step ? '#F5B700' : '#55554F'; });
+      question.textContent = review ? 'Проверьте ответы' : current[1];
+      choices.setAttribute('aria-label', question.textContent);
+      choices.replaceChildren();
+      (review ? questions : current[2]).forEach(function (entry, i) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'z3';
+        if (review) {
+          btn.textContent = entry[0] + ' · ' + entry[2][answers[i]] + ' ✎';
+          btn.onclick = function () { step = i; renderStep(true); };
+        } else {
+          btn.setAttribute('aria-pressed', String(answers[step] === i));
+          btn.innerHTML = '<span class="z6" aria-hidden="true"></span>';
+          btn.append(entry);
+          btn.onclick = function () {
+            answers[step] = i;
+            step = answers.length === questions.length ? questions.length : step + 1;
+            renderStep(true);
+          };
+        }
+        choices.append(btn);
+      });
+      previous.style.visibility = step ? 'visible' : 'hidden';
+      proceed.hidden = !review;
+      if (review) proceed.href = 'izbrannoe.html#pick=' + answers.join('.');
+      if (focus) {
+        question.focus({preventScroll:true});
+        question.scrollIntoView({block:'nearest'});
+      }
+    }
+    previous.onclick = function () { if (step) { step--; renderStep(true); } };
+    renderStep(false);
+  }
+
   var favs = document.querySelector('[data-pc-favs]');
   if (favs) {
     var groups = [].slice.call(document.querySelectorAll('[role="group"][aria-label]'));
@@ -223,6 +399,18 @@
     var cOn = on ? on.className : '', cOff = off ? off.className : '';
     function press(b, v) { b.setAttribute('aria-pressed', v ? 'true' : 'false'); b.className = v ? cOn : cOff; }
     groups.forEach(function (g) { g.querySelectorAll('[aria-pressed]').forEach(function (b) { press(b, false); }); });
+    if (/^#pick=\d\.\d\.\d\.\d$/.test(location.hash)) {
+      var picked = location.hash.slice(6).split('.');
+      questions.forEach(function (q, i) {
+        var group = groups.find(function (g) { return g.getAttribute('aria-label') === q[0]; });
+        if (!group) return;
+        var selected = Array.from(group.querySelectorAll('button')).find(function (b) {
+          return b.textContent.trim().replace(/\s+/g, ' ') === q[2][picked[i]];
+        });
+        if (selected) press(selected, true);
+      });
+      history.replaceState(null, '', location.pathname + location.search);
+    }
     function val(g) { return [].map.call(g.querySelectorAll('[aria-pressed="true"]'), function (b) { return b.textContent.trim(); }).join(', '); }
     function gv(name) { var g = groups.filter(function (x) { return x.getAttribute('aria-label') === name; })[0]; return g ? val(g) : ''; }
     function field(label) {
@@ -230,9 +418,25 @@
       return l ? l.querySelector('input,textarea') : null;
     }
     var F = { date: field('Дата'), dur: field('Длительность'), addr: field('Адрес'), wish: field('Пожелания'), name: field('Имя'), tel: field('Телефон'), mail: field('Почта') };
-    var box = document.querySelector('[aria-label="Текст сообщения"]');
+    var messageBox = document.querySelector('[aria-label="Текст сообщения"]');
+    var validateContacts = contactFields(F.name, F.tel);
     var progress = [].filter.call(document.querySelectorAll('div'), function (x) { return /^Заполнено: \d+ из \d+$/.test(x.textContent.trim()); })[0];
     function v(el) { return el && el.value ? el.value.trim() : ''; }
+    var directionNames = { 'interaktivy':'Интерактивы','arenda-mebeli':'Мебель','fan-kazino':'Фан-казино','kejtering':'Кейтеринг','arenda-shatrov':'Шатры','dekor':'Декор','master-klassy':'Мастер-классы','fotozony':'Фотозоны','zvuk-i-scena':'Звук и сцена','kvizy':'Квизы и тимбилдинг' };
+    var requestedDirs = Array.from(new Set((new URLSearchParams(location.search).get('directions') || '').split(','))).filter(function (d) { return Object.prototype.hasOwnProperty.call(directionNames, d); });
+    if (requestedDirs.length) {
+      var selection = document.createElement('div');
+      selection.className = 'pk-selected-directions';
+      var title = document.createElement('strong');
+      title.textContent = 'Выбрано на главной: ' + requestedDirs.map(function (d) { return directionNames[d]; }).join(', ');
+      var clear = document.createElement('button');
+      clear.type = 'button'; clear.textContent = 'Очистить направления';
+      clear.addEventListener('click', function () {
+        requestedDirs = []; selection.remove();
+        var url = new URL(location.href); url.searchParams.delete('directions'); history.replaceState(null, '', url.href); msg();
+      });
+      selection.append(title, clear); favs.before(selection);
+    }
     function msg() {
       var L = ['Заявка с сайта Прокатеки'];
       if (v(F.name) || v(F.tel)) L.push('Имя: ' + v(F.name) + (v(F.tel) ? ' · ' + v(F.tel) : '') + (v(F.mail) ? ' · ' + v(F.mail) : ''));
@@ -243,12 +447,13 @@
       if (pl.length) L.push('Площадка: ' + pl.join(' · '));
       if (gv('Бюджет')) L.push('Бюджет: ' + gv('Бюджет'));
       if (gv('Что важно')) L.push('Важно: ' + gv('Что важно'));
+      if (requestedDirs.length) L.push('Направления: ' + requestedDirs.map(function (d) { return directionNames[d]; }).join(', '));
       if (v(F.wish)) L.push('Пожелания: ' + v(F.wish));
       var a = load();
       if (a.length) { L.push('', 'Примерный список:'); a.forEach(function (x) { L.push('— ' + x.d + ': ' + x.n + (x.s ? ' (' + x.s + ')' : '') + (/гостей$/.test(x.s || '') ? '' : ' ≈ ' + (x.q || 1) + ' шт') + (x.t ? ', ' + x.t.split('-').reverse().join('.') : '')); }); }
       try { var src = JSON.parse(localStorage.getItem('pk-src') || 'null'); if (src) L.push('', 'Источник: ' + Object.keys(src).map(function (k) { return k + '=' + src[k]; }).join(' · ')); } catch (e) {}
       var t = L.join('\n');
-      if (box) box.textContent = t;
+      if (messageBox) messageBox.textContent = t;
       document.querySelectorAll('aside a[data-goal="contact_wa"]').forEach(function (x) { x.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t); });
       if (progress) {
         var filled = groups.filter(function (g) { return val(g); }).length;
@@ -257,7 +462,13 @@
       return t;
     }
     window.pcMsg = msg;
-    function copy(t) { try { navigator.clipboard.writeText(t); } catch (e) {} }
+    function copy(t, button) {
+      copyText(t, function () {
+        var old = button.textContent;
+        button.textContent = 'Скопировано';
+        setTimeout(function () { button.textContent = old; }, 1500);
+      }, function () { window.prompt('Скопируйте текст вручную', t); });
+    }
     var multi = { 'Что важно': 1 };
     document.addEventListener('click', function (e) {
       var d = e.target.closest('[data-pc-del]');
@@ -271,32 +482,54 @@
       var btn = e.target.closest('button');
       if (!btn) return;
       var t = btn.textContent.trim();
-      if (t === 'Скопировать текст') { copy(msg()); btn.textContent = 'Скопировано'; setTimeout(function () { btn.textContent = 'Скопировать текст'; }, 1500); }
+      if (t === 'Скопировать текст') copy(msg(), btn);
       if (t === 'Поделиться подборкой') {
-        var url = location.href.split('#')[0] + '#fav=' + load().map(function (x) { return x.id + '.' + (x.q || 1); }).join(',');
-        if (navigator.share) navigator.share({ title: 'Подборка Прокатеки', url: url }).catch(function () {}); else { copy(url); btn.textContent = 'Ссылка скопирована'; }
+        var selection = load().map(function (x) { return [x.id, x.q || 1, x.s || '', x.t || '']; });
+        if (!selection.length) { btn.textContent = 'Сначала добавьте товары'; setTimeout(function () { btn.textContent = t; }, 2000); return; }
+        var url = location.origin + location.pathname + '#fav2=' + encodeURIComponent(JSON.stringify(selection));
+        if (navigator.share) navigator.share({ title: 'Подборка Прокатеки', url: url }).catch(function () {}); else copy(url, btn);
       }
-      if (t === 'Отправить заявку') {
-        var bad = false;
-        [F.name, F.tel].forEach(function (x) { if (x) { var ok = x === F.tel ? v(x).replace(/\D/g, '').length >= 10 : !!v(x); x.setAttribute('aria-invalid', ok ? 'false' : 'true'); if (!ok) bad = true; } });
-        if (bad) { (v(F.name) ? F.tel : F.name).focus(); return; }
-        if (window.ym && window.PK_YM) ym(window.PK_YM, 'reachGoal', 'lead_send');
-        window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(msg()), '_blank');
-        location.href = 'spasibo.html';
-      }
+      if (btn.matches('[data-pc-prepare]') && validateContacts()) preview(msg(), gv('Где удобнее ответить') === 'Telegram');
     });
-    document.querySelectorAll('aside a[data-goal="contact_tg"]').forEach(function (x) { x.addEventListener('click', function () { copy(msg()); }); });
-    Object.keys(F).forEach(function (k) { if (F[k]) F[k].addEventListener('input', msg); });
-    var sh = /#fav=([\d.,]+)/.exec(location.hash);
-    if (sh) getJSON('assets/data/search.json', function (d) {
-      var by = {}; d.forEach(function (r) { by[r[0]] = r; });
-      var a = load();
-      sh[1].split(',').forEach(function (p) {
-        var s = p.split('.'), r = by[s[0]];
-        if (r && !a.some(function (x) { return x.id === r[0]; })) a.push({ id: r[0], n: r[1], d: r[2], p: r[3], u: r[4], q: parseInt(s[1], 10) || 1 });
+    document.querySelectorAll('aside a[data-goal="contact_tg"]').forEach(function (x) {
+      x.addEventListener('click', function () {
+        copyText(msg(), function () {}, function () { messageBox.scrollIntoView({block:'center'}); });
       });
-      save(a); try { history.replaceState(null, '', location.pathname); } catch (e) {}
     });
+    Object.keys(F).forEach(function (k) { if (F[k]) F[k].addEventListener('input', msg); });
+    function importSelection() {
+      var hash = location.hash;
+      if (!/^#fav2?=/.test(hash)) return;
+      var notice = document.createElement('p');
+      notice.setAttribute('role', 'status');
+      favs.before(notice);
+      var rows;
+      try {
+        rows = hash.startsWith('#fav2=') ? JSON.parse(decodeURIComponent(hash.slice(6))) :
+          hash.slice(5).split(',').map(function (part) { return part.split('.'); });
+        if (!Array.isArray(rows) || !rows.length) throw Error();
+      } catch (e) { notice.textContent = 'Ссылка на подборку повреждена.'; return; }
+      notice.textContent = 'Загружаем подборку…';
+      fetch('assets/data/search.json').then(function (res) { return res.json(); }).then(function (data) {
+        var by = new Map(data.map(function (r) { return [r[0], r]; }));
+        var a = load(), original = a.length, skipped = 0;
+        var ids = new Set(a.map(function (x) { return x.id; }));
+        rows.forEach(function (row) {
+          if (!Array.isArray(row) || !by.has(row[0])) { skipped++; return; }
+          var r = by.get(row[0]), q = Number(row[1] || 1);
+          if (ids.has(r[0])) return;
+          var option = typeof row[2] === 'string' ? row[2].replace(/[\r\n]/g, ' ').slice(0, 300) : '';
+          var date = typeof row[3] === 'string' && /^\d{4}-\d\d-\d\d$/.test(row[3]) ? row[3] : '';
+          a.push({ id: r[0], n: r[1], d: r[2], p: r[3], u: r[4], q: Number.isSafeInteger(q) && q > 0 ? q : 1, s: option, t: date });
+          ids.add(r[0]);
+        });
+        save(a);
+        notice.textContent = 'Добавлено позиций: ' + (a.length - original) + '. Уже выбранные товары сохранены.' +
+          (skipped ? ' Не найдены в каталоге: ' + skipped + '.' : '');
+        history.replaceState(null, '', location.pathname + location.search);
+      }).catch(function () { notice.textContent = 'Не удалось загрузить подборку. Обновите страницу.'; });
+    }
+    importSelection();
   }
 
   paint();

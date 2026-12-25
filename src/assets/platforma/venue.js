@@ -9,17 +9,43 @@
   }
   film.addEventListener('play', syncPlay);
   film.addEventListener('pause', syncPlay);
-  const play = () => film.play().catch(syncPlay);
-  control.onclick = () => film.paused ? play() : film.pause();
+  let wantsPlay = !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData;
+  let inView = !('IntersectionObserver' in window);
+  function updatePlayback() {
+    if (!wantsPlay || !inView || document.hidden) {
+      film.pause();
+    } else if (film.paused) {
+      film.play().catch(syncPlay);
+    }
+  }
+  control.onclick = () => {
+    wantsPlay = film.paused;
+    updatePlayback();
+  };
   syncPlay();
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) play();
+  document.addEventListener('visibilitychange', updatePlayback);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      updatePlayback();
+    }).observe(film);
+  } else {
+    updatePlayback();
+  }
 
   const map = document.querySelector('.pk-vmap');
   const buttons = [...map.querySelectorAll('button')];
   const photoBox = document.querySelector('#pk-info .pk-media');
   const photo = photoBox.querySelector('img');
   const count = photoBox.querySelector('output');
-  const [back, next] = photoBox.querySelectorAll('button');
+  const [expand, back, next] = photoBox.querySelectorAll('button');
+  const viewer = document.querySelector('#pk-viewer');
+  const large = viewer.querySelector('img');
+  const caption = viewer.querySelector('span');
+  const previousLarge = back.cloneNode(true);
+  const nextLarge = next.cloneNode(true);
+  caption.before(previousLarge);
+  caption.after(nextLarge);
   const [heading, facts, description, tags] = photoBox.nextElementSibling.children;
   const [badge, title] = heading.children;
   const zones = [
@@ -66,6 +92,25 @@
     }
   ];
   let active = 0, index = 0;
+  function updateViewer() {
+    large.src = photo.src;
+    large.alt = caption.textContent = photo.alt;
+    viewer.querySelector('strong').textContent = title.textContent;
+    viewer.querySelector('output').textContent = count.hidden ? '' : count.textContent;
+    previousLarge.hidden = nextLarge.hidden = count.hidden;
+  }
+  if (viewer.showModal) {
+    expand.hidden = false;
+    expand.onclick = () => {
+      updateViewer();
+      viewer.showModal();
+    };
+    viewer.querySelector('header button').onclick = () => viewer.close();
+    viewer.addEventListener('close', () => expand.focus({preventScroll:true}));
+    photo.onclick = event => {
+      if (!viewer.open && !dragged && (!event.pointerType || event.pointerType === 'mouse')) expand.click();
+    };
+  }
   function showPhoto(n) {
     const photos = zones[active].photos;
     index = (n + photos.length) % photos.length;
@@ -73,10 +118,42 @@
     photo.src = 'assets/platforma/' + file + '.webp';
     photo.alt = alt;
     count.hidden = back.hidden = next.hidden = photos.length < 2;
+    photoBox.tabIndex = photos.length > 1 ? 0 : -1;
     count.textContent = (index + 1) + ' / ' + photos.length;
+    if (viewer.open) updateViewer();
   }
-  back.onclick = () => showPhoto(index - 1);
-  next.onclick = () => showPhoto(index + 1);
+  back.onclick = previousLarge.onclick = () => showPhoto(index - 1);
+  next.onclick = nextLarge.onclick = () => showPhoto(index + 1);
+  function onArrow(event) {
+    if (event.altKey || event.ctrlKey || event.metaKey || zones[active].photos.length < 2) return;
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    showPhoto(index + (event.key === 'ArrowRight' ? 1 : -1));
+  }
+  photoBox.addEventListener('keydown', onArrow);
+  viewer.addEventListener('keydown', onArrow);
+  let swipe, dragged = false;
+  function startSwipe(event) {
+    dragged = false;
+    if (event.pointerType === 'mouse') return;
+    swipe = event.isPrimary ? { id: event.pointerId, x: event.clientX, y: event.clientY } : null;
+  }
+  function endSwipe(event) {
+    if (swipe?.id !== event.pointerId) return;
+    const dx = event.clientX - swipe.x;
+    const dy = event.clientY - swipe.y;
+    swipe = null;
+    dragged = Math.hypot(dx, dy) > 10;
+    if (!dragged && event.currentTarget === photo) expand.click();
+    if (zones[active].photos.length > 1 && Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      showPhoto(index + (dx < 0 ? 1 : -1));
+    }
+  }
+  for (const image of [photo, large]) {
+    image.addEventListener('pointerdown', startSwipe);
+    image.addEventListener('pointercancel', () => { swipe = null; });
+    image.addEventListener('pointerup', endSwipe);
+  }
   buttons.forEach((button, i) => {
     button.setAttribute('aria-controls', 'pk-info');
     button.onclick = () => {

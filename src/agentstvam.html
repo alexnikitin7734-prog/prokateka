@@ -297,7 +297,7 @@ input,textarea{font-family:'Manrope',system-ui,sans-serif}
 <p style="margin: 0; font-size: 19px; line-height: 1.5; color: #D6D6D0; max-width: 600px">Девять направлений на одном складе — один подрядчик вместо пяти. Работаем по договору, отвечаем на ТЗ за 15 минут и возим по всей России.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 10px; padding-top: 4px">
 <a href="#agency-brief" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 12px; background: #F5B700; color: #141414; text-decoration: none; font-weight: 700; font-size: 16px">Прислать ТЗ</a>
-<button type="button" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 12px; border: 2px solid #FFFFFF; background: transparent; color: #FFFFFF; font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 16px; cursor: pointer">Запросить прайс</button>
+<a type="button" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 12px; border: 2px solid #FFFFFF; background: transparent; color: #FFFFFF; font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 16px; cursor: pointer" href="#agency-brief" data-pk-price>Запросить прайс</a>
 </div>
 </div>
 <div style="flex: 0 1 360px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
@@ -498,70 +498,36 @@ input,textarea{font-family:'Manrope',system-ui,sans-serif}
 </section>
 
 <section style="max-width: 1240px; margin: 0 auto; padding: 0 24px 48px"><a href="brending.html" class="pk-lift" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 24px; border-radius: 16px; background: #141414; color: #FFFFFF; text-decoration: none; box-shadow: 6px 6px 0 #F5B700"><span style="display: flex; flex-direction: column; gap: 4px"><b style="font-size: 18px">Покажите клиенту событие в его цветах</b><span style="font-size: 15px; color: #D6D6D0">Название и фирменные цвета — фишки, сукно, пресс-стена, неон и табло квиза.</span></span><span style="font-weight: 800; font-size: 15px; color: #F5B700">Примерить бренд →</span></a></section>
-<section id="agency-brief" style="background: #FFFFFF; border-top: 1px solid #E2E2DC; border-bottom: 1px solid #E2E2DC">
-<div style="max-width: 1240px; margin: 0 auto; padding: 64px 24px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
-<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
-<h2 class="u3">Пришлите ТЗ</h2>
-<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #45453F">Можно ссылкой на документ или коротко своими словами. Ответим за 15 минут в рабочее время (с 9:00 до 22:00).</p>
-<div style="display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: 14px; background: #F7F7F4; border: 1px solid #E2E2DC">
-
-<div class="z17"><span style="width: 12px; height: 12px; border-radius: 3px; background: #12A36B" aria-hidden="true"></span>Договор и закрывающие документы</div>
-
-<div class="z17"><span style="width: 12px; height: 12px; border-radius: 3px; background: #F5B700" aria-hidden="true"></span>Прайс для агентств — по запросу</div>
-
-<div class="z17"><span style="width: 12px; height: 12px; border-radius: 3px; background: #23B5D3" aria-hidden="true"></span>Презентация и фото оборудования</div>
-
-<div class="z17"><span style="width: 12px; height: 12px; border-radius: 3px; background: #7A4FE0" aria-hidden="true"></span>Технические характеристики и райдеры</div>
-
-</div>
-</div>
-<div style="flex: 1.3 1 520px; min-width: 0">
-
-<div style="display: flex; flex-direction: column; gap: 14px">
-<div class="pk-g2" style="display: grid; gap: 12px">
-<label class="u2">Агентство<input type="text" autocomplete="organization" class="u1"></label>
-<label class="u2">Контактное лицо<input type="text" autocomplete="name" class="u1"></label>
-<label class="u2">Телефон<input type="tel" autocomplete="tel" placeholder="+7" class="u1"></label>
-<label class="u2">Почта<input type="email" autocomplete="email" class="u1"></label>
-<label class="u2">Дата события<input type="date" class="u1"></label>
-<label class="u2">Город<input type="text" placeholder="Москва, Казань, Сочи…" class="u1"></label>
-</div>
-<div style="display: flex; flex-direction: column; gap: 8px">
-<div style="font-weight: 700; font-size: 15px">Что нужно</div>
-<div style="display: flex; flex-wrap: wrap; gap: 8px" role="group" aria-label="Что нужно">
-
-<button type="button" aria-pressed="true" class="z14"><span style="width: 10px; height: 10px; border-radius: 2px; background: #12A36B" aria-hidden="true"></span>Интерактивы</button>
-
-<button type="button" aria-pressed="false" class="z3"><span style="width: 10px; height: 10px; border-radius: 2px; background: #E8553A" aria-hidden="true"></span>Мебель</button>
-
-<button type="button" aria-pressed="true" class="z14"><span style="width: 10px; height: 10px; border-radius: 2px; background: #23B5D3" aria-hidden="true"></span>Фан-казино</button>
-
-<button type="button" aria-pressed="false" class="z3"><span style="width: 10px; height: 10px; border-radius: 2px; background: #1F1F1F" aria-hidden="true"></span>Кейтеринг</button>
-
-<button type="button" aria-pressed="false" class="z3"><span style="width: 10px; height: 10px; border-radius: 2px; background: #2F5BEA" aria-hidden="true"></span>Шатры</button>
-
-<button type="button" aria-pressed="false" class="z3"><span style="width: 10px; height: 10px; border-radius: 2px; background: #F07FB0" aria-hidden="true"></span>Декор</button>
-
-<button type="button" aria-pressed="false" class="z3"><span style="width: 10px; height: 10px; border-radius: 2px; background: #7A4FE0" aria-hidden="true"></span>Мастер-классы</button>
-
-<button type="button" aria-pressed="false" class="z3"><span style="width: 10px; height: 10px; border-radius: 2px; background: #A3C93A" aria-hidden="true"></span>Фотозоны</button>
-
-<button type="button" aria-pressed="false" class="z3"><span style="width: 10px; height: 10px; border-radius: 2px; background: #F5B700" aria-hidden="true"></span>Звук и сцена</button>
-
-<button type="button" aria-pressed="false" class="z3"><span style="width: 10px; height: 10px; border-radius: 2px; background: #B5179E" aria-hidden="true"></span>Квизы</button>
-
-</div>
-</div>
-<label class="u2">Ссылка на ТЗ или описание<textarea rows="4" placeholder="Формат, число гостей, площадка, бюджет, что важно заказчику" style="padding: 12px; border-radius: 10px; border: 1px solid #C9C9C2; background: #FFFFFF; font-size: 16px; color: #141414; resize: vertical; font-family: 'Manrope', sans-serif"></textarea></label>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px">
-<button type="button" style="min-height: 56px; padding: 0 28px; border-radius: 12px; border: 0; background: #F5B700; color: #141414; font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 17px; cursor: pointer">Отправить ТЗ</button>
-<span style="flex: 1 1 240px; font-size: 13px; line-height: 1.5; color: #45453F">Нажимая кнопку, вы соглашаетесь на обработку персональных данных по <a href="politika-konfidencialnosti.html" style="color: inherit">политике конфиденциальности</a>.</span>
-</div>
-</div>
-
-
-</div>
-</div>
+<section id="agency-brief" class="pk-agency-section">
+  <div class="pk-agency-inner">
+    <h2>Пришлите ТЗ</h2>
+    <p>Можно ссылкой на документ или коротко своими словами. Ответим за 15 минут с 9:00 до 22:00.</p>
+    <form class="pk-agency-form" data-pk-agency>
+      <div class="pk-agency-fields">
+        <label>Агентство<input name="agency" autocomplete="organization"></label>
+        <label>Имя *<input name="name" autocomplete="name" required></label>
+        <label>Телефон *<input name="phone" type="tel" autocomplete="tel" required></label>
+        <label>Почта<input name="email" type="email" autocomplete="email"></label>
+        <label>Дата мероприятия<input name="date" type="date"></label>
+        <label>Город<input name="city" autocomplete="address-level2"></label>
+      </div>
+      <fieldset><legend>Какие направления нужны?</legend><div class="pk-directions"><button type="button" class="pk-direction" data-pk-agency-dir="interaktivy" aria-pressed="false" style="--direction:#12A36B"><i aria-hidden="true"></i>Интерактивы</button>
+<button type="button" class="pk-direction" data-pk-agency-dir="arenda-mebeli" aria-pressed="false" style="--direction:#E8553A"><i aria-hidden="true"></i>Мебель</button>
+<button type="button" class="pk-direction" data-pk-agency-dir="fan-kazino" aria-pressed="false" style="--direction:#23B5D3"><i aria-hidden="true"></i>Фан-казино</button>
+<button type="button" class="pk-direction" data-pk-agency-dir="kejtering" aria-pressed="false" style="--direction:#141414"><i aria-hidden="true"></i>Кейтеринг</button>
+<button type="button" class="pk-direction" data-pk-agency-dir="arenda-shatrov" aria-pressed="false" style="--direction:#2F5BEA"><i aria-hidden="true"></i>Шатры</button>
+<button type="button" class="pk-direction" data-pk-agency-dir="dekor" aria-pressed="false" style="--direction:#F07FB0"><i aria-hidden="true"></i>Декор</button>
+<button type="button" class="pk-direction" data-pk-agency-dir="master-klassy" aria-pressed="false" style="--direction:#7A4FE0"><i aria-hidden="true"></i>Мастер-классы</button>
+<button type="button" class="pk-direction" data-pk-agency-dir="fotozony" aria-pressed="false" style="--direction:#A3C93A"><i aria-hidden="true"></i>Фотозоны</button>
+<button type="button" class="pk-direction" data-pk-agency-dir="zvuk-i-scena" aria-pressed="false" style="--direction:#F5B700"><i aria-hidden="true"></i>Звук и сцена</button>
+<button type="button" class="pk-direction" data-pk-agency-dir="kvizy" aria-pressed="false" style="--direction:#B5179E"><i aria-hidden="true"></i>Квизы и тимбилдинг</button></div></fieldset>
+      <label>Описание события или ссылка на ТЗ<textarea name="details" rows="4" placeholder="Формат, число гостей, площадка, бюджет, что важно заказчику"></textarea></label>
+      <label class="pk-consent"><input type="checkbox" required> <span>Согласен с <a href="politika-konfidencialnosti.html">политикой конфиденциальности</a>.</span></label>
+      <div class="pk-home-actions"><button type="submit" class="pk-primary">Подготовить ТЗ в WhatsApp</button></div>
+      <p class="pk-response">Откроется чат с заполненным сообщением. Отправьте его в WhatsApp.</p>
+      <div data-pk-agency-status role="status" hidden></div>
+    </form>
+  </div>
 </section>
 
 <section style="background: #FFFFFF; border-top: 1px solid #E2E2DC">
