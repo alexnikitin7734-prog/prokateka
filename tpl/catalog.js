@@ -267,7 +267,9 @@
     return s.toLowerCase().split('').map(function (c) { var i = from.indexOf(c); return i < 0 ? c : to[i]; }).join('');
   }
   function token(s) {
-    if (/^стуль/.test(s)) return 'стул';
+    if (/^стул(?:а|у|ом|е|ья|ьев|ьям|ьями|ьях)?$/.test(s)) return 'стул';
+    if (/^стол(?:а|у|ом|е|ы|ов|ам|ами|ах)?$/.test(s)) return 'стол';
+    if (/^микрофон(?:а|у|ом|е|ы|ов|ам|ами|ах)?$/.test(s)) return 'микрофон';
     if (/^шат(?:ер|р)/.test(s)) return 'шат';
     if (s === 'вр') return 'vr';
     if (/^диван/.test(s)) return 'диван';
@@ -275,10 +277,13 @@
   }
   function searchRows(q) {
     var query = norm(q), words = query.split(/\s+/).filter(Boolean).map(token);
+    var phrase = words.join(' ');
     function rank(row) {
       var name = norm(row[1]), category = norm(row[2]), n = name.split(' ').map(token).join(' '), d = category.split(' ').map(token).join(' ');
       if (!words.every(function (w) { return n.includes(w) || d.includes(w); })) return -1;
-      return (name === query ? 100 : 0) + (name.indexOf(query) === 0 ? 35 : 0) + words.reduce(function (score, w) {
+      // Для «стулья» начало «Стул …» важнее упоминания стула в середине названия.
+      var prefix = name.indexOf(query) === 0 ? 35 : (n === phrase || n.startsWith(phrase + ' ')) ? 30 : 0;
+      return (name === query ? 100 : 0) + prefix + words.reduce(function (score, w) {
         return score + (n.split(' ').includes(w) ? 15 : n.includes(w) ? 7 : 1);
       }, 0);
     }
