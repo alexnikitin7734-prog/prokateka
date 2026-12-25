@@ -96,7 +96,8 @@ input,textarea{font-family:'Manrope',system-ui,sans-serif}
 .z19.z19{flex:1;font-size:15px}
 .z20.z20{display:flex;flex-direction:column}
 .z21.z21{font-size:13px;color:#45453F}
-</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://[ДОМЕН]/"}, {"@type": "ListItem", "position": 2, "name": "Избранное и заявка", "item": "https://[ДОМЕН]/izbrannoe/"}]}</script></head><body>
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://[ДОМЕН]/"}, {"@type": "ListItem", "position": 2, "name": "Избранное и заявка", "item": "https://[ДОМЕН]/izbrannoe/"}]}</script><style>.pk-fab > button[data-fab]{display:none!important}</style>
+</head><body>
 
 <div style="background: #F7F7F4; color: #141414; font-family: 'Manrope', system-ui, sans-serif; min-height: 100vh">
 
@@ -292,30 +293,10 @@ input,textarea{font-family:'Manrope',system-ui,sans-serif}
 <div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
 <div style="font-size: 14px; font-weight: 700; color: #45453F">Заявка на событие</div>
 <h1 style="margin: 0; font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: clamp(32px, 4.4vw, 54px); letter-spacing: -0.03em; line-height: 1.05">Расскажите о&nbsp;событии</h1>
-<p style="margin: 0; font-size: 18px; line-height: 1.5; color: #45453F; max-width: 640px">Каждое событие индивидуально, поэтому мы не считаем цену автоматически. Ответьте на несколько вопросов — менеджер уточнит детали и пришлёт предложение за 15 минут. Справа — ваше избранное: примерный список того, что приглянулось.</p>
+<p style="margin:0;font-size:18px;line-height:1.5;max-width:680px">Достаточно имени и телефона. Если знаете дату, число гостей или площадку, укажите их для более точного расчёта.</p>
+<div data-order-directions></div>
 </div>
-<div style="flex: 0 1 300px; display: flex; flex-direction: column; gap: 8px">
-<div class="u6">Заполнено: 3 из 8</div>
-<div style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px" role="img" aria-label="Заполнено: 3 из 8">
-
-<span style="height: 22px; border-radius: 4px; background: #12A36B"></span>
-
-<span style="height: 22px; border-radius: 4px; background: #12A36B"></span>
-
-<span class="z15"></span>
-
-<span class="z15"></span>
-
-<span class="z15"></span>
-
-<span class="z15"></span>
-
-<span class="z15"></span>
-
-<span style="height: 22px; border-radius: 4px; background: #F5B700"></span>
-
-</div>
-</div>
+<a class="pc-contacts-jump" href="#order-contacts">Перейти к контактам ↓</a>
 </section>
 
 
@@ -442,7 +423,7 @@ input,textarea{font-family:'Manrope',system-ui,sans-serif}
 </div>
 <label class="u1">Пожелания и референсы<textarea rows="3" value="" placeholder="Тема, цвета, ссылки на фото, что точно не нужно" style="padding: 12px; border-radius: 10px; border: 1px solid #C9C9C2; background: #FFFFFF; font-size: 16px; color: #141414; resize: vertical; font-family: 'Manrope', sans-serif"></textarea></label>
 </div>
-<div class="u3">
+<div class="u3" id="order-contacts">
 <div class="u9"><span style="flex: none; width: 32px; height: 32px; border-radius: 7px; background: #F5B700; color: #141414; display: flex; align-items: center; justify-content: center; font-family: 'Unbounded', sans-serif; font-weight: 800">4</span><h2 class="u7">Контакты</h2></div>
 
 <div class="pk-g3" style="display: grid; gap: 12px"><label class="u1">Имя *<input type="text" autocomplete="name" value="" aria-invalid="false" class="z14"></label><label class="u1">Телефон *<input type="tel" autocomplete="tel" value="" aria-invalid="false" placeholder="+7" class="z14"></label><label class="u1">Почта<input type="email" autocomplete="email" value="" placeholder="по желанию" class="u2"></label></div>
@@ -470,39 +451,14 @@ input,textarea{font-family:'Manrope',system-ui,sans-serif}
 </div>
 </div>
 
-<aside style="flex: 1 1 320px; min-width: 0; background: #141414; color: #FFFFFF; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 16px" aria-label="Избранное">
+<aside style="flex: 1 1 320px; min-width: 0; background: #141414; color: #FFFFFF; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 16px" aria-label="Ваша заявка">
 <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px">
 <div style="display: flex; flex-direction: column; gap: 4px">
-<div style="font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 22px">Избранное</div>
+<div style="font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 22px">Ваша заявка</div>
 <div style="font-size: 14px; color: #B8B8B0">14 позиций · 5 направлений</div>
 </div>
-<div style="display: grid; grid-template-columns: repeat(3, 14px); gap: 3px" role="img" aria-label="Сетка направлений: выбранные подсвечены">
-
-<span style="height: 14px; border-radius: 3px; background: #12A36B"></span>
-
-<span style="height: 14px; border-radius: 3px; background: #E8553A"></span>
-
-<span style="height: 14px; border-radius: 3px; background: #23B5D3"></span>
-
-<span style="height: 14px; border-radius: 3px; background: #EDEDE8"></span>
-
-<span style="height: 14px; border-radius: 3px; background: #2F5BEA"></span>
-
-<span class="z16"></span>
-
-<span class="z16"></span>
-
-<span class="z16"></span>
-
-<span class="z16"></span>
-
 </div>
-</div>
-<div style="align-self: flex-start; padding: 5px 10px; border-radius: 999px; background: #2A2A27; font-size: 12px; font-weight: 700; color: #D6D6D0">Примерный список · количество уточним</div>
-<div style="display: flex; gap: 12px; padding: 14px; border-radius: 14px; border: 1px dashed #4A4A45">
-<span style="flex: none; display: grid; grid-template-columns: repeat(3, 8px); gap: 2px; padding-top: 3px" aria-hidden="true"><span style="height: 8px; background: #12A36B"></span><span style="height: 8px; background: #E8553A"></span><span style="height: 8px; background: #23B5D3"></span><span style="height: 8px; background: #EDEDE8"></span><span style="height: 8px; background: #2F5BEA"></span><span style="height: 8px; background: #F07FB0"></span><span style="height: 8px; background: #7A4FE0"></span><span style="height: 8px; background: #A3C93A"></span><span style="height: 8px; background: #F5B700"></span></span>
-<span style="font-size: 14px; line-height: 1.5; color: #D6D6D0"><b style="color: #FFFFFF">Подготовка, доставка, монтаж и логистика считаются индивидуально</b> — после разговора с менеджером. Цену считаем под ваше событие. <a href="usloviya-arendy.html" style="color: #F5B700; font-weight: 700">Условия аренды →</a></span>
-</div>
+<p style="margin:0;color:#D6D6D0;font-size:14px;line-height:1.5">Стоимость доставки и монтажа уточнит менеджер. <a style="color:#F5B700" href="usloviya-arendy.html">Условия аренды →</a></p>
 
 
 
@@ -634,28 +590,8 @@ input,textarea{font-family:'Manrope',system-ui,sans-serif}
 
 
 <div style="display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 14px; background: #1F1F1C; border: 1px solid #2E2E2B">
-<div style="display: flex; flex-direction: column; gap: 4px"><b style="font-size: 16px">Отправить список менеджеру</b><span style="font-size: 13px; line-height: 1.45; color: #B8B8B0">Соберём сообщение из выбранного — останется нажать «Отправить» в мессенджере.</span></div>
-<div style="max-height: 150px; overflow: auto; padding: 10px 12px; border-radius: 10px; background: #141414; border: 1px dashed #3A3A36; font-size: 13px; line-height: 1.5; color: #D6D6D0; white-space: pre-line" aria-label="Текст сообщения">Заявка с сайта Прокатеки · П-1311-595
-Ответить: WhatsApp
-Событие: Свадьба · гостей 80–150
-
-Примерный список:
-— Интерактивы: VR-зона на 4 шлема ≈ 1 зона
-— Интерактивы: Фиджитал-арена ≈ 1 зона
-— Интерактивы: Лазерный тир ≈ 1 зона
-— Мебель: Стол круглый Ø 180 ≈ 10 шт
-— Мебель: Стул «Кьявари» ≈ 100 шт
-— Мебель: Скатерть в пол, белая ≈ 10 шт
-— Фан-казино: Американская рулетка ≈ 1 стол
-— Фан-казино: Стол для холдема ≈ 2 стола
-— Фан-казино: Стол блэкджека ≈ 1 стол
-— Фан-казино: Именная валюта ≈ 1 тираж
-— Кейтеринг: Канапе и закуски ≈ 1200 шт
-— Кейтеринг: Напитки ≈ 80 л
-— Кейтеринг: Официанты ≈ 4 чел
-— Шатры: Шатёр 10×15 ≈ 2 шт
-
-Страница: Избранное и заявка</div>
+<div style="display: flex; flex-direction: column; gap: 4px"><b style="font-size: 16px">Текст для менеджера</b><span style="font-size: 13px; line-height: 1.45; color: #B8B8B0">Проверьте текст перед отправкой в мессенджере.</span></div>
+<div style="max-height: 150px; overflow: auto; padding: 10px 12px; border-radius: 10px; background: #141414; border: 1px dashed #3A3A36; font-size: 13px; line-height: 1.5; color: #D6D6D0; white-space: pre-line" aria-label="Текст сообщения"></div>
 <div style="display: flex; flex-direction: column; gap: 6px">
 
 <a data-goal="contact_tg" href="https://t.me/+79264614264" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 10px; border-radius: 10px; background: #2A2A27; color: #FFFFFF; text-decoration: none">
@@ -672,7 +608,7 @@ input,textarea{font-family:'Manrope',system-ui,sans-serif}
 
 </div>
 <button type="button" style="min-height: 44px; border-radius: 10px; border: 0; background: #FFFFFF; color: #141414; font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 14px; cursor: pointer">Поделиться подборкой</button>
-<span style="font-size: 12px; line-height: 1.4; color: #B8B8B0">По ссылке откроется этот же список — его можно поправить и отправить менеджеру.</span>
+<span style="font-size: 12px; line-height: 1.4; color: #B8B8B0">Ссылка содержит только направления и подборку. Контакты и ответы из формы в неё не попадут.</span>
 <button type="button" style="min-height: 44px; border-radius: 10px; border: 1px solid #4A4A45; background: transparent; color: #FFFFFF; font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 14px; cursor: pointer">Скопировать текст</button>
 </div>
 
