@@ -8,8 +8,8 @@
 .pc-chip[aria-pressed="true"]{background:#141414;color:#fff}
 .pc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
 .pc-card{display:flex;flex-direction:column;border-radius:16px;background:#fff;border:1px solid #E2E2DC;overflow:hidden;min-width:0}
-.pc-card__pic{position:relative;display:block;aspect-ratio:4/3;background:var(--pt,#F2F2EE)}
-.pc-card__pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pc-grid .pc-card .pc-card__pic{padding:0;position:relative;display:block;aspect-ratio:4/3;background:var(--pt,#F2F2EE)}
+.pc-card__pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .pc-badge{position:absolute;top:12px;left:12px;display:inline-flex;align-items:center;gap:6px;max-width:calc(100% - 24px);box-sizing:border-box;padding:5px 10px;border-radius:999px;background:#fff;color:#141414;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pc-badge i{flex:none;width:10px;height:10px;border-radius:2px;background:var(--pc,#141414)}
 .pc-card__body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:12px;flex:1}

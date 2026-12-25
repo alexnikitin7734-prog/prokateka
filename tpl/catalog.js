@@ -79,18 +79,100 @@
       more.hidden = shown >= list.length;
       paint();
     }
+    // Быстрые переходы с первого экрана. ID штатных фильтров берём из текущего каталога.
+    var jumps = Array.from(document.querySelectorAll('[data-pc-jump]'));
+    var shortcuts = Object.create(null);
+    var matches = {
+      '@lounge': {groups:['Диваны','Кресла','Пуфы','Барные стойки']},
+      '@arch': {name:/(?:^|[^а-яё])арк[аиу]|ширм/i},
+      '@cloth': {name:/текстиль|скатерт/i},
+      '@light': {groups:['Лампы и светильники'], name:/гирлянд/i},
+      '@neon': {name:/неон|надпис/i},
+      '@vr': {name:/\bvr\b|виртуальн/i},
+      '@craft': {name:/роспись|гончар|глины|макраме|свеч|браслет|рукодел/i},
+      '@flowers': {name:/букет|флорист/i},
+      '@mic': {name:/микрофон/i},
+      '@stage': {groups:['Сцены и подиумы','Световое оборудование']}
+    };
+    function showShortcut(key, filter) {
+      var chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'pc-chip';
+      chip.dataset.quick = '';
+      chip.dataset.k = key;
+      chip.textContent = filter.title;
+      var total = document.createElement('span');
+      total.textContent = filter.items.length;
+      chip.append(total);
+      sec.querySelector('.pc-chip').after(chip);
+    }
+    function activate(button) {
+      var target = button.dataset.pcJump;
+      var key = '';
+      var rule = matches[target];
+      if (rule) {
+        key = target;
+        shortcuts[key] = {
+          title: button.textContent.trim(),
+          items: data.items.filter(function (c) {
+            return (rule.name && rule.name.test(c[1])) ||
+              (rule.groups && c[6].some(function (id) { return rule.groups.includes(badge[id]); }));
+          })
+        };
+      } else if (target !== '*') {
+        var chip = data.chips.find(function (pair) { return pair[1].toLowerCase() === target.toLowerCase(); });
+        if (chip) key = chip[0];
+      }
+      pick(key, true);
+      history.replaceState(null, '', location.pathname + location.search + (key ? '#k' + key : '#' + sec.id));
+    }
+    jumps.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var target = b.dataset.pcJump;
+        if (target[0] === '!') {
+          var field = document.querySelector('.pc-tool [data-field="' + target[1] + '"]');
+          if (field) {
+            field.querySelector('[data-pick="' + target.slice(2) + '"]').click();
+            field.closest('section').scrollIntoView({block:'start'});
+            return;
+          }
+        }
+        ready(function () { activate(b); });
+      });
+    });
     function pick(k, scroll) {
+      var quick = shortcuts[k];
+      var previous = sec.querySelector("[data-quick]");
+      if (previous) previous.remove();
+      if (quick) showShortcut(k, quick);
       sec.querySelectorAll('.pc-chip').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-k') === k ? 'true' : 'false'); });
-      cur = k;
-      list = k ? data.items.filter(function (c) { return c[6].indexOf(k) > -1; }) : data.items;
+      cur = quick ? '' : k;
+      list = quick ? quick.items : k ? data.items.filter(function (c) { return c[6].indexOf(k) > -1; }) : data.items;
       count.textContent = list.length + ' ' + plural(list.length);
       grid.innerHTML = ''; shown = 0; show(PAGE);
+      var active = sec.querySelector('.pc-chip[aria-pressed="true"]');
+      if (active) {
+        var strip = active.parentElement;
+        var left = active.getBoundingClientRect().left - strip.getBoundingClientRect().left;
+        strip.scrollLeft += left + (active.offsetWidth - strip.clientWidth) / 2;
+      }
+      if (!list.length) count.textContent = 'Пока нет позиций. Выберите другой раздел или «Все».';
       if (scroll) sec.scrollIntoView({ block: 'start' });
     }
+    var pending = null;
     function ready(cb) {
       if (data) return cb();
+      if (pending) { pending = cb; return; }
+      pending = cb;
       getJSON('assets/data/' + sec.getAttribute('data-pc-dir') + '.json', function (d) {
-        data = d; d.chips.forEach(function (c) { badge[c[0]] = c[1]; }); list = d.items; shown = grid.children.length; cb();
+        data = d; d.chips.forEach(function (c) { badge[c[0]] = c[1]; }); list = d.items; shown = grid.children.length;
+        var apply = pending;
+        pending = null;
+        apply();
+      }, function () {
+        pending = null;
+        count.textContent = 'Не удалось загрузить каталог. Нажмите на фильтр ещё раз.';
+        sec.scrollIntoView({block:'start'});
       });
     }
     sec.addEventListener('click', function (e) {
@@ -98,8 +180,13 @@
       if (c) { var k = c.getAttribute('data-k'); ready(function () { pick(k); }); try { history.replaceState(null, '', k ? '#k' + k : location.pathname); } catch (x) {} }
       if (e.target.closest('[data-pc-more]')) ready(function () { show(PAGE); });
     });
-    var m = /^#k(\d+)$/.exec(location.hash);
-    if (m) ready(function () { pick(m[1], true); });
+    var m = /^#k(\d+|@[a-z]+)$/.exec(location.hash);
+    if (m) ready(function () {
+      if (m[1][0] === '@') {
+        var jump = jumps.find(function (b) { return b.dataset.pcJump === m[1]; });
+        if (jump) activate(jump);
+      } else pick(m[1], true);
+    });
   }
 
   // ---------------------------------------------------------------- карточка товара
