@@ -309,6 +309,7 @@
     return inputs.join(' · ')+' → '+r.value+' '+r.unit+' · '+r.rows.map(row=>row.join(' — ')).join(' · ');
   }
   function entryFor(key,params) {
+    if(key==='calc-delivery')return window.pkDelivery?.(params) || null;
     if(key.startsWith('calc-kit-'))return window.pkKit?.(key,params) || null;
     const id=key.slice(5);
     if(!Object.hasOwn(tools,id))return null;
