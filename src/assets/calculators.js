@@ -84,6 +84,34 @@
     ({value:typeof value === 'number' ? fmt(value) : value, unit, rows, note});
   const generatorNote = 'Мощность и пусковые токи проверяет электрик. Генератор размещают только снаружи, вдали от дверей, окон и вентиляции.';
   const tools = {
+    'catering-calc': {
+      title:'Кейтеринг',page:'kejtering',
+      fields:{
+        g:guests,f:choice('Формат',['Фуршет','Банкет','Кофе-брейк']),
+        dur0:choice('Продолжительность',['1,5 часа','3 часа','5 часов'],1),
+        dur1:choice('Продолжительность',['2 часа','4 часа','6 часов'],1),
+        dur2:choice('Продолжительность',['30 минут','45 минут','2 × 30 минут'],1)
+      },
+      visible:(k,s)=>!k.startsWith('dur')||k==='dur'+s.f,
+      calc(s) {
+        const {g,f}=s, d=s['dur'+f];
+        const note='Предварительный расчёт. Состав меню и объём порций согласуем с вами.';
+        if(f===2)return result(g*[3,5,7][d],'шт. закусок',[
+          ['На гостя',[3,5,7][d]+' шт.'],['Кофе и чай, чашек',g*[1,2,3][d]],['Бариста',up(g/50)]
+        ],note);
+        const drinks=fmt(g*(f?[0.7,1,1.4]:[0.5,0.8,1.2])[d])+' л';
+        if(f===1){
+          const grams=[900,1200,1500][d];
+          return result(g*grams/1000,'кг еды',[
+            ['На гостя',grams+' г'],['Горячее, порций',g],['Напитки',drinks],['Официанты',up(g/12)]
+          ],note);
+        }
+        const pieces=[8,12,16][d];
+        return result(g*pieces,'шт. закусок',[
+          ['На гостя',pieces+' шт.'],['Напитки',drinks],['Официанты',up(g/30)],['Фуршетные линии',up(g/50)]
+        ],note);
+      }
+    },
     'mebel-calc': {
       title:'Рассадка',fields:{g:guests,f:choice('Формат',['Банкет','Фуршет','Конференция']),color:cloth},
       visible:(k,s)=>k!=='color'||s.f!==2,
@@ -131,10 +159,12 @@
       }
     },
     sound: {
-      title:'Звук',fields:{g:guests,a:number('Площадь',150,1,5000,25,'м²'),p:place,f:choice('Программа',['Фон и тосты','Ведущий и танцы','Концерт'],1)},
+      title:'Звук',fields:{g:guests,a:number('Площадь',150,1,5000,25,'м²'),p:place,f:choice('Программа',['Фон и тосты','Ведущий и танцы','Концерт','Конференция'],1)},
       calc({g,a,p,f}) {
-        const s=sound(g,a,p,f);
-        return result(s.kw,'кВт',[['По гостям',fmt(s.byPeople)+' Вт'],['По площади',fmt(s.byArea)+' Вт'],['Комплект',s.kit]],
+        const s=sound(g,a,p,f===3?0:f);
+        const stage=['Не требуется',g>100?'Подиум 4 × 2 м':'Не требуется',g>220?'8 × 6 м':'6 × 4 м','6 × 3 м'][f];
+        return result(s.kw,'кВт',[['По гостям',fmt(s.byPeople)+' Вт'],['По площади',fmt(s.byArea)+' Вт'],['Комплект',s.kit],
+          ['Микрофоны',f===3?Math.max(3,up(g/50)):f===2?4:2],['Сцена',stage]],
           'Оценка мощности акустики. Электропотребление комплекта уточняется отдельно.');
       }
     },
@@ -222,7 +252,7 @@
     const id=key.slice(5);
     if(!Object.hasOwn(tools,id))return null;
     const tool=tools[id], state=restore(tool,params);
-    const page=id==='mebel-calc'?'arenda-mebeli':['all','bar','power','lights'].includes(id)?'raschet-sobytiya':'kalkulyatory';
+    const page=tool.page || (id==='mebel-calc'?'arenda-mebeli':['all','bar','power','lights'].includes(id)?'raschet-sobytiya':'kalkulyatory');
     return {id:key,n:tool.title,d:'Расчёты',s:describe(tool,state,tool.calc(state)),params:state,u:page+'.html#'+id,p:'favicon.svg'};
   }
   window.pkCalculation=entryFor;
@@ -304,10 +334,13 @@
     get('.ct-result a').addEventListener('click',e=>{
       const save=get('[data-save]');
       if(!save.disabled)save.click();
-      if(get('[data-copy]').disabled||saved()?.s!==summary)e.preventDefault();
+      if(get('[data-copy]').disabled||saved()?.s!==summary){
+        e.preventDefault();
+        if(id==='power'&&get('.ct-number').textContent.startsWith('0 '))status.textContent='Добавьте приборы для расчёта.';
+        get('input:invalid')?.focus();
+      }
     });
     el.addEventListener('input',e=>edit(e.target));
-    el.addEventListener('focusout',e=>{if(e.target.matches('input:invalid'))render();});
     el.addEventListener('click',async e=>{
       const b=e.target.closest('button');
       if(!b)return;

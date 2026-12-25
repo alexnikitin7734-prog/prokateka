@@ -43,3 +43,9 @@ section:has(.pc-tool){scroll-margin-top:100px}
 .ct-field[data-field=color] button[aria-pressed=true]::after{content:'✓'}
 .ct-actions{padding-right:48px}
 @media(max-width:900px){#mebel-calc .pc-tool{grid-template-columns:1fr;padding:32px 18px;gap:24px}.ct-actions{padding-right:0}.ct-field[data-field=color] .ct-pills{display:grid;grid-template-columns:1fr 1fr}.ct-field[data-field=color] button{padding:7px}}
+
+.ct-jump{display:inline-flex;align-self:flex-start;background:#fff;color:#141414;font-weight:800;border-radius:12px;padding:14px 20px;text-decoration:none}
+.ct-jump:hover{background:#f5b700}
+.ct-quick{max-width:1240px;margin:auto;padding:clamp(32px,5vw,64px) 24px;scroll-margin-top:80px}
+.ct-quick>h2{font:800 clamp(24px,3vw,38px)/1.17 Unbounded,sans-serif;letter-spacing:-.03em;margin:0;text-wrap:balance}
+.ct-quick>p{margin:12px 0 30px;line-height:1.55}
